@@ -1,0 +1,580 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>فروشگاه هدیه بهار | قلاب‌بافی و بافتنی</title>
+
+    <meta name="description"
+          content="فروشگاه هدیه بهار؛ انواع شال، کلاه، کیف و محصولات دست‌بافت و قلاب‌بافی با عشق و هنر دست.">
+
+    <meta name="keywords"
+          content="هدیه بهار، قلاب بافی، بافتنی، شال دستباف، کلاه بافتنی، کیف قلاب بافی">
+
+    <meta name="theme-color" content="#526b4c">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Tahoma, sans-serif;
+            background: #faf8f2;
+            color: #394536;
+            line-height: 2;
+        }
+
+        /* سربرگ */
+
+        header {
+            background: #526b4c;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        header h2 {
+            font-size: 25px;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #e8d6a8;
+        }
+
+        /* صفحه اصلی */
+
+        .hero {
+            background: linear-gradient(135deg, #e5e6d5, #cbd8c2);
+            text-align: center;
+            padding: 90px 20px;
+        }
+
+        .hero h1 {
+            font-size: 35px;
+            color: #40583c;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #526b4c;
+            color: white;
+            padding: 11px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            transition: .3s;
+        }
+
+        .btn:hover {
+            background: #34472f;
+            transform: translateY(-3px);
+        }
+
+        /* بخش‌ها */
+
+        section {
+            padding: 60px 7%;
+        }
+
+        .title {
+            text-align: center;
+            font-size: 28px;
+            color: #526b4c;
+            margin-bottom: 35px;
+        }
+
+        /* درباره ما */
+
+        .about {
+            text-align: center;
+            max-width: 800px;
+            margin: auto;
+            font-size: 17px;
+        }
+
+        /* محصولات */
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .product {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            text-align: center;
+            padding-bottom: 22px;
+            box-shadow: 0 5px 20px #00000012;
+            transition: .3s;
+        }
+
+        .product:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px #00000020;
+        }
+
+        .product img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            background: #e9e5d6;
+        }
+
+        .product h3 {
+            color: #526b4c;
+            margin: 12px;
+        }
+
+        .product p {
+            padding: 0 12px;
+            font-size: 14px;
+        }
+
+        .price {
+            color: #526b4c;
+            font-size: 19px;
+            font-weight: bold;
+            margin: 14px;
+        }
+
+        .order-btn {
+            display: inline-block;
+            background: #667d5b;
+            color: white;
+            padding: 9px 24px;
+            border-radius: 25px;
+            text-decoration: none;
+            margin-top: 5px;
+            transition: .3s;
+        }
+
+        .order-btn:hover {
+            background: #40583c;
+        }
+
+        /* ارسال */
+
+        .shipping {
+            background: #e9ecdf;
+            text-align: center;
+            border-radius: 25px;
+            margin: 20px;
+            padding: 45px 20px;
+        }
+
+        .shipping-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 20px;
+            max-width: 850px;
+            margin: 25px auto;
+        }
+
+        .shipping-item {
+            background: white;
+            padding: 22px;
+            border-radius: 15px;
+        }
+
+        .shipping-item h3 {
+            color: #526b4c;
+        }
+
+        /* ارتباط */
+
+        .contact {
+            text-align: center;
+        }
+
+        .contact p {
+            margin-bottom: 20px;
+        }
+
+        /* پایین سایت */
+
+        footer {
+            background: #526b4c;
+            color: white;
+            text-align: center;
+            padding: 30px 15px;
+        }
+
+        footer p {
+            font-size: 14px;
+        }
+
+        /* موبایل */
+
+        @media(max-width: 600px) {
+
+            header {
+                justify-content: center;
+                text-align: center;
+            }
+
+            header h2 {
+                font-size: 23px;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 10px;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+
+            .hero {
+                padding: 65px 15px;
+            }
+
+            .hero h1 {
+                font-size: 27px;
+            }
+
+            .hero p {
+                font-size: 15px;
+            }
+
+            .title {
+                font-size: 24px;
+            }
+
+            .product img {
+                height: 230px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- سربرگ -->
+
+<header>
+
+    <h2>🌿 هدیه بهار</h2>
+
+    <nav>
+        <a href="#home">خانه</a>
+        <a href="#about">درباره ما</a>
+        <a href="#products">محصولات</a>
+        <a href="#shipping">ارسال</a>
+        <a href="#contact">ارتباط</a>
+    </nav>
+
+</header>
+
+<main>
+
+    <!-- صفحه اصلی -->
+
+    <div class="hero" id="home">
+
+        <h1>به دنیای زیبای هدیه بهار خوش آمدید 🌸</h1>
+
+        <p>
+            هر گره، یک ذره عشق؛
+            هر بافت، یک دنیا زیبایی
+        </p>
+
+        <a href="#products" class="btn">
+            مشاهده محصولات
+        </a>
+
+    </div>
+
+    <!-- درباره ما -->
+
+    <section id="about">
+
+        <h2 class="title">درباره هدیه بهار</h2>
+
+        <div class="about">
+
+            <p>
+                به هدیه بهار خوش آمدید!
+
+                اینجا دنیایی از هنر، خلاقیت و زیبایی است.
+
+                محصولات ما با عشق و دقت بافته می‌شوند
+                تا زیبایی هنر دست را به شما هدیه بدهند.
+            </p>
+
+            <br>
+
+            <h3>
+                💚 هر گره، یک ذره عشق،
+                هر بافت، یک دنیا زیبایی
+            </h3>
+
+        </div>
+
+    </section>
+
+    <!-- محصولات -->
+
+    <section id="products">
+
+        <h2 class="title">محصولات هدیه بهار</h2>
+
+        <div class="products">
+
+            <!-- شال -->
+
+            <div class="product">
+
+                <img src="images/scarf.jpg"
+                     alt="شال دست‌بافت هدیه بهار">
+
+                <h3>شال‌های دست‌بافت</h3>
+
+                <p>
+                    شال‌های زیبا و خاص با هنر دست
+                </p>
+
+                <div class="price">
+                    ۳٬۵۰۰٬۰۰۰ تومان
+                </div>
+
+                <a class="order-btn"
+                   href="https://instagram.com/hediebahar_baft"
+                   target="_blank"
+                   rel="noopener">
+
+                    سفارش محصول
+
+                </a>
+
+            </div>
+
+            <!-- کلاه -->
+
+            <div class="product">
+
+                <img src="images/hat.jpg"
+                     alt="کلاه بافتنی هدیه بهار">
+
+                <h3>کلاه‌های بافتنی</h3>
+
+                <p>
+                    کلاه‌های جذاب و دوست‌داشتنی
+                </p>
+
+                <div class="price">
+                    ۱٬۲۰۰٬۰۰۰ تومان
+                </div>
+
+                <a class="order-btn"
+                   href="https://instagram.com/hediebahar_baft"
+                   target="_blank"
+                   rel="noopener">
+
+                    سفارش محصول
+
+                </a>
+
+            </div>
+
+            <!-- کیف -->
+
+            <div class="product">
+
+                <img src="images/bag.jpg"
+                     alt="کیف قلاب‌بافی هدیه بهار">
+
+                <h3>کیف‌های قلاب‌بافی</h3>
+
+                <p>
+                    کیف‌های هنری و دست‌ساز
+                </p>
+
+                <div class="price">
+                    ۱٬۷۰۰٬۰۰۰ تومان
+                </div>
+
+                <a class="order-btn"
+                   href="https://instagram.com/hediebahar_baft"
+                   target="_blank"
+                   rel="noopener">
+
+                    سفارش محصول
+
+                </a>
+
+            </div>
+
+            <!-- محصولات متنوع -->
+
+            <div class="product">
+
+                <img src="images/other.jpg"
+                     alt="محصولات متنوع بافتنی">
+
+                <h3>محصولات متنوع</h3>
+
+                <p>
+                    زیبایی و خلاقیت در هر بافت
+                </p>
+
+                <div class="price">
+                    ۷۵۰٬۰۰۰ تومان
+                </div>
+
+                <a class="order-btn"
+                   href="https://instagram.com/hediebahar_baft"
+                   target="_blank"
+                   rel="noopener">
+
+                    سفارش محصول
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- شرایط ارسال -->
+
+    <section id="shipping" class="shipping">
+
+        <h2 class="title">
+            🚚 شرایط ارسال سفارش‌ها
+        </h2>
+
+        <p>
+            محصولات هدیه بهار با دقت بسته‌بندی می‌شوند
+            تا با خیال راحت به دست شما برسند.
+        </p>
+
+        <div class="shipping-items">
+
+            <div class="shipping-item">
+
+                <h3>📦 بسته‌بندی</h3>
+
+                <p>
+                    بسته‌بندی با دقت و توجه به جزئیات
+                </p>
+
+            </div>
+
+            <div class="shipping-item">
+
+                <h3>🚚 روش ارسال</h3>
+
+                <p>
+                    با هماهنگی مشتری مشخص می‌شود.
+                </p>
+
+            </div>
+
+            <div class="shipping-item">
+
+                <h3>💰 هزینه ارسال</h3>
+
+                <p>
+                    هزینه ارسال بر اساس مقصد
+                    و روش ارسال محاسبه می‌شود.
+                </p>
+
+            </div>
+
+        </div>
+
+        <a href="https://instagram.com/hediebahar_baft"
+           class="btn"
+           target="_blank"
+           rel="noopener">
+
+            پرسیدن هزینه ارسال
+
+        </a>
+
+    </section>
+
+    <!-- ارتباط -->
+
+    <section id="contact" class="contact">
+
+        <h2 class="title">
+            ارتباط با هدیه بهار 💚
+        </h2>
+
+        <p>
+            برای مشاهده نمونه‌کارها و ثبت سفارش
+            به صفحه اینستاگرام ما سر بزنید.
+        </p>
+
+        <a class="btn"
+           href="https://instagram.com/hediebahar_baft"
+           target="_blank"
+           rel="noopener">
+
+            ورود به اینستاگرام
+
+        </a>
+
+    </section>
+
+</main>
+
+<!-- پایین سایت -->
+
+<footer>
+
+    <h3>هدیه بهار 🌸</h3>
+
+    <p>
+        هر گره، یک ذره عشق،
+        هر بافت، یک دنیا زیبایی
+    </p>
+
+    <p>
+        تمامی حقوق محفوظ است ©
+    </p>
+
+</footer>
+
+</body>
+</html>
