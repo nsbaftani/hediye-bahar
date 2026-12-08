@@ -1,580 +1,814 @@
 
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#315b43">
 
-    <title>فروشگاه هدیه بهار | قلاب‌بافی و بافتنی</title>
+<title>هدیه بهار | فروشگاه محصولات دست‌بافت</title>
+<meta name="description" content="فروشگاه هدیه بهار؛ شال، کلاه، کیف و محصولات زیبا و دست‌بافت.">
 
-    <meta name="description"
-          content="فروشگاه هدیه بهار؛ انواع شال، کلاه، کیف و محصولات دست‌بافت و قلاب‌بافی با عشق و هنر دست.">
+<!-- نقشه -->
+<link rel="stylesheet"
+href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
-    <meta name="keywords"
-          content="هدیه بهار، قلاب بافی، بافتنی، شال دستباف، کلاه بافتنی، کیف قلاب بافی">
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
 
-    <meta name="theme-color" content="#526b4c">
+html {
+    scroll-behavior: smooth;
+}
 
-    <style>
+body {
+    font-family: Tahoma, sans-serif;
+    background: #f8f7ef;
+    color: #304537;
+    line-height: 2;
+}
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+a {
+    text-decoration: none;
+}
 
-        html {
-            scroll-behavior: smooth;
-        }
+header {
+    background: #315b43;
+    color: white;
+    padding: 15px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 15px #0002;
+}
 
-        body {
-            font-family: Tahoma, sans-serif;
-            background: #faf8f2;
-            color: #394536;
-            line-height: 2;
-        }
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
 
-        /* سربرگ */
+nav {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
 
-        header {
-            background: #526b4c;
-            color: white;
-            padding: 18px 7%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
+nav a {
+    color: white;
+    font-size: 14px;
+}
 
-        header h2 {
-            font-size: 25px;
-        }
+nav a:hover {
+    color: #e5d6a6;
+}
 
-        nav {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
+.hero {
+    min-height: 390px;
+    padding: 80px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: linear-gradient(135deg, #e6eadc, #c4d5bf);
+}
 
-        nav a {
-            color: white;
-            text-decoration: none;
-            font-size: 14px;
-        }
+.hero h1 {
+    color: #315b43;
+    font-size: 38px;
+    margin-bottom: 15px;
+}
 
-        nav a:hover {
-            color: #e8d6a8;
-        }
+.hero p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
 
-        /* صفحه اصلی */
+.button {
+    display: inline-block;
+    background: #315b43;
+    color: white;
+    padding: 12px 28px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 15px;
+    transition: .25s;
+}
 
-        .hero {
-            background: linear-gradient(135deg, #e5e6d5, #cbd8c2);
-            text-align: center;
-            padding: 90px 20px;
-        }
+.button:hover {
+    background: #203f2e;
+    transform: translateY(-3px);
+}
 
-        .hero h1 {
-            font-size: 35px;
-            color: #40583c;
-            margin-bottom: 15px;
-        }
+.button-light {
+    background: #e6eadc;
+    color: #315b43;
+}
 
-        .hero p {
-            font-size: 18px;
-            margin-bottom: 25px;
-        }
+section {
+    padding: 65px 7%;
+}
 
-        .btn {
-            display: inline-block;
-            background: #526b4c;
-            color: white;
-            padding: 11px 28px;
-            border-radius: 30px;
-            text-decoration: none;
-            transition: .3s;
-        }
+.section-title {
+    text-align: center;
+    font-size: 29px;
+    color: #315b43;
+    margin-bottom: 35px;
+}
 
-        .btn:hover {
-            background: #34472f;
-            transform: translateY(-3px);
-        }
+.about {
+    max-width: 850px;
+    text-align: center;
+    margin: auto;
+    font-size: 17px;
+}
 
-        /* بخش‌ها */
+.about-box {
+    background: white;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 5px 25px #0000000b;
+}
 
-        section {
-            padding: 60px 7%;
-        }
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
 
-        .title {
-            text-align: center;
-            font-size: 28px;
-            color: #526b4c;
-            margin-bottom: 35px;
-        }
+.product {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    text-align: center;
+    padding-bottom: 22px;
+    box-shadow: 0 5px 20px #00000010;
+    transition: .3s;
+    border: 1px solid #e9ebdf;
+}
 
-        /* درباره ما */
+.product:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 25px #00000019;
+}
 
-        .about {
-            text-align: center;
-            max-width: 800px;
-            margin: auto;
-            font-size: 17px;
-        }
+.product img {
+    width: 100%;
+    height: 245px;
+    object-fit: cover;
+    background: #e9e9df;
+}
 
-        /* محصولات */
+.product h3 {
+    color: #315b43;
+    font-size: 19px;
+    margin: 12px;
+}
 
-        .products {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 25px;
-        }
+.product p {
+    padding: 0 12px;
+    font-size: 14px;
+    color: #69766b;
+}
 
-        .product {
-            background: white;
-            border-radius: 18px;
-            overflow: hidden;
-            text-align: center;
-            padding-bottom: 22px;
-            box-shadow: 0 5px 20px #00000012;
-            transition: .3s;
-        }
+.price {
+    color: #315b43;
+    font-weight: bold;
+    font-size: 20px;
+    margin: 12px;
+}
 
-        .product:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 10px 25px #00000020;
-        }
+.order-btn {
+    display: inline-block;
+    color: white;
+    background: #66865e;
+    padding: 9px 25px;
+    border-radius: 25px;
+    margin-top: 5px;
+}
 
-        .product img {
-            width: 100%;
-            height: 240px;
-            object-fit: cover;
-            background: #e9e5d6;
-        }
+.order-btn:hover {
+    background: #315b43;
+}
 
-        .product h3 {
-            color: #526b4c;
-            margin: 12px;
-        }
+.shipping {
+    background: #e9eddf;
+    border-radius: 25px;
+    margin: 20px;
+    text-align: center;
+}
 
-        .product p {
-            padding: 0 12px;
-            font-size: 14px;
-        }
+.shipping-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 20px;
+    max-width: 900px;
+    margin: 30px auto;
+}
 
-        .price {
-            color: #526b4c;
-            font-size: 19px;
-            font-weight: bold;
-            margin: 14px;
-        }
+.shipping-card {
+    background: white;
+    padding: 23px;
+    border-radius: 18px;
+}
 
-        .order-btn {
-            display: inline-block;
-            background: #667d5b;
-            color: white;
-            padding: 9px 24px;
-            border-radius: 25px;
-            text-decoration: none;
-            margin-top: 5px;
-            transition: .3s;
-        }
+.shipping-card h3 {
+    color: #315b43;
+    margin-bottom: 10px;
+}
 
-        .order-btn:hover {
-            background: #40583c;
-        }
+/* فرم سفارش */
 
-        /* ارسال */
+.order-section {
+    background: #f0f1e8;
+}
 
-        .shipping {
-            background: #e9ecdf;
-            text-align: center;
-            border-radius: 25px;
-            margin: 20px;
-            padding: 45px 20px;
-        }
+.order-container {
+    max-width: 850px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 22px;
+    box-shadow: 0 5px 25px #0000000d;
+}
 
-        .shipping-items {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-            gap: 20px;
-            max-width: 850px;
-            margin: 25px auto;
-        }
+.form-group {
+    margin-bottom: 20px;
+}
 
-        .shipping-item {
-            background: white;
-            padding: 22px;
-            border-radius: 15px;
-        }
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #315b43;
+}
 
-        .shipping-item h3 {
-            color: #526b4c;
-        }
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d8dfd3;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    background: #fcfcf9;
+    color: #304537;
+}
 
-        /* ارتباط */
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: 2px solid #8ca88a;
+}
 
-        .contact {
-            text-align: center;
-        }
+.form-group textarea {
+    resize: vertical;
+    min-height: 90px;
+}
 
-        .contact p {
-            margin-bottom: 20px;
-        }
+#map {
+    height: 350px;
+    width: 100%;
+    border-radius: 15px;
+    border: 2px solid #d8dfd3;
+    margin: 15px 0;
+    z-index: 1;
+}
 
-        /* پایین سایت */
+.map-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
 
-        footer {
-            background: #526b4c;
-            color: white;
-            text-align: center;
-            padding: 30px 15px;
-        }
+.map-help {
+    color: #68796b;
+    font-size: 13px;
+    margin-top: 8px;
+}
 
-        footer p {
-            font-size: 14px;
-        }
+.location-status {
+    background: #edf3e8;
+    color: #315b43;
+    border-radius: 10px;
+    padding: 12px;
+    margin-top: 12px;
+    font-size: 13px;
+}
 
-        /* موبایل */
+.total {
+    background: #e9eddf;
+    border-radius: 12px;
+    padding: 15px;
+    margin: 20px 0;
+    font-weight: bold;
+    color: #315b43;
+    text-align: center;
+    font-size: 18px;
+}
 
-        @media(max-width: 600px) {
+.eitaa-button {
+    display: block;
+    width: 100%;
+    text-align: center;
+    background: #315b43;
+    color: white;
+    padding: 15px;
+    border-radius: 14px;
+    font-family: inherit;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+    margin-top: 12px;
+}
 
-            header {
-                justify-content: center;
-                text-align: center;
-            }
+.copy-button {
+    display: block;
+    width: 100%;
+    text-align: center;
+    background: #e8eddf;
+    color: #315b43;
+    padding: 14px;
+    border-radius: 14px;
+    font-family: inherit;
+    font-size: 15px;
+    border: none;
+    cursor: pointer;
+    margin-top: 12px;
+}
 
-            header h2 {
-                font-size: 23px;
-            }
+.contact {
+    text-align: center;
+}
 
-            nav {
-                justify-content: center;
-                gap: 10px;
-            }
+footer {
+    background: #315b43;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+}
 
-            nav a {
-                font-size: 12px;
-            }
+footer p {
+    font-size: 13px;
+    margin-top: 7px;
+}
 
-            .hero {
-                padding: 65px 15px;
-            }
+@media(max-width: 600px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
 
-            .hero h1 {
-                font-size: 27px;
-            }
+    nav {
+        justify-content: center;
+        gap: 12px;
+    }
 
-            .hero p {
-                font-size: 15px;
-            }
+    nav a {
+        font-size: 12px;
+    }
 
-            .title {
-                font-size: 24px;
-            }
+    .hero h1 {
+        font-size: 27px;
+    }
 
-            .product img {
-                height: 230px;
-            }
+    .hero p {
+        font-size: 15px;
+    }
 
-        }
+    .section-title {
+        font-size: 24px;
+    }
 
-    </style>
+    .order-container {
+        padding: 18px;
+    }
 
+    #map {
+        height: 300px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-<!-- سربرگ -->
-
 <header>
-
-    <h2>🌿 هدیه بهار</h2>
+    <div class="logo">🌿 هدیه بهار</div>
 
     <nav>
         <a href="#home">خانه</a>
         <a href="#about">درباره ما</a>
         <a href="#products">محصولات</a>
         <a href="#shipping">ارسال</a>
-        <a href="#contact">ارتباط</a>
+        <a href="#order">ثبت سفارش</a>
     </nav>
-
 </header>
 
 <main>
 
-    <!-- صفحه اصلی -->
+<div class="hero" id="home">
+    <h1>به دنیای زیبای هدیه بهار خوش آمدید 🌸</h1>
+    <p>هنر دست، زیبایی و عشق در هر گره</p>
+    <a href="#products" class="button">مشاهده محصولات</a>
+</div>
 
-    <div class="hero" id="home">
-
-        <h1>به دنیای زیبای هدیه بهار خوش آمدید 🌸</h1>
-
+<section id="about">
+    <h2 class="section-title">درباره هدیه بهار</h2>
+    <div class="about about-box">
         <p>
-            هر گره، یک ذره عشق؛
-            هر بافت، یک دنیا زیبایی
+            به هدیه بهار خوش آمدید!
+            اینجا دنیایی از هنر، خلاقیت و زیبایی است.
+            محصولات ما با عشق و دقت بافته می‌شوند
+            تا زیبایی هنر دست را به شما هدیه بدهند.
         </p>
+        <br>
+        <h3>💚 هر گره، یک ذره عشق؛ هر بافت، یک دنیا زیبایی</h3>
+    </div>
+</section>
 
-        <a href="#products" class="btn">
-            مشاهده محصولات
-        </a>
+<section id="products">
+    <h2 class="section-title">محصولات هدیه بهار</h2>
+
+    <div class="products">
+
+        <div class="product">
+            <img src="images/scarf.jpg" alt="شال دست‌بافت">
+            <h3>شال‌های دست‌بافت</h3>
+            <p>شال‌های زیبا و خاص با هنر دست</p>
+            <div class="price">۳٬۵۰۰٬۰۰۰ تومان</div>
+            <a href="#order" class="order-btn"
+               onclick="selectProduct('شال')">سفارش محصول</a>
+        </div>
+
+        <div class="product">
+            <img src="images/hat.jpg" alt="کلاه بافتنی">
+            <h3>کلاه‌های بافتنی</h3>
+            <p>کلاه‌های جذاب و دوست‌داشتنی</p>
+            <div class="price">۱٬۲۰۰٬۰۰۰ تومان</div>
+            <a href="#order" class="order-btn"
+               onclick="selectProduct('کلاه')">سفارش محصول</a>
+        </div>
+
+        <div class="product">
+            <img src="images/bag.jpg" alt="کیف قلاب‌بافی">
+            <h3>کیف‌های قلاب‌بافی</h3>
+            <p>کیف‌های هنری و دست‌ساز</p>
+            <div class="price">۱٬۷۰۰٬۰۰۰ تومان</div>
+            <a href="#order" class="order-btn"
+               onclick="selectProduct('کیف')">سفارش محصول</a>
+        </div>
+
+        <div class="product">
+            <img src="images/other.jpg" alt="محصولات متنوع">
+            <h3>محصولات متنوع</h3>
+            <p>زیبایی و خلاقیت در هر بافت</p>
+            <div class="price">۷۵۰٬۰۰۰ تومان</div>
+            <a href="#order" class="order-btn"
+               onclick="selectProduct('محصولات متنوع')">سفارش محصول</a>
+        </div>
 
     </div>
+</section>
 
-    <!-- درباره ما -->
+<section id="shipping" class="shipping">
+    <h2 class="section-title">🚚 شرایط ارسال سفارش‌ها</h2>
 
-    <section id="about">
+    <p>
+        محصولات هدیه بهار با دقت بسته‌بندی می‌شوند
+        تا با خیال راحت به دست شما برسند.
+    </p>
 
-        <h2 class="title">درباره هدیه بهار</h2>
+    <div class="shipping-grid">
 
-        <div class="about">
+        <div class="shipping-card">
+            <h3>📦 بسته‌بندی</h3>
+            <p>بسته‌بندی با دقت و توجه به جزئیات</p>
+        </div>
 
-            <p>
-                به هدیه بهار خوش آمدید!
+        <div class="shipping-card">
+            <h3>🚚 روش ارسال</h3>
+            <p>با هماهنگی مشتری مشخص می‌شود.</p>
+        </div>
 
-                اینجا دنیایی از هنر، خلاقیت و زیبایی است.
+        <div class="shipping-card">
+            <h3>💰 هزینه ارسال</h3>
+            <p>بر اساس مقصد و روش ارسال محاسبه می‌شود.</p>
+        </div>
 
-                محصولات ما با عشق و دقت بافته می‌شوند
-                تا زیبایی هنر دست را به شما هدیه بدهند.
+    </div>
+</section>
+
+<section id="order" class="order-section">
+    <h2 class="section-title">ثبت سفارش 🌷</h2>
+
+    <div class="order-container">
+
+        <div class="form-group">
+            <label for="customerName">نام مشتری</label>
+            <input id="customerName" type="text"
+                   placeholder="نام خود را وارد کنید">
+        </div>
+
+        <div class="form-group">
+            <label for="productSelect">انتخاب محصول</label>
+            <select id="productSelect" onchange="updateTotal()">
+                <option value="شال">شال - ۳٬۵۰۰٬۰۰۰ تومان</option>
+                <option value="کلاه">کلاه - ۱٬۲۰۰٬۰۰۰ تومان</option>
+                <option value="کیف">کیف - ۱٬۷۰۰٬۰۰۰ تومان</option>
+                <option value="محصولات متنوع">محصولات متنوع - ۷۵۰٬۰۰۰ تومان</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="quantity">تعداد</label>
+            <input id="quantity" type="number"
+                   min="1" max="20" value="1"
+                   oninput="updateTotal()">
+        </div>
+
+        <div class="total" id="totalPrice">
+            مبلغ محصولات: ۳٬۵۰۰٬۰۰۰ تومان
+        </div>
+
+        <div class="form-group">
+            <label>📍 انتخاب موقعیت روی نقشه</label>
+
+            <div class="map-buttons">
+                <button type="button" class="button"
+                        onclick="getCurrentLocation()">
+                    استفاده از موقعیت فعلی من
+                </button>
+
+                <button type="button" class="button button-light"
+                        onclick="clearLocation()">
+                    پاک کردن موقعیت
+                </button>
+            </div>
+
+            <div id="map"></div>
+
+            <p class="map-help">
+                روی نقشه کلیک کن تا محل موردنظرت مشخص شود.
+                برای جابه‌جایی نشانگر، روی محل جدید کلیک کن.
             </p>
 
-            <br>
-
-            <h3>
-                💚 هر گره، یک ذره عشق،
-                هر بافت، یک دنیا زیبایی
-            </h3>
-
+            <div class="location-status" id="locationStatus">
+                هنوز موقعیتی انتخاب نشده است.
+            </div>
         </div>
 
-    </section>
-
-    <!-- محصولات -->
-
-    <section id="products">
-
-        <h2 class="title">محصولات هدیه بهار</h2>
-
-        <div class="products">
-
-            <!-- شال -->
-
-            <div class="product">
-
-                <img src="images/scarf.jpg"
-                     alt="شال دست‌بافت هدیه بهار">
-
-                <h3>شال‌های دست‌بافت</h3>
-
-                <p>
-                    شال‌های زیبا و خاص با هنر دست
-                </p>
-
-                <div class="price">
-                    ۳٬۵۰۰٬۰۰۰ تومان
-                </div>
-
-                <a class="order-btn"
-                   href="https://instagram.com/hediebahar_baft"
-                   target="_blank"
-                   rel="noopener">
-
-                    سفارش محصول
-
-                </a>
-
-            </div>
-
-            <!-- کلاه -->
-
-            <div class="product">
-
-                <img src="images/hat.jpg"
-                     alt="کلاه بافتنی هدیه بهار">
-
-                <h3>کلاه‌های بافتنی</h3>
-
-                <p>
-                    کلاه‌های جذاب و دوست‌داشتنی
-                </p>
-
-                <div class="price">
-                    ۱٬۲۰۰٬۰۰۰ تومان
-                </div>
-
-                <a class="order-btn"
-                   href="https://instagram.com/hediebahar_baft"
-                   target="_blank"
-                   rel="noopener">
-
-                    سفارش محصول
-
-                </a>
-
-            </div>
-
-            <!-- کیف -->
-
-            <div class="product">
-
-                <img src="images/bag.jpg"
-                     alt="کیف قلاب‌بافی هدیه بهار">
-
-                <h3>کیف‌های قلاب‌بافی</h3>
-
-                <p>
-                    کیف‌های هنری و دست‌ساز
-                </p>
-
-                <div class="price">
-                    ۱٬۷۰۰٬۰۰۰ تومان
-                </div>
-
-                <a class="order-btn"
-                   href="https://instagram.com/hediebahar_baft"
-                   target="_blank"
-                   rel="noopener">
-
-                    سفارش محصول
-
-                </a>
-
-            </div>
-
-            <!-- محصولات متنوع -->
-
-            <div class="product">
-
-                <img src="images/other.jpg"
-                     alt="محصولات متنوع بافتنی">
-
-                <h3>محصولات متنوع</h3>
-
-                <p>
-                    زیبایی و خلاقیت در هر بافت
-                </p>
-
-                <div class="price">
-                    ۷۵۰٬۰۰۰ تومان
-                </div>
-
-                <a class="order-btn"
-                   href="https://instagram.com/hediebahar_baft"
-                   target="_blank"
-                   rel="noopener">
-
-                    سفارش محصول
-
-                </a>
-
-            </div>
-
+        <div class="form-group">
+            <label for="address">آدرس کامل (اختیاری اما پیشنهاد می‌شود)</label>
+            <textarea id="address"
+                      placeholder="استان، شهر، خیابان، کوچه و پلاک را بنویسید"></textarea>
         </div>
 
-    </section>
-
-    <!-- شرایط ارسال -->
-
-    <section id="shipping" class="shipping">
-
-        <h2 class="title">
-            🚚 شرایط ارسال سفارش‌ها
-        </h2>
-
-        <p>
-            محصولات هدیه بهار با دقت بسته‌بندی می‌شوند
-            تا با خیال راحت به دست شما برسند.
-        </p>
-
-        <div class="shipping-items">
-
-            <div class="shipping-item">
-
-                <h3>📦 بسته‌بندی</h3>
-
-                <p>
-                    بسته‌بندی با دقت و توجه به جزئیات
-                </p>
-
-            </div>
-
-            <div class="shipping-item">
-
-                <h3>🚚 روش ارسال</h3>
-
-                <p>
-                    با هماهنگی مشتری مشخص می‌شود.
-                </p>
-
-            </div>
-
-            <div class="shipping-item">
-
-                <h3>💰 هزینه ارسال</h3>
-
-                <p>
-                    هزینه ارسال بر اساس مقصد
-                    و روش ارسال محاسبه می‌شود.
-                </p>
-
-            </div>
-
+        <div class="form-group">
+            <label for="notes">توضیحات سفارش (اختیاری)</label>
+            <textarea id="notes"
+                      placeholder="رنگ، اندازه یا توضیحات دیگر..."></textarea>
         </div>
 
-        <a href="https://instagram.com/hediebahar_baft"
-           class="btn"
-           target="_blank"
-           rel="noopener">
+        <button class="copy-button" type="button"
+                onclick="copyOrder()">
+            📋 کپی متن سفارش
+        </button>
 
-            پرسیدن هزینه ارسال
-
+        <a class="eitaa-button"
+           href="https://eitaa.com/joinchat/117311194C514da7fd15"
+           target="_blank" rel="noopener">
+            ورود به گروه ایتا و ارسال سفارش
         </a>
 
-    </section>
-
-    <!-- ارتباط -->
-
-    <section id="contact" class="contact">
-
-        <h2 class="title">
-            ارتباط با هدیه بهار 💚
-        </h2>
-
-        <p>
-            برای مشاهده نمونه‌کارها و ثبت سفارش
-            به صفحه اینستاگرام ما سر بزنید.
+        <p style="font-size:12px;color:#68796b;text-align:center;margin-top:15px">
+            ابتدا متن سفارش را کپی کن، سپس وارد گروه ایتا شو
+            و آن را در گروه ارسال کن.
         </p>
 
-        <a class="btn"
-           href="https://instagram.com/hediebahar_baft"
-           target="_blank"
-           rel="noopener">
+    </div>
+</section>
 
-            ورود به اینستاگرام
-
-        </a>
-
-    </section>
+<section id="contact" class="contact">
+    <h2 class="section-title">ارتباط با هدیه بهار 💚</h2>
+    <p>برای مشاهده نمونه‌کارها و ثبت سفارش به گروه ما بپیوندید.</p>
+    <br>
+    <a class="button"
+       href="https://eitaa.com/joinchat/117311194C514da7fd15"
+       target="_blank" rel="noopener">
+        ورود به ایتا
+    </a>
+</section>
 
 </main>
 
-<!-- پایین سایت -->
-
 <footer>
-
     <h3>هدیه بهار 🌸</h3>
-
-    <p>
-        هر گره، یک ذره عشق،
-        هر بافت، یک دنیا زیبایی
-    </p>
-
-    <p>
-        تمامی حقوق محفوظ است ©
-    </p>
-
+    <p>هر گره، یک ذره عشق؛ هر بافت، یک دنیا زیبایی</p>
+    <p>تمامی حقوق محفوظ است ©</p>
 </footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+const prices = {
+    "شال": 3500000,
+    "کلاه": 1200000,
+    "کیف": 1700000,
+    "محصولات متنوع": 750000
+};
+
+let selectedLat = null;
+let selectedLng = null;
+let marker = null;
+
+// ساخت نقشه با نمای کلی ایران
+const map = L.map('map').setView([32.5, 53.5], 5);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors',
+    maxZoom: 19
+}).addTo(map);
+
+// انتخاب نقطه با کلیک روی نقشه
+map.on('click', function(event) {
+    setLocation(event.latlng.lat, event.latlng.lng);
+});
+
+function setLocation(lat, lng) {
+    selectedLat = lat;
+    selectedLng = lng;
+
+    if (marker) {
+        marker.setLatLng([lat, lng]);
+    } else {
+        marker = L.marker([lat, lng]).addTo(map);
+    }
+
+    document.getElementById('locationStatus').innerText =
+        'موقعیت انتخاب شد: ' +
+        lat.toFixed(6) + ' ، ' + lng.toFixed(6);
+}
+
+function clearLocation() {
+    selectedLat = null;
+    selectedLng = null;
+
+    if (marker) {
+        map.removeLayer(marker);
+        marker = null;
+    }
+
+    document.getElementById('locationStatus').innerText =
+        'هنوز موقعیتی انتخاب نشده است.';
+}
+
+// دریافت موقعیت فعلی با اجازه مشتری
+function getCurrentLocation() {
+    if (!navigator.geolocation) {
+        alert('مرورگر شما امکان دریافت موقعیت را ندارد.');
+        return;
+    }
+
+    document.getElementById('locationStatus').innerText =
+        'در حال دریافت موقعیت...';
+
+    navigator.geolocation.getCurrentPosition(
+        function(position) {
+            const lat = position.coords.latitude;
+            const lng = position.coords.longitude;
+
+            map.setView([lat, lng], 16);
+            setLocation(lat, lng);
+        },
+        function(error) {
+            document.getElementById('locationStatus').innerText =
+                'موقعیت دریافت نشد. می‌توانی روی نقشه کلیک کنی.';
+
+            alert(
+                'دریافت موقعیت ممکن نشد. اجازه دسترسی به موقعیت را بررسی کن یا روی نقشه محل را انتخاب کن.'
+            );
+        },
+        {
+            enableHighAccuracy: true,
+            timeout: 15000,
+            maximumAge: 0
+        }
+    );
+}
+
+// انتخاب محصول از کارت‌ها
+function selectProduct(product) {
+    document.getElementById('productSelect').value = product;
+    updateTotal();
+}
+
+// محاسبه مبلغ
+function updateTotal() {
+    const product = document.getElementById('productSelect').value;
+    let quantity = Number(document.getElementById('quantity').value);
+
+    if (!Number.isFinite(quantity) || quantity < 1) {
+        quantity = 1;
+    }
+
+    quantity = Math.min(quantity, 20);
+
+    document.getElementById('quantity').value = quantity;
+
+    const total = prices[product] * quantity;
+
+    document.getElementById('totalPrice').innerText =
+        'مبلغ محصولات: ' + total.toLocaleString('fa-IR') + ' تومان';
+}
+
+// ساخت متن سفارش
+function makeOrderText() {
+    const name = document.getElementById('customerName').value.trim();
+    const product = document.getElementById('productSelect').value;
+    const quantity = Number(document.getElementById('quantity').value);
+    const address = document.getElementById('address').value.trim();
+    const notes = document.getElementById('notes').value.trim();
+
+    if (!name) {
+        alert('لطفاً نام مشتری را وارد کن.');
+        return null;
+    }
+
+    if (!address && selectedLat === null) {
+        alert('لطفاً آدرس را بنویس یا روی نقشه موقعیت را انتخاب کن.');
+        return null;
+    }
+
+    const total = prices[product] * quantity;
+
+    let message =
+        '🌿 سفارش جدید از فروشگاه هدیه بهار\n\n' +
+        'نام مشتری: ' + name + '\n' +
+        'محصول: ' + product + '\n' +
+        'تعداد: ' + quantity + '\n' +
+        'مبلغ محصولات: ' + total.toLocaleString('fa-IR') + ' تومان\n';
+
+    if (address) {
+        message += 'آدرس: ' + address + '\n';
+    }
+
+    if (selectedLat !== null) {
+        message +=
+            'موقعیت روی نقشه:\n' +
+            'https://www.openstreetmap.org/?mlat=' +
+            selectedLat + '&mlon=' + selectedLng +
+            '#map=17/' + selectedLat + '/' + selectedLng + '\n';
+    }
+
+    if (notes) {
+        message += 'توضیحات: ' + notes + '\n';
+    }
+
+    message +=
+        '\nهزینه ارسال پس از مشخص شدن مقصد محاسبه می‌شود.';
+
+    return message;
+}
+
+// کپی متن سفارش
+async function copyOrder() {
+    const message = makeOrderText();
+
+    if (!message) return;
+
+    try {
+        await navigator.clipboard.writeText(message);
+        alert('متن سفارش کپی شد! حالا وارد ایتا شو و آن را ارسال کن.');
+    } catch (error) {
+        // روش جایگزین برای مرورگرهایی که Clipboard API ندارند
+        const textarea = document.createElement('textarea');
+        textarea.value = message;
+        document.body.appendChild(textarea);
+        textarea.select();
+
+        try {
+            document.execCommand('copy');
+            alert('متن سفارش کپی شد! حالا وارد ایتا شو و آن را ارسال کن.');
+        } catch (copyError) {
+            alert('کپی خودکار انجام نشد. لطفاً دوباره تلاش کن.');
+        }
+
+        textarea.remove();
+    }
+}
+</script>
 
 </body>
 </html>
