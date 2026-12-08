@@ -1,403 +1,344 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#315b43">
-
 <title>هدیه بهار | فروشگاه محصولات دست‌بافت</title>
-<meta name="description" content="فروشگاه هدیه بهار؛ شال، کلاه، کیف و محصولات زیبا و دست‌بافت.">
-
-<!-- نقشه -->
-<link rel="stylesheet"
-href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<meta name="description" content="فروشگاه هدیه بهار؛ محصولات دست‌بافت، شال، کلاه، کیف، عروسک و اکسسوری.">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
 <style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+:root{
+ --green:#315b43;
+ --green2:#66865e;
+ --pale:#e9eddf;
+ --cream:#f8f7ef;
+ --ink:#304537;
+ --muted:#718075;
 }
-
-html {
-    scroll-behavior: smooth;
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+ font-family:Tahoma,sans-serif;
+ background:var(--cream);
+ color:var(--ink);
+ line-height:1.9
 }
-
-body {
-    font-family: Tahoma, sans-serif;
-    background: #f8f7ef;
-    color: #304537;
-    line-height: 2;
+a{text-decoration:none;color:inherit}
+button,input,select,textarea{font:inherit}
+header{
+ background:var(--green);
+ color:white;
+ padding:13px 6%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:15px;
+ flex-wrap:wrap;
+ position:sticky;
+ top:0;
+ z-index:1000;
+ box-shadow:0 3px 15px #0002
 }
-
-a {
-    text-decoration: none;
+.logo{font-size:24px;font-weight:bold}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{font-size:13px;color:white}
+nav a:hover{color:#e5d6a6}
+.hero{
+ padding:55px 18px 38px;
+ text-align:center;
+ background:linear-gradient(135deg,#e6eadc,#c4d5bf)
 }
-
-header {
-    background: #315b43;
-    color: white;
-    padding: 15px 7%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 15px;
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    box-shadow: 0 3px 15px #0002;
+.hero h1{
+ font-size:clamp(25px,4vw,38px);
+ color:var(--green);
+ margin-bottom:8px
 }
-
-.logo {
-    font-size: 25px;
-    font-weight: bold;
+.hero p{margin-bottom:22px}
+.search-wrap{
+ max-width:680px;
+ margin:22px auto 0;
+ position:relative
 }
-
-nav {
-    display: flex;
-    gap: 22px;
-    flex-wrap: wrap;
+.search-wrap input{
+ width:100%;
+ padding:16px 52px 16px 18px;
+ border:2px solid #d5dfd0;
+ border-radius:35px;
+ background:white;
+ outline:none;
+ font-size:15px;
+ box-shadow:0 5px 18px #0000000c
 }
-
-nav a {
-    color: white;
-    font-size: 14px;
+.search-wrap input:focus{border-color:var(--green2)}
+.search-icon{
+ position:absolute;
+ right:19px;
+ top:50%;
+ transform:translateY(-50%);
+ font-size:20px
 }
-
-nav a:hover {
-    color: #e5d6a6;
+.search-hint{font-size:12px;color:#607064;margin-top:8px}
+section{padding:52px 6%}
+.section-title{
+ text-align:center;
+ color:var(--green);
+ font-size:27px;
+ margin-bottom:26px
 }
-
-.hero {
-    min-height: 390px;
-    padding: 80px 20px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    background: linear-gradient(135deg, #e6eadc, #c4d5bf);
+.button{
+ display:inline-block;
+ background:var(--green);
+ color:white;
+ padding:11px 24px;
+ border:0;
+ border-radius:28px;
+ cursor:pointer
 }
-
-.hero h1 {
-    color: #315b43;
-    font-size: 38px;
-    margin-bottom: 15px;
+.button:hover{background:#203f2e}
+.button.light{background:var(--pale);color:var(--green)}
+.categories{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+ gap:20px
 }
-
-.hero p {
-    font-size: 18px;
-    margin-bottom: 25px;
+.category-card{
+ background:white;
+ border:1px solid #e6e9df;
+ border-radius:19px;
+ overflow:hidden;
+ box-shadow:0 5px 18px #0000000b;
+ cursor:pointer;
+ transition:.2s
 }
-
-.button {
-    display: inline-block;
-    background: #315b43;
-    color: white;
-    padding: 12px 28px;
-    border-radius: 30px;
-    border: none;
-    cursor: pointer;
-    font-family: inherit;
-    font-size: 15px;
-    transition: .25s;
+.category-card:hover{
+ transform:translateY(-5px);
+ box-shadow:0 10px 24px #0002
 }
-
-.button:hover {
-    background: #203f2e;
-    transform: translateY(-3px);
+.category-card img{
+ width:100%;
+ height:175px;
+ object-fit:cover;
+ background:#e8ebdf;
+ display:block
 }
-
-.button-light {
-    background: #e6eadc;
-    color: #315b43;
+.category-placeholder{
+ height:175px;
+ display:grid;
+ place-items:center;
+ background:linear-gradient(135deg,#e7ecdf,#cbd9c5);
+ font-size:52px
 }
-
-section {
-    padding: 65px 7%;
+.category-info{padding:13px;text-align:center}
+.category-info h3{color:var(--green);font-size:17px}
+.category-info p{font-size:12px;color:var(--muted);margin-top:4px}
+.product-area{background:#f0f1e8}
+.toolbar{
+ max-width:1100px;
+ margin:0 auto 22px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ flex-wrap:wrap
 }
-
-.section-title {
-    text-align: center;
-    font-size: 29px;
-    color: #315b43;
-    margin-bottom: 35px;
+.toolbar select{
+ padding:10px 13px;
+ border:1px solid #d5dfd0;
+ border-radius:12px;
+ background:white;
+ color:var(--ink)
 }
-
-.about {
-    max-width: 850px;
-    text-align: center;
-    margin: auto;
-    font-size: 17px;
+.products{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:22px;
+ max-width:1200px;
+ margin:auto
 }
-
-.about-box {
-    background: white;
-    padding: 35px;
-    border-radius: 20px;
-    box-shadow: 0 5px 25px #0000000b;
+.product{
+ background:white;
+ border:1px solid #e7eadd;
+ border-radius:18px;
+ overflow:hidden;
+ text-align:center;
+ padding-bottom:17px;
+ box-shadow:0 5px 18px #0000000b
 }
-
-.products {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 25px;
+.product img{
+ width:100%;
+ height:220px;
+ object-fit:cover;
+ background:#e9e9df;
+ cursor:pointer
 }
-
-.product {
-    background: white;
-    border-radius: 20px;
-    overflow: hidden;
-    text-align: center;
-    padding-bottom: 22px;
-    box-shadow: 0 5px 20px #00000010;
-    transition: .3s;
-    border: 1px solid #e9ebdf;
+.product h3{
+ color:var(--green);
+ font-size:17px;
+ margin:10px 8px 3px
 }
-
-.product:hover {
-    transform: translateY(-7px);
-    box-shadow: 0 12px 25px #00000019;
+.product .tags{font-size:12px;color:var(--muted);padding:0 10px}
+.price{font-weight:bold;color:var(--green);font-size:17px;margin:8px}
+.product-actions{
+ display:flex;
+ gap:8px;
+ justify-content:center;
+ flex-wrap:wrap;
+ padding:0 10px
 }
-
-.product img {
-    width: 100%;
-    height: 245px;
-    object-fit: cover;
-    background: #e9e9df;
+.small-btn{
+ border:0;
+ border-radius:22px;
+ padding:8px 15px;
+ background:var(--green);
+ color:white;
+ cursor:pointer;
+ font-size:13px
 }
-
-.product h3 {
-    color: #315b43;
-    font-size: 19px;
-    margin: 12px;
+.small-btn.secondary{background:var(--pale);color:var(--green)}
+.empty{
+ grid-column:1/-1;
+ background:white;
+ border-radius:16px;
+ padding:30px;
+ text-align:center;
+ color:var(--muted)
 }
-
-.product p {
-    padding: 0 12px;
-    font-size: 14px;
-    color: #69766b;
+.about-box,.order-container{
+ max-width:900px;
+ margin:auto;
+ background:white;
+ padding:30px;
+ border-radius:20px;
+ box-shadow:0 5px 22px #0000000b;
+ text-align:center
 }
-
-.price {
-    color: #315b43;
-    font-weight: bold;
-    font-size: 20px;
-    margin: 12px;
+.shipping{background:#e9eddf;text-align:center}
+.shipping-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+ gap:18px;
+ max-width:900px;
+ margin:25px auto 0
 }
-
-.order-btn {
-    display: inline-block;
-    color: white;
-    background: #66865e;
-    padding: 9px 25px;
-    border-radius: 25px;
-    margin-top: 5px;
+.shipping-card{background:white;padding:20px;border-radius:16px}
+.shipping-card h3{color:var(--green);margin-bottom:7px}
+.order-section{background:#f0f1e8}
+.order-container{text-align:right}
+.form-group{margin-bottom:17px}
+.form-group label{
+ display:block;
+ font-weight:bold;
+ color:var(--green);
+ margin-bottom:7px
 }
-
-.order-btn:hover {
-    background: #315b43;
+.form-group input,.form-group select,.form-group textarea{
+ width:100%;
+ padding:12px;
+ border:1px solid #d8dfd3;
+ border-radius:11px;
+ background:#fcfcf9;
+ color:var(--ink)
 }
-
-.shipping {
-    background: #e9eddf;
-    border-radius: 25px;
-    margin: 20px;
-    text-align: center;
+.form-group textarea{min-height:85px;resize:vertical}
+#map{
+ height:310px;
+ width:100%;
+ border-radius:14px;
+ border:2px solid #d8dfd3;
+ margin:13px 0;
+ z-index:1
 }
-
-.shipping-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 20px;
-    max-width: 900px;
-    margin: 30px auto;
+.map-buttons{display:flex;gap:9px;flex-wrap:wrap}
+.map-help,.hint{font-size:12px;color:var(--muted)}
+.location-status,.total{
+ background:var(--pale);
+ color:var(--green);
+ padding:12px;
+ border-radius:11px;
+ margin:12px 0
 }
-
-.shipping-card {
-    background: white;
-    padding: 23px;
-    border-radius: 18px;
+.total{text-align:center;font-size:17px;font-weight:bold}
+.copy-button,.eitaa-button{
+ display:block;
+ width:100%;
+ text-align:center;
+ padding:14px;
+ border:0;
+ border-radius:13px;
+ margin-top:11px;
+ cursor:pointer
 }
-
-.shipping-card h3 {
-    color: #315b43;
-    margin-bottom: 10px;
+.copy-button{background:var(--pale);color:var(--green)}
+.eitaa-button{background:var(--green);color:white}
+footer{
+ background:var(--green);
+ color:white;
+ text-align:center;
+ padding:27px 12px
 }
-
-/* فرم سفارش */
-
-.order-section {
-    background: #f0f1e8;
+footer p{font-size:13px;margin-top:5px}
+.modal-backdrop{
+ display:none;
+ position:fixed;
+ inset:0;
+ background:#0009;
+ z-index:2000;
+ padding:18px;
+ overflow:auto;
+ align-items:center;
+ justify-content:center
 }
-
-.order-container {
-    max-width: 850px;
-    margin: auto;
-    background: white;
-    padding: 30px;
-    border-radius: 22px;
-    box-shadow: 0 5px 25px #0000000d;
+.modal-backdrop.show{display:flex}
+.modal{
+ background:white;
+ width:min(560px,100%);
+ border-radius:20px;
+ padding:22px;
+ position:relative;
+ text-align:center
 }
-
-.form-group {
-    margin-bottom: 20px;
+.modal img{
+ width:100%;
+ max-height:300px;
+ object-fit:contain;
+ background:#f0f1e8;
+ border-radius:13px
 }
-
-.form-group label {
-    display: block;
-    font-weight: bold;
-    margin-bottom: 8px;
-    color: #315b43;
+.modal h2{color:var(--green);margin:12px}
+.close-modal{
+ position:absolute;
+ left:12px;
+ top:9px;
+ border:0;
+ background:#e9eddf;
+ color:var(--green);
+ border-radius:50%;
+ width:35px;
+ height:35px;
+ cursor:pointer;
+ font-size:20px
 }
-
-.form-group input,
-.form-group select,
-.form-group textarea {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid #d8dfd3;
-    border-radius: 12px;
-    font-family: inherit;
-    font-size: 14px;
-    background: #fcfcf9;
-    color: #304537;
-}
-
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
-    outline: 2px solid #8ca88a;
-}
-
-.form-group textarea {
-    resize: vertical;
-    min-height: 90px;
-}
-
-#map {
-    height: 350px;
-    width: 100%;
-    border-radius: 15px;
-    border: 2px solid #d8dfd3;
-    margin: 15px 0;
-    z-index: 1;
-}
-
-.map-buttons {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-}
-
-.map-help {
-    color: #68796b;
-    font-size: 13px;
-    margin-top: 8px;
-}
-
-.location-status {
-    background: #edf3e8;
-    color: #315b43;
-    border-radius: 10px;
-    padding: 12px;
-    margin-top: 12px;
-    font-size: 13px;
-}
-
-.total {
-    background: #e9eddf;
-    border-radius: 12px;
-    padding: 15px;
-    margin: 20px 0;
-    font-weight: bold;
-    color: #315b43;
-    text-align: center;
-    font-size: 18px;
-}
-
-.eitaa-button {
-    display: block;
-    width: 100%;
-    text-align: center;
-    background: #315b43;
-    color: white;
-    padding: 15px;
-    border-radius: 14px;
-    font-family: inherit;
-    font-size: 16px;
-    border: none;
-    cursor: pointer;
-    margin-top: 12px;
-}
-
-.copy-button {
-    display: block;
-    width: 100%;
-    text-align: center;
-    background: #e8eddf;
-    color: #315b43;
-    padding: 14px;
-    border-radius: 14px;
-    font-family: inherit;
-    font-size: 15px;
-    border: none;
-    cursor: pointer;
-    margin-top: 12px;
-}
-
-.contact {
-    text-align: center;
-}
-
-footer {
-    background: #315b43;
-    color: white;
-    text-align: center;
-    padding: 30px 15px;
-}
-
-footer p {
-    font-size: 13px;
-    margin-top: 7px;
-}
-
-@media(max-width: 600px) {
-    header {
-        justify-content: center;
-        text-align: center;
-    }
-
-    nav {
-        justify-content: center;
-        gap: 12px;
-    }
-
-    nav a {
-        font-size: 12px;
-    }
-
-    .hero h1 {
-        font-size: 27px;
-    }
-
-    .hero p {
-        font-size: 15px;
-    }
-
-    .section-title {
-        font-size: 24px;
-    }
-
-    .order-container {
-        padding: 18px;
-    }
-
-    #map {
-        height: 300px;
-    }
+.management-tools{max-width:1100px;margin:0 auto 20px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.management-panel{max-width:1100px;margin:0 auto 24px;background:#fff;border:1px solid #dce5d8;border-radius:18px;padding:22px;box-shadow:0 5px 18px #0000000b}
+.management-panel h3{color:var(--green);margin:8px 0 14px}
+.management-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.management-panel label{display:block;color:var(--green);font-weight:bold;margin-bottom:5px}
+.management-panel input,.management-panel select{width:100%;padding:11px;border:1px solid #d5dfd0;border-radius:10px;background:#fcfcf9}
+.management-panel .form-group{margin-bottom:12px}
+.management-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.danger-btn{background:#a94343!important;color:#fff!important}
+.management-note{font-size:12px;color:var(--muted);margin:10px 0}
+.management-divider{border:0;border-top:1px solid #e6eadf;margin:20px 0}
+.hidden{display:none!important}
+@media(max-width:650px){
+ header{justify-content:center;text-align:center}
+ nav{justify-content:center;gap:11px}
+ .hero{padding-top:38px}
+ section{padding:38px 5%}
+ .category-card img,.category-placeholder{height:145px}
+ .product img{height:190px}
 }
 </style>
 </head>
@@ -405,410 +346,1292 @@ footer p {
 <body>
 
 <header>
-    <div class="logo">🌿 هدیه بهار</div>
-
-    <nav>
-        <a href="#home">خانه</a>
-        <a href="#about">درباره ما</a>
-        <a href="#products">محصولات</a>
-        <a href="#shipping">ارسال</a>
-        <a href="#order">ثبت سفارش</a>
-    </nav>
+ <div class="logo">🌿 هدیه بهار</div>
+ <nav>
+  <a href="#home">خانه</a>
+  <a href="#categories">دسته‌بندی‌ها</a>
+  <a href="#productsArea">محصولات</a>
+  <a href="#shipping">ارسال</a>
+  <a href="#order">ثبت سفارش</a>
+ </nav>
 </header>
 
 <main>
 
 <div class="hero" id="home">
-    <h1>به دنیای زیبای هدیه بهار خوش آمدید 🌸</h1>
-    <p>هنر دست، زیبایی و عشق در هر گره</p>
-    <a href="#products" class="button">مشاهده محصولات</a>
+ <h1>به دنیای زیبای هدیه بهار خوش آمدید 🌸</h1>
+ <p>هنر دست، زیبایی و عشق در هر گره</p>
+ <a class="button" href="#categories">مشاهده دسته‌بندی‌ها</a>
+
+ <div class="search-wrap">
+  <span class="search-icon">🔎</span>
+  <input id="searchInput" type="search"
+   placeholder="نام یا رنگ محصول را جست‌وجو کن؛ مثلاً آبی..."
+   autocomplete="off">
+ </div>
+
+ <div class="search-hint">
+  مثلاً بنویس: آبی، کلاه، کیف یا عروسک
+ </div>
 </div>
 
-<section id="about">
-    <h2 class="section-title">درباره هدیه بهار</h2>
-    <div class="about about-box">
-        <p>
-            به هدیه بهار خوش آمدید!
-            اینجا دنیایی از هنر، خلاقیت و زیبایی است.
-            محصولات ما با عشق و دقت بافته می‌شوند
-            تا زیبایی هنر دست را به شما هدیه بدهند.
-        </p>
-        <br>
-        <h3>💚 هر گره، یک ذره عشق؛ هر بافت، یک دنیا زیبایی</h3>
-    </div>
+<section id="categories">
+ <h2 class="section-title">دسته‌بندی محصولات هدیه بهار</h2>
+ <div class="categories" id="categoryGrid"></div>
 </section>
 
-<section id="products">
-    <h2 class="section-title">محصولات هدیه بهار</h2>
+<section id="productsArea" class="product-area">
+ <h2 class="section-title" id="productsHeading">همه محصولات</h2>
 
-    <div class="products">
+ <div class="toolbar">
+  <span id="resultCount">محصولات فروشگاه</span>
+  <select id="categoryFilter">
+   <option value="all">همه دسته‌ها</option>
+   <option value="wearables">شال، کلاه و دستکش</option>
+   <option value="adult">لباس بزرگسال</option>
+   <option value="child">لباس کودک</option>
+   <option value="bags">کیف</option>
+   <option value="dolls">عروسک و اکسسوری</option>
+  </select>
+ </div>
 
-        <div class="product">
-            <img src="images/scarf.jpg" alt="شال دست‌بافت">
-            <h3>شال‌های دست‌بافت</h3>
-            <p>شال‌های زیبا و خاص با هنر دست</p>
-            <div class="price">۳٬۵۰۰٬۰۰۰ تومان</div>
-            <a href="#order" class="order-btn"
-               onclick="selectProduct('شال')">سفارش محصول</a>
-        </div>
+ <div class="management-tools">
+  <button type="button" class="button" onclick="toggleManagement()">⚙️ مدیریت محصولات</button>
+  <button type="button" class="button light" onclick="openAddProduct()">➕ افزودن محصول</button>
+  <button type="button" class="button light" onclick="openEditProduct()">✏️ ویرایش / حذف محصول</button>
+ </div>
 
-        <div class="product">
-            <img src="images/hat.jpg" alt="کلاه بافتنی">
-            <h3>کلاه‌های بافتنی</h3>
-            <p>کلاه‌های جذاب و دوست‌داشتنی</p>
-            <div class="price">۱٬۲۰۰٬۰۰۰ تومان</div>
-            <a href="#order" class="order-btn"
-               onclick="selectProduct('کلاه')">سفارش محصول</a>
-        </div>
+ <div class="management-panel hidden" id="managementPanel">
+  <h2 class="section-title" style="font-size:22px;margin-bottom:12px">مدیریت محصولات هدیه بهار</h2>
+  <p class="management-note">تغییرات این نسخه فقط در همین مرورگر و دستگاه ذخیره می‌شود و هنوز برای مشتریان دیگر همگام‌سازی آنلاین نمی‌شود.</p>
 
-        <div class="product">
-            <img src="images/bag.jpg" alt="کیف قلاب‌بافی">
-            <h3>کیف‌های قلاب‌بافی</h3>
-            <p>کیف‌های هنری و دست‌ساز</p>
-            <div class="price">۱٬۷۰۰٬۰۰۰ تومان</div>
-            <a href="#order" class="order-btn"
-               onclick="selectProduct('کیف')">سفارش محصول</a>
-        </div>
-
-        <div class="product">
-            <img src="images/other.jpg" alt="محصولات متنوع">
-            <h3>محصولات متنوع</h3>
-            <p>زیبایی و خلاقیت در هر بافت</p>
-            <div class="price">۷۵۰٬۰۰۰ تومان</div>
-            <a href="#order" class="order-btn"
-               onclick="selectProduct('محصولات متنوع')">سفارش محصول</a>
-        </div>
-
+  <div id="addProductPanel">
+   <h3>➕ افزودن محصول جدید</h3>
+   <div class="management-grid">
+    <div class="form-group">
+     <label for="newProductName">نام محصول</label>
+     <input id="newProductName" type="text" maxlength="80" placeholder="مثلاً کلاه بافتنی">
     </div>
+    <div class="form-group">
+     <label for="newProductPrice">قیمت به تومان</label>
+     <input id="newProductPrice" type="number" min="0" step="1000" placeholder="مثلاً 1200000">
+    </div>
+    <div class="form-group">
+     <label for="newProductCategory">دسته‌بندی</label>
+     <select id="newProductCategory">
+      <option value="wearables">شال، کلاه و دستکش</option>
+      <option value="adult">لباس بزرگسال</option>
+      <option value="child">لباس کودک</option>
+      <option value="bags">کیف</option>
+      <option value="dolls">عروسک و اکسسوری</option>
+     </select>
+    </div>
+    <div class="form-group">
+     <label for="newProductImage">انتخاب تصویر</label>
+     <input id="newProductImage" type="file" accept="image/*">
+    </div>
+   </div>
+   <div class="management-actions">
+    <button type="button" class="button" onclick="addProduct()">ثبت محصول جدید</button>
+   </div>
+  </div>
+
+  <hr class="management-divider">
+
+  <div id="editProductPanel">
+   <h3>✏️ ویرایش یا حذف محصول</h3>
+   <div class="management-grid">
+    <div class="form-group">
+     <label for="manageProductSelect">انتخاب محصول</label>
+     <select id="manageProductSelect"></select>
+    </div>
+    <div class="form-group">
+     <label for="editProductName">نام محصول</label>
+     <input id="editProductName" type="text" maxlength="80">
+    </div>
+    <div class="form-group">
+     <label for="editProductPrice">قیمت به تومان (خالی = اعلام قیمت بعداً)</label>
+     <input id="editProductPrice" type="number" min="0" step="1000">
+    </div>
+    <div class="form-group">
+     <label for="editProductCategory">دسته‌بندی</label>
+     <select id="editProductCategory">
+      <option value="wearables">شال، کلاه و دستکش</option>
+      <option value="adult">لباس بزرگسال</option>
+      <option value="child">لباس کودک</option>
+      <option value="bags">کیف</option>
+      <option value="dolls">عروسک و اکسسوری</option>
+     </select>
+    </div>
+    <div class="form-group">
+     <label for="editProductImage">تغییر تصویر (اختیاری)</label>
+     <input id="editProductImage" type="file" accept="image/*">
+    </div>
+   </div>
+   <div class="management-actions">
+    <button type="button" class="button" onclick="saveProductEdits()">ذخیره ویرایش</button>
+    <button type="button" class="button danger-btn" onclick="deleteProduct()">🗑️ حذف محصول انتخاب‌شده</button>
+   </div>
+  </div>
+ </div>
+
+ <div class="products" id="productGrid"></div>
+</section>
+
+<section id="about">
+ <h2 class="section-title">درباره هدیه بهار</h2>
+ <div class="about-box">
+  <p>
+   به هدیه بهار خوش آمدید! اینجا دنیایی از هنر، خلاقیت و زیبایی است.
+   محصولات ما با عشق و دقت بافته می‌شوند تا زیبایی هنر دست را به شما هدیه بدهند.
+  </p>
+  <h3 style="color:#315b43;margin-top:12px">
+   💚 هر گره، یک ذره عشق؛ هر بافت، یک دنیا زیبایی
+  </h3>
+ </div>
 </section>
 
 <section id="shipping" class="shipping">
-    <h2 class="section-title">🚚 شرایط ارسال سفارش‌ها</h2>
+ <h2 class="section-title">🚚 شرایط ارسال سفارش‌ها</h2>
+ <p>محصولات هدیه بهار با دقت بسته‌بندی می‌شوند.</p>
 
-    <p>
-        محصولات هدیه بهار با دقت بسته‌بندی می‌شوند
-        تا با خیال راحت به دست شما برسند.
-    </p>
-
-    <div class="shipping-grid">
-
-        <div class="shipping-card">
-            <h3>📦 بسته‌بندی</h3>
-            <p>بسته‌بندی با دقت و توجه به جزئیات</p>
-        </div>
-
-        <div class="shipping-card">
-            <h3>🚚 روش ارسال</h3>
-            <p>با هماهنگی مشتری مشخص می‌شود.</p>
-        </div>
-
-        <div class="shipping-card">
-            <h3>💰 هزینه ارسال</h3>
-            <p>بر اساس مقصد و روش ارسال محاسبه می‌شود.</p>
-        </div>
-
-    </div>
+ <div class="shipping-grid">
+  <div class="shipping-card">
+   <h3>📦 بسته‌بندی</h3>
+   <p>بسته‌بندی با دقت و توجه به جزئیات</p>
+  </div>
+  <div class="shipping-card">
+   <h3>🚚 روش ارسال</h3>
+   <p>با هماهنگی مشتری مشخص می‌شود.</p>
+  </div>
+  <div class="shipping-card">
+   <h3>💰 هزینه ارسال</h3>
+   <p>بر اساس مقصد و روش ارسال محاسبه می‌شود.</p>
+  </div>
+ </div>
 </section>
 
 <section id="order" class="order-section">
-    <h2 class="section-title">ثبت سفارش 🌷</h2>
+ <h2 class="section-title">ثبت سفارش 🌷</h2>
 
-    <div class="order-container">
+ <div class="order-container">
 
-        <div class="form-group">
-            <label for="customerName">نام مشتری</label>
-            <input id="customerName" type="text"
-                   placeholder="نام خود را وارد کنید">
-        </div>
+  <div class="form-group">
+   <label for="customerName">نام مشتری</label>
+   <input id="customerName" type="text" placeholder="نام خود را وارد کنید">
+  </div>
 
-        <div class="form-group">
-            <label for="productSelect">انتخاب محصول</label>
-            <select id="productSelect" onchange="updateTotal()">
-                <option value="شال">شال - ۳٬۵۰۰٬۰۰۰ تومان</option>
-                <option value="کلاه">کلاه - ۱٬۲۰۰٬۰۰۰ تومان</option>
-                <option value="کیف">کیف - ۱٬۷۰۰٬۰۰۰ تومان</option>
-                <option value="محصولات متنوع">محصولات متنوع - ۷۵۰٬۰۰۰ تومان</option>
-            </select>
-        </div>
+  <div class="form-group">
+   <label for="productSelect">محصول انتخاب‌شده</label>
+   <select id="productSelect"></select>
+  </div>
 
-        <div class="form-group">
-            <label for="quantity">تعداد</label>
-            <input id="quantity" type="number"
-                   min="1" max="20" value="1"
-                   oninput="updateTotal()">
-        </div>
+  <div class="form-group">
+   <label for="quantity">تعداد</label>
+   <input id="quantity" type="number" min="1" max="20" value="1">
+  </div>
 
-        <div class="total" id="totalPrice">
-            مبلغ محصولات: ۳٬۵۰۰٬۰۰۰ تومان
-        </div>
+  <div class="total" id="totalPrice">مبلغ محصولات: انتخاب محصول</div>
 
-        <div class="form-group">
-            <label>📍 انتخاب موقعیت روی نقشه</label>
+  <div class="form-group">
+   <label>📍 انتخاب موقعیت روی نقشه</label>
 
-            <div class="map-buttons">
-                <button type="button" class="button"
-                        onclick="getCurrentLocation()">
-                    استفاده از موقعیت فعلی من
-                </button>
+   <div class="map-buttons">
+    <button type="button" class="button" onclick="getCurrentLocation()">
+     استفاده از موقعیت فعلی من
+    </button>
+    <button type="button" class="button light" onclick="clearLocation()">
+     پاک کردن موقعیت
+    </button>
+   </div>
 
-                <button type="button" class="button button-light"
-                        onclick="clearLocation()">
-                    پاک کردن موقعیت
-                </button>
-            </div>
+   <div id="map"></div>
+   <p class="map-help">روی نقشه کلیک کن تا محل موردنظرت مشخص شود.</p>
+   <div class="location-status" id="locationStatus">
+    هنوز موقعیتی انتخاب نشده است.
+   </div>
+  </div>
 
-            <div id="map"></div>
+  <div class="form-group">
+   <label for="address">آدرس کامل</label>
+   <textarea id="address" placeholder="استان، شهر، خیابان، کوچه و پلاک را بنویسید"></textarea>
+  </div>
 
-            <p class="map-help">
-                روی نقشه کلیک کن تا محل موردنظرت مشخص شود.
-                برای جابه‌جایی نشانگر، روی محل جدید کلیک کن.
-            </p>
+  <div class="form-group">
+   <label for="notes">توضیحات سفارش</label>
+   <textarea id="notes" placeholder="رنگ، اندازه یا توضیحات دیگر..."></textarea>
+  </div>
 
-            <div class="location-status" id="locationStatus">
-                هنوز موقعیتی انتخاب نشده است.
-            </div>
-        </div>
+  <button class="copy-button" type="button" onclick="copyOrder()">
+   📋 کپی متن سفارش
+  </button>
 
-        <div class="form-group">
-            <label for="address">آدرس کامل (اختیاری اما پیشنهاد می‌شود)</label>
-            <textarea id="address"
-                      placeholder="استان، شهر، خیابان، کوچه و پلاک را بنویسید"></textarea>
-        </div>
+  <a class="eitaa-button"
+   href="https://eitaa.com/joinchat/117311194C514da7fd15"
+   target="_blank" rel="noopener">
+   ورود به گروه ایتا و ارسال سفارش
+  </a>
 
-        <div class="form-group">
-            <label for="notes">توضیحات سفارش (اختیاری)</label>
-            <textarea id="notes"
-                      placeholder="رنگ، اندازه یا توضیحات دیگر..."></textarea>
-        </div>
+  <p class="hint" style="text-align:center;margin-top:12px">
+   ابتدا متن سفارش را کپی کن، سپس وارد گروه ایتا شو و آن را ارسال کن.
+  </p>
 
-        <button class="copy-button" type="button"
-                onclick="copyOrder()">
-            📋 کپی متن سفارش
-        </button>
-
-        <a class="eitaa-button"
-           href="https://eitaa.com/joinchat/117311194C514da7fd15"
-           target="_blank" rel="noopener">
-            ورود به گروه ایتا و ارسال سفارش
-        </a>
-
-        <p style="font-size:12px;color:#68796b;text-align:center;margin-top:15px">
-            ابتدا متن سفارش را کپی کن، سپس وارد گروه ایتا شو
-            و آن را در گروه ارسال کن.
-        </p>
-
-    </div>
-</section>
-
-<section id="contact" class="contact">
-    <h2 class="section-title">ارتباط با هدیه بهار 💚</h2>
-    <p>برای مشاهده نمونه‌کارها و ثبت سفارش به گروه ما بپیوندید.</p>
-    <br>
-    <a class="button"
-       href="https://eitaa.com/joinchat/117311194C514da7fd15"
-       target="_blank" rel="noopener">
-        ورود به ایتا
-    </a>
+ </div>
 </section>
 
 </main>
 
 <footer>
-    <h3>هدیه بهار 🌸</h3>
-    <p>هر گره، یک ذره عشق؛ هر بافت، یک دنیا زیبایی</p>
-    <p>تمامی حقوق محفوظ است ©</p>
+ <h3>هدیه بهار 🌸</h3>
+ <p>هر گره، یک ذره عشق؛ هر بافت، یک دنیا زیبایی</p>
+ <p>تمامی حقوق محفوظ است ©</p>
 </footer>
+
+<div class="modal-backdrop" id="productModal" onclick="backdropClose(event)">
+ <div class="modal">
+  <button class="close-modal" onclick="closeModal()">×</button>
+  <img id="modalImage" src="" alt="">
+  <h2 id="modalName"></h2>
+  <p id="modalDescription"></p>
+  <div class="price" id="modalPrice"></div>
+  <p class="hint" id="modalTags"></p>
+  <button class="button" id="modalOrderButton">سفارش این محصول</button>
+ </div>
+</div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-<script>
-const prices = {
-    "شال": 3500000,
-    "کلاه": 1200000,
-    "کیف": 1700000,
-    "محصولات متنوع": 750000
-};
+<script>// ===============================
+// دسته‌بندی محصولات
+// ===============================
 
-let selectedLat = null;
-let selectedLng = null;
-let marker = null;
+const categories = [
+ {id:"wearables",name:"شال، کلاه و دستکش",icon:"🧣",description:"شال، کلاه و دستکش دست‌بافت"},
+ {id:"adult",name:"لباس بزرگسال",icon:"🧥",description:"لباس‌های دست‌بافت بزرگسال"},
+ {id:"child",name:"لباس کودک",icon:"🧸",description:"لباس‌های زیبای کودک"},
+ {id:"bags",name:"کیف",icon:"👜",description:"کیف‌های دست‌بافت"},
+ {id:"dolls",name:"عروسک و اکسسوری",icon:"🧶",description:"عروسک و اکسسوری دست‌ساز"}
+];
 
-// ساخت نقشه با نمای کلی ایران
-const map = L.map('map').setView([32.5, 53.5], 5);
+// ===============================
+// محصولات اولیه فروشگاه
+// ===============================
 
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    attribution: '&copy; OpenStreetMap contributors',
-    maxZoom: 19
-}).addTo(map);
+const products = [
+ {
+  id:"scarf",
+  name:"شال دست‌بافت",
+  category:"wearables",
+  image:"images/scarf.jpg",
+  price:3500000,
+  colors:[],
+  tags:["شال","بافتنی","دست‌بافت"],
+  description:"شال زیبا و خاص با هنر دست"
+ },
+ {
+  id:"hat",
+  name:"کلاه بافتنی",
+  category:"wearables",
+  image:"images/hat.jpg",
+  price:1200000,
+  colors:[],
+  tags:["کلاه","بافتنی","دست‌بافت"],
+  description:"کلاه جذاب و دوست‌داشتنی"
+ },
+ {
+  id:"hat1",
+  name:"کلاه دست‌بافت",
+  category:"wearables",
+  image:"images/hat1.jpg",
+  price:null,
+  colors:[],
+  tags:["کلاه","بافتنی","دست‌بافت"],
+  description:"کلاه دست‌بافت"
+ },
+ {
+  id:"gloves1",
+  name:"دستکش دست‌بافت",
+  category:"wearables",
+  image:"images/dastkesh1.jpg",
+  price:null,
+  colors:[],
+  tags:["دستکش","بافتنی","دست‌بافت"],
+  description:"دستکش دست‌بافت"
+ },
+ {
+  id:"bag",
+  name:"کیف قلاب‌بافی",
+  category:"bags",
+  image:"images/bag.jpg",
+  price:1700000,
+  colors:[],
+  tags:["کیف","قلاب‌بافی","دست‌بافت"],
+  description:"کیف هنری و دست‌ساز"
+ },
+ {
+  id:"ghoor1",
+  name:"عروسک قلاب‌بافی ۱",
+  category:"dolls",
+  image:"images/ghoor1.jpg",
+  price:null,
+  colors:[],
+  tags:["عروسک","اکسسوری","قلاب‌بافی"],
+  description:"محصول دست‌ساز"
+ },
+ {
+  id:"ghoor2",
+  name:"عروسک قلاب‌بافی ۲",
+  category:"dolls",
+  image:"images/ghoor2.jpg",
+  price:null,
+  colors:[],
+  tags:["عروسک","اکسسوری","قلاب‌بافی"],
+  description:"محصول دست‌ساز"
+ },
+ {
+  id:"heyvan1",
+  name:"عروسک حیوان",
+  category:"dolls",
+  image:"images/heyvan1.jpg",
+  price:null,
+  colors:[],
+  tags:["عروسک","حیوان","اکسسوری","قلاب‌بافی"],
+  description:"عروسک حیوانی دست‌ساز"
+ }
+];
 
-// انتخاب نقطه با کلیک روی نقشه
-map.on('click', function(event) {
-    setLocation(event.latlng.lat, event.latlng.lng);
+// ===============================
+// ذخیره‌سازی محصولات
+// ===============================
+
+const PRODUCTS_STORAGE_KEY="hediyeBaharProducts_v1";
+
+try{
+ const savedProducts=localStorage.getItem(PRODUCTS_STORAGE_KEY);
+
+ if(savedProducts){
+  const parsed=JSON.parse(savedProducts);
+
+  if(Array.isArray(parsed)){
+   products.splice(0,products.length,...parsed);
+  }
+ }
+}catch(error){
+ console.warn("خطا در خواندن محصولات ذخیره‌شده:",error);
+}
+
+function persistProducts(){
+ try{
+  localStorage.setItem(
+   PRODUCTS_STORAGE_KEY,
+   JSON.stringify(products)
+  );
+
+  return true;
+ }catch(error){
+  alert("ذخیره انجام نشد. ممکن است حجم تصاویر زیاد باشد.");
+  return false;
+ }
+}
+
+// ===============================
+// ابزارهای کمکی
+// ===============================
+
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,ch=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[ch]));
+}
+
+function money(number){
+ return Number(number).toLocaleString("fa-IR")+" تومان";
+}
+
+function normalize(text){
+ return String(text||"")
+  .toLowerCase()
+  .replace(/[يى]/g,"ی")
+  .replace(/ك/g,"ک")
+  .replace(/\u0640/g,"")
+  .replace(/[ًٌٍَُِّْ]/g,"")
+  .trim();
+}
+
+function productPrice(product){
+ if(product.price===null||product.price===undefined){
+  return "قیمت به‌زودی اعلام می‌شود";
+ }
+
+ return money(product.price);
+}
+
+function getCategory(id){
+ return categories.find(category=>category.id===id);
+}
+
+// ===============================
+// نمایش دسته‌بندی‌ها
+// ===============================
+
+function renderCategories(){
+ const grid=document.getElementById("categoryGrid");
+
+ grid.innerHTML="";
+
+ categories.forEach(category=>{
+  const items=products.filter(
+   product=>product.category===category.id
+  );
+
+  const card=document.createElement("article");
+  card.className="category-card";
+
+  if(items.length){
+   const product=items[0];
+
+   card.innerHTML=`
+    <img
+     src="${escapeHTML(product.image)}"
+     alt="${escapeHTML(category.name)}"
+     onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden')">
+
+    <div class="category-placeholder hidden">
+     ${category.icon}
+    </div>
+
+    <div class="category-info">
+     <h3>${escapeHTML(category.name)}</h3>
+     <p>${items.length.toLocaleString("fa-IR")} محصول</p>
+    </div>
+   `;
+  }else{
+   card.innerHTML=`
+    <div class="category-placeholder">
+     ${category.icon}
+    </div>
+
+    <div class="category-info">
+     <h3>${escapeHTML(category.name)}</h3>
+     <p>${escapeHTML(category.description)}</p>
+    </div>
+   `;
+  }
+
+  card.addEventListener("click",()=>{
+   showCategory(category.id);
+  });
+
+  grid.appendChild(card);
+ });
+}
+
+// ===============================
+// نمایش محصولات
+// ===============================
+
+function renderProducts(list,heading){
+ const grid=document.getElementById("productGrid");
+
+ document.getElementById("productsHeading").textContent=
+  heading||"محصولات فروشگاه";
+
+ document.getElementById("resultCount").textContent=
+  list.length.toLocaleString("fa-IR")+" محصول";
+
+ grid.innerHTML="";
+
+ if(!list.length){
+  grid.innerHTML=`
+   <div class="empty">
+    محصولی پیدا نشد.
+   </div>
+  `;
+
+  return;
+ }
+
+ list.forEach(product=>{
+  const card=document.createElement("article");
+  card.className="product";
+
+  const tags=[
+   ...(product.colors||[]),
+   ...(product.tags||[])
+  ].join("، ");
+
+  card.innerHTML=`
+   <img
+    src="${escapeHTML(product.image)}"
+    alt="${escapeHTML(product.name)}"
+    onerror="this.onerror=null;this.src='images/other.jpg'">
+
+   <h3>${escapeHTML(product.name)}</h3>
+
+   <div class="tags">
+    ${escapeHTML(tags)}
+   </div>
+
+   <div class="price">
+    ${productPrice(product)}
+   </div>
+
+   <div class="product-actions">
+    <button class="small-btn" type="button">
+     مشاهده محصول
+    </button>
+
+    <button class="small-btn secondary" type="button">
+     سفارش
+    </button>
+   </div>
+  `;
+
+  const buttons=card.querySelectorAll("button");
+
+  buttons[0].addEventListener("click",()=>{
+   openProduct(product.id);
+  });
+
+  buttons[1].addEventListener("click",()=>{
+   orderProduct(product.id);
+  });
+
+  grid.appendChild(card);
+ });
+}
+
+// ===============================
+// انتخاب دسته‌بندی
+// ===============================
+
+function showCategory(id){
+ document.getElementById("categoryFilter").value=id;
+ document.getElementById("searchInput").value="";
+
+ const category=getCategory(id);
+
+ renderProducts(
+  products.filter(product=>product.category===id),
+  category?category.name:"محصولات"
+ );
+
+ document.getElementById("productsArea")
+  .scrollIntoView({behavior:"smooth"});
+}
+
+// ===============================
+// جست‌وجوی محصولات
+// ===============================
+
+function searchProducts(){
+ const query=normalize(
+  document.getElementById("searchInput").value
+ );
+
+ document.getElementById("categoryFilter").value="all";
+
+ if(!query){
+  renderProducts(products,"همه محصولات");
+  return;
+ }
+
+ const results=products.filter(product=>{
+  const category=getCategory(product.category);
+
+  const searchable=[
+   product.name,
+   product.description,
+   category?.name,
+   ...(product.colors||[]),
+   ...(product.tags||[])
+  ].join(" ");
+
+  return normalize(searchable).includes(query);
+ });
+
+ renderProducts(results,"نتایج جست‌وجو");
+}
+
+document.getElementById("searchInput")
+ .addEventListener("input",searchProducts);
+
+document.getElementById("categoryFilter")
+ .addEventListener("change",event=>{
+  document.getElementById("searchInput").value="";
+
+  if(event.target.value==="all"){
+   renderProducts(products,"همه محصولات");
+  }else{
+   showCategory(event.target.value);
+  }
 });
 
-function setLocation(lat, lng) {
-    selectedLat = lat;
-    selectedLng = lng;
+// ===============================
+// جزئیات محصول
+// ===============================
 
-    if (marker) {
-        marker.setLatLng([lat, lng]);
-    } else {
-        marker = L.marker([lat, lng]).addTo(map);
-    }
+function openProduct(id){
+ const product=products.find(item=>item.id===id);
 
-    document.getElementById('locationStatus').innerText =
-        'موقعیت انتخاب شد: ' +
-        lat.toFixed(6) + ' ، ' + lng.toFixed(6);
+ if(!product)return;
+
+ document.getElementById("modalImage").src=product.image;
+ document.getElementById("modalImage").alt=product.name;
+
+ document.getElementById("modalName").textContent=
+  product.name;
+
+ document.getElementById("modalDescription").textContent=
+  product.description||"محصول دست‌بافت هدیه بهار";
+
+ document.getElementById("modalPrice").textContent=
+  productPrice(product);
+
+ document.getElementById("modalTags").textContent=
+  [...(product.colors||[]),...(product.tags||[])].join(" · ");
+
+ document.getElementById("modalOrderButton").onclick=()=>{
+  orderProduct(id);
+ };
+
+ document.getElementById("productModal").classList.add("show");
 }
 
-function clearLocation() {
-    selectedLat = null;
-    selectedLng = null;
-
-    if (marker) {
-        map.removeLayer(marker);
-        marker = null;
-    }
-
-    document.getElementById('locationStatus').innerText =
-        'هنوز موقعیتی انتخاب نشده است.';
+function closeModal(){
+ document.getElementById("productModal")
+  .classList.remove("show");
 }
 
-// دریافت موقعیت فعلی با اجازه مشتری
-function getCurrentLocation() {
-    if (!navigator.geolocation) {
-        alert('مرورگر شما امکان دریافت موقعیت را ندارد.');
-        return;
-    }
-
-    document.getElementById('locationStatus').innerText =
-        'در حال دریافت موقعیت...';
-
-    navigator.geolocation.getCurrentPosition(
-        function(position) {
-            const lat = position.coords.latitude;
-            const lng = position.coords.longitude;
-
-            map.setView([lat, lng], 16);
-            setLocation(lat, lng);
-        },
-        function(error) {
-            document.getElementById('locationStatus').innerText =
-                'موقعیت دریافت نشد. می‌توانی روی نقشه کلیک کنی.';
-
-            alert(
-                'دریافت موقعیت ممکن نشد. اجازه دسترسی به موقعیت را بررسی کن یا روی نقشه محل را انتخاب کن.'
-            );
-        },
-        {
-            enableHighAccuracy: true,
-            timeout: 15000,
-            maximumAge: 0
-        }
-    );
+function backdropClose(event){
+ if(event.target.id==="productModal"){
+  closeModal();
+ }
 }
 
-// انتخاب محصول از کارت‌ها
-function selectProduct(product) {
-    document.getElementById('productSelect').value = product;
-    updateTotal();
+// ===============================
+// فرم سفارش
+// ===============================
+
+function fillOrderSelect(){
+ const select=document.getElementById("productSelect");
+
+ select.innerHTML="";
+
+ products.forEach(product=>{
+  const option=document.createElement("option");
+
+  option.value=product.id;
+
+  option.textContent=
+   product.name+" — "+
+   (product.price===null?"قیمت نامشخص":money(product.price));
+
+  select.appendChild(option);
+ });
 }
 
-// محاسبه مبلغ
-function updateTotal() {
-    const product = document.getElementById('productSelect').value;
-    let quantity = Number(document.getElementById('quantity').value);
+function updateTotal(){
+ const id=document.getElementById("productSelect").value;
 
-    if (!Number.isFinite(quantity) || quantity < 1) {
-        quantity = 1;
-    }
+ const product=products.find(item=>item.id===id);
 
-    quantity = Math.min(quantity, 20);
+ let quantity=Number(
+  document.getElementById("quantity").value
+ );
 
-    document.getElementById('quantity').value = quantity;
+ if(!Number.isFinite(quantity)||quantity<1){
+  quantity=1;
+ }
 
-    const total = prices[product] * quantity;
+ quantity=Math.min(quantity,20);
 
-    document.getElementById('totalPrice').innerText =
-        'مبلغ محصولات: ' + total.toLocaleString('fa-IR') + ' تومان';
+ document.getElementById("quantity").value=quantity;
+
+ let text="مبلغ محصولات: ";
+
+ if(!product){
+  text+="محصولی انتخاب نشده است.";
+ }else if(product.price===null){
+  text+="پس از هماهنگی اعلام می‌شود.";
+ }else{
+  text+=money(product.price*quantity);
+ }
+
+ document.getElementById("totalPrice").textContent=text;
 }
 
+document.getElementById("productSelect")
+ .addEventListener("change",updateTotal);
+
+document.getElementById("quantity")
+ .addEventListener("input",updateTotal);
+
+function orderProduct(id){
+ const select=document.getElementById("productSelect");
+
+ select.value=id;
+
+ updateTotal();
+
+ closeModal();
+
+ document.getElementById("order")
+  .scrollIntoView({behavior:"smooth"});
+}
+
+// ===============================
+// نقشه و موقعیت
+// ===============================
+
+let selectedLat=null;
+let selectedLng=null;
+let marker=null;
+let map=null;
+
+function initMap(){
+ if(!window.L){
+  document.getElementById("locationStatus").textContent=
+   "نقشه بارگذاری نشد. لطفاً آدرس را دستی وارد کن.";
+
+  return;
+ }
+
+ map=L.map("map").setView([32.5,53.5],5);
+
+ L.tileLayer(
+  "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+  {
+   attribution:"© OpenStreetMap contributors",
+   maxZoom:19
+  }
+ ).addTo(map);
+
+ map.on("click",event=>{
+  setLocation(
+   event.latlng.lat,
+   event.latlng.lng
+  );
+ });
+
+ setTimeout(()=>{
+  map.invalidateSize();
+ },500);
+}
+
+function setLocation(lat,lng){
+ selectedLat=lat;
+ selectedLng=lng;
+
+ if(marker){
+  marker.setLatLng([lat,lng]);
+ }else if(map){
+  marker=L.marker([lat,lng]).addTo(map);
+ }
+
+ document.getElementById("locationStatus").textContent=
+  "موقعیت انتخاب شد: "+
+  lat.toFixed(6)+" ، "+lng.toFixed(6);
+}
+
+function clearLocation(){
+ selectedLat=null;
+ selectedLng=null;
+
+ if(marker&&map){
+  map.removeLayer(marker);
+  marker=null;
+ }
+
+ document.getElementById("locationStatus").textContent=
+  "هنوز موقعیتی انتخاب نشده است.";
+}
+
+function getCurrentLocation(){
+ if(!navigator.geolocation){
+  alert("مرورگر شما امکان دریافت موقعیت را ندارد.");
+  return;
+ }
+
+ if(!map){
+  alert("نقشه هنوز بارگذاری نشده است.");
+  return;
+ }
+
+ document.getElementById("locationStatus").textContent=
+  "در حال دریافت موقعیت...";
+
+ navigator.geolocation.getCurrentPosition(
+  position=>{
+   const lat=position.coords.latitude;
+   const lng=position.coords.longitude;
+
+   map.setView([lat,lng],16);
+   setLocation(lat,lng);
+  },
+  ()=>{
+   document.getElementById("locationStatus").textContent=
+    "موقعیت دریافت نشد. روی نقشه کلیک کن.";
+
+   alert("دریافت موقعیت ممکن نشد. اجازه دسترسی مرورگر را بررسی کن.");
+  },
+  {
+   enableHighAccuracy:true,
+   timeout:15000,
+   maximumAge:0
+  }
+ );
+}
+
+// ===============================
 // ساخت متن سفارش
-function makeOrderText() {
-    const name = document.getElementById('customerName').value.trim();
-    const product = document.getElementById('productSelect').value;
-    const quantity = Number(document.getElementById('quantity').value);
-    const address = document.getElementById('address').value.trim();
-    const notes = document.getElementById('notes').value.trim();
+// ===============================
 
-    if (!name) {
-        alert('لطفاً نام مشتری را وارد کن.');
-        return null;
-    }
+function makeOrderText(){
+ const name=document.getElementById("customerName").value.trim();
 
-    if (!address && selectedLat === null) {
-        alert('لطفاً آدرس را بنویس یا روی نقشه موقعیت را انتخاب کن.');
-        return null;
-    }
+ const id=document.getElementById("productSelect").value;
 
-    const total = prices[product] * quantity;
+ const product=products.find(item=>item.id===id);
 
-    let message =
-        '🌿 سفارش جدید از فروشگاه هدیه بهار\n\n' +
-        'نام مشتری: ' + name + '\n' +
-        'محصول: ' + product + '\n' +
-        'تعداد: ' + quantity + '\n' +
-        'مبلغ محصولات: ' + total.toLocaleString('fa-IR') + ' تومان\n';
+ const quantity=Number(
+  document.getElementById("quantity").value
+ )||1;
 
-    if (address) {
-        message += 'آدرس: ' + address + '\n';
-    }
+ const address=document.getElementById("address").value.trim();
 
-    if (selectedLat !== null) {
-        message +=
-            'موقعیت روی نقشه:\n' +
-            'https://www.openstreetmap.org/?mlat=' +
-            selectedLat + '&mlon=' + selectedLng +
-            '#map=17/' + selectedLat + '/' + selectedLng + '\n';
-    }
+ const notes=document.getElementById("notes").value.trim();
 
-    if (notes) {
-        message += 'توضیحات: ' + notes + '\n';
-    }
+ if(!name){
+  alert("لطفاً نام مشتری را وارد کن.");
+  return null;
+ }
 
-    message +=
-        '\nهزینه ارسال پس از مشخص شدن مقصد محاسبه می‌شود.';
+ if(!product){
+  alert("لطفاً یک محصول انتخاب کن.");
+  return null;
+ }
 
-    return message;
+ if(!address&&selectedLat===null){
+  alert("لطفاً آدرس را وارد کن یا موقعیت را روی نقشه انتخاب کن.");
+  return null;
+ }
+
+ const total=product.price===null
+  ?"پس از هماهنگی اعلام می‌شود"
+  :money(product.price*quantity);
+
+ let message=
+  "🌿 سفارش جدید از فروشگاه هدیه بهار\n\n"+
+  "نام مشتری: "+name+"\n"+
+  "محصول: "+product.name+"\n"+
+  "تعداد: "+quantity+"\n"+
+  "مبلغ محصولات: "+total+"\n";
+
+ if(address){
+  message+="آدرس: "+address+"\n";
+ }
+
+ if(selectedLat!==null){
+  message+=
+   "موقعیت روی نقشه:\n"+
+   "https://www.openstreetmap.org/?mlat="+
+   selectedLat+"&mlon="+selectedLng+
+   "#map=17/"+selectedLat+"/"+selectedLng+"\n";
+ }
+
+ if(notes){
+  message+="توضیحات: "+notes+"\n";
+ }
+
+ message+="\nهزینه ارسال پس از مشخص شدن مقصد محاسبه می‌شود.";
+
+ return message;
 }
 
-// کپی متن سفارش
-async function copyOrder() {
-    const message = makeOrderText();
+async function copyOrder(){
+ const message=makeOrderText();
 
-    if (!message) return;
+ if(!message)return;
 
-    try {
-        await navigator.clipboard.writeText(message);
-        alert('متن سفارش کپی شد! حالا وارد ایتا شو و آن را ارسال کن.');
-    } catch (error) {
-        // روش جایگزین برای مرورگرهایی که Clipboard API ندارند
-        const textarea = document.createElement('textarea');
-        textarea.value = message;
-        document.body.appendChild(textarea);
-        textarea.select();
+ try{
+  await navigator.clipboard.writeText(message);
 
-        try {
-            document.execCommand('copy');
-            alert('متن سفارش کپی شد! حالا وارد ایتا شو و آن را ارسال کن.');
-        } catch (copyError) {
-            alert('کپی خودکار انجام نشد. لطفاً دوباره تلاش کن.');
-        }
+  alert("متن سفارش کپی شد. حالا وارد گروه ایتا شو و آن را ارسال کن.");
+ }catch(error){
+  const textarea=document.createElement("textarea");
 
-        textarea.remove();
-    }
+  textarea.value=message;
+  document.body.appendChild(textarea);
+  textarea.select();
+
+  try{
+   document.execCommand("copy");
+   alert("متن سفارش کپی شد.");
+  }catch(copyError){
+   alert("کپی انجام نشد. لطفاً دوباره تلاش کن.");
+  }
+
+  textarea.remove();
+ }
 }
+
+// ===============================
+// مدیریت محصولات
+// ===============================
+
+function toggleManagement(){
+ const panel=document.getElementById("managementPanel");
+
+ panel.classList.toggle("hidden");
+
+ refreshManageProductSelect();
+
+ panel.scrollIntoView({
+  behavior:"smooth",
+  block:"start"
+ });
+}
+
+function openAddProduct(){
+ document.getElementById("managementPanel")
+  .classList.remove("hidden");
+
+ document.getElementById("addProductPanel")
+  .scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+function openEditProduct(){
+ document.getElementById("managementPanel")
+  .classList.remove("hidden");
+
+ refreshManageProductSelect();
+
+ document.getElementById("editProductPanel")
+  .scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+function refreshManageProductSelect(){
+ const select=document.getElementById("manageProductSelect");
+
+ if(!select)return;
+
+ const previous=select.value;
+
+ select.innerHTML="";
+
+ products.forEach(product=>{
+  const option=document.createElement("option");
+
+  option.value=product.id;
+  option.textContent=product.name;
+
+  select.appendChild(option);
+ });
+
+ if(products.some(product=>product.id===previous)){
+  select.value=previous;
+ }
+
+ loadSelectedProductForEdit();
+}
+
+function loadSelectedProductForEdit(){
+ const id=document.getElementById("manageProductSelect").value;
+
+ const product=products.find(item=>item.id===id);
+
+ if(!product)return;
+
+ document.getElementById("editProductName").value=
+  product.name||"";
+
+ document.getElementById("editProductPrice").value=
+  product.price??"";
+
+ document.getElementById("editProductCategory").value=
+  product.category;
+
+ document.getElementById("editProductImage").value="";
+}
+
+document.getElementById("manageProductSelect")
+ .addEventListener("change",loadSelectedProductForEdit);
+
+// ===============================
+// فشرده‌سازی و خواندن تصویر
+// ===============================
+
+function readImageAsDataURL(file){
+ return new Promise((resolve,reject)=>{
+  if(!file){
+   resolve(null);
+   return;
+  }
+
+  if(!file.type.startsWith("image/")){
+   reject(new Error("فایل انتخاب‌شده تصویر نیست."));
+   return;
+  }
+
+  const reader=new FileReader();
+
+  reader.onload=()=>{
+   const img=new Image();
+
+   img.onload=()=>{
+    const max=1100;
+
+    const scale=Math.min(
+     1,
+     max/Math.max(img.width,img.height)
+    );
+
+    const canvas=document.createElement("canvas");
+
+    canvas.width=Math.max(1,Math.round(img.width*scale));
+    canvas.height=Math.max(1,Math.round(img.height*scale));
+
+    const context=canvas.getContext("2d");
+
+    if(!context){
+     reject(new Error("پردازش تصویر ممکن نشد."));
+     return;
+    }
+
+    context.drawImage(
+     img,
+     0,
+     0,
+     canvas.width,
+     canvas.height
+    );
+
+    resolve(canvas.toDataURL("image/jpeg",0.82));
+   };
+
+   img.onerror=()=>{
+    reject(new Error("خواندن تصویر ممکن نشد."));
+   };
+
+   img.src=reader.result;
+  };
+
+  reader.onerror=()=>{
+   reject(new Error("فایل تصویر خوانده نشد."));
+  };
+
+  reader.readAsDataURL(file);
+ });
+}
+
+// ===============================
+// افزودن محصول جدید
+// ===============================
+
+async function addProduct(){
+ const name=document.getElementById("newProductName").value.trim();
+
+ const priceText=document.getElementById("newProductPrice").value.trim();
+
+ const category=document.getElementById("newProductCategory").value;
+
+ const file=document.getElementById("newProductImage").files[0];
+
+ if(!name){
+  alert("نام محصول را وارد کن.");
+  return;
+ }
+
+ if(!file){
+  alert("لطفاً تصویر محصول را انتخاب کن.");
+  return;
+ }
+
+ if(
+  priceText!==""&&
+  (!Number.isFinite(Number(priceText))||Number(priceText)<0)
+ ){
+  alert("قیمت معتبر وارد کن.");
+  return;
+ }
+
+ try{
+  const newProduct={
+   id:"custom_"+Date.now()+"_"+Math.random().toString(36).slice(2,7),
+   name:name,
+   category:category,
+   image:await readImageAsDataURL(file),
+   price:priceText===""?null:Number(priceText),
+   colors:[],
+   tags:["محصول دست‌بافت"],
+   description:"محصول دست‌ساز هدیه بهار"
+  };
+
+  products.push(newProduct);
+
+  if(!persistProducts()){
+   products.pop();
+   return;
+  }
+
+  document.getElementById("newProductName").value="";
+  document.getElementById("newProductPrice").value="";
+  document.getElementById("newProductImage").value="";
+
+  refreshManageProductSelect();
+  refreshAllProducts();
+
+  alert("محصول با موفقیت اضافه شد.");
+
+ }catch(error){
+  alert(error.message||"افزودن محصول انجام نشد.");
+ }
+}
+
+// ===============================
+// ویرایش محصول
+// ===============================
+
+async function saveProductEdits(){
+ const id=document.getElementById("manageProductSelect").value;
+
+ const product=products.find(item=>item.id===id);
+
+ if(!product){
+  alert("ابتدا یک محصول انتخاب کن.");
+  return;
+ }
+
+ const name=document.getElementById("editProductName").value.trim();
+
+ const priceText=document.getElementById("editProductPrice").value.trim();
+
+ const category=document.getElementById("editProductCategory").value;
+
+ const file=document.getElementById("editProductImage").files[0];
+
+ if(!name){
+  alert("نام محصول نمی‌تواند خالی باشد.");
+  return;
+ }
+
+ if(
+  priceText!==""&&
+  (!Number.isFinite(Number(priceText))||Number(priceText)<0)
+ ){
+  alert("قیمت معتبر وارد کن.");
+  return;
+ }
+
+ const oldProduct={...product};
+
+ try{
+  product.name=name;
+  product.price=priceText===""?null:Number(priceText);
+  product.category=category;
+
+  if(file){
+   product.image=await readImageAsDataURL(file);
+  }
+
+  if(!persistProducts()){
+   Object.assign(product,oldProduct);
+   return;
+  }
+
+  refreshManageProductSelect();
+  refreshAllProducts();
+
+  alert("تغییرات با موفقیت ذخیره شد.");
+
+ }catch(error){
+  Object.assign(product,oldProduct);
+
+  alert(error.message||"ویرایش محصول انجام نشد.");
+ }
+}
+
+// ===============================
+// حذف محصول
+// ===============================
+
+function deleteProduct(){
+ const id=document.getElementById("manageProductSelect").value;
+
+ const index=products.findIndex(item=>item.id===id);
+
+ if(index<0){
+  alert("ابتدا یک محصول انتخاب کن.");
+  return;
+ }
+
+ const productName=products[index].name;
+
+ if(!confirm("محصول «"+productName+"» حذف شود؟")){
+  return;
+ }
+
+ const removed=products.splice(index,1)[0];
+
+ if(!persistProducts()){
+  products.splice(index,0,removed);
+  return;
+ }
+
+ refreshManageProductSelect();
+ refreshAllProducts();
+
+ alert("محصول حذف شد.");
+}
+
+// ===============================
+// تازه‌سازی همه قسمت‌ها
+// ===============================
+
+function refreshAllProducts(){
+ const query=document.getElementById("searchInput").value.trim();
+
+ const category=document.getElementById("categoryFilter").value;
+
+ fillOrderSelect();
+ updateTotal();
+ renderCategories();
+
+ if(query){
+  searchProducts();
+ }else if(category==="all"){
+  renderProducts(products,"همه محصولات");
+ }else{
+  const cat=getCategory(category);
+
+  renderProducts(
+   products.filter(product=>product.category===category),
+   cat?cat.name:"محصولات"
+  );
+ }
+}
+
+// ===============================
+// اجرای اولیه سایت
+// ===============================
+
+renderCategories();
+
+renderProducts(products,"همه محصولات");
+
+fillOrderSelect();
+
+updateTotal();
+
+refreshManageProductSelect();
+
+initMap();
+
 </script>
-
 </body>
 </html>
