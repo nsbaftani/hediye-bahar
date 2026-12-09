@@ -108,13 +108,39 @@ section{padding:42px 6%}
  text-align:center;
  padding-bottom:15px;
 }
-.product img{
+
+/* قاب عکس محصول و واترمارک */
+.product-photo{
  width:100%;
  height:230px;
- object-fit:cover;
+ position:relative;
+ overflow:hidden;
  background:#edf0e7;
+}
+.product-photo img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
  display:block;
 }
+
+/* واترمارک کم‌رنگ هدیه بهار */
+.product-photo::after{
+ content:"هدیه بهار";
+ position:absolute;
+ top:50%;
+ left:50%;
+ transform:translate(-50%,-50%) rotate(-15deg);
+ color:rgba(255,255,255,.48);
+ font-size:clamp(23px,4vw,35px);
+ font-weight:bold;
+ white-space:nowrap;
+ letter-spacing:2px;
+ text-shadow:0 1px 5px rgba(0,0,0,.22);
+ pointer-events:none;
+ user-select:none;
+}
+
 .product h3{color:var(--g);margin:8px}
 .price{font-weight:bold;color:var(--g);margin:7px}
 .product-desc{font-size:12px;color:#718075;padding:0 10px}
@@ -230,7 +256,7 @@ footer{
 @media(max-width:600px){
  header{justify-content:center;text-align:center}
  nav{justify-content:center}
- .product img{height:190px}
+ .product-photo{height:190px}
 }
 </style>
 
@@ -242,7 +268,6 @@ footer{
 
 <header>
  <div class="logo">🌿 هدیه بهار</div>
-
  <nav>
   <a href="#home">خانه</a>
   <a href="#categories">دسته‌بندی‌ها</a>
@@ -256,9 +281,7 @@ footer{
 <div class="hero" id="home">
  <h1>به دنیای زیبای هدیه بهار خوش آمدید 🌸</h1>
  <p>هنر دست، زیبایی و عشق در هر گره</p>
-
  <a class="button" href="#categories">مشاهده دسته‌بندی‌ها</a>
-
  <input class="search" id="search"
   placeholder="نام یا رنگ محصول را جست‌وجو کن...">
 </div>
@@ -270,10 +293,8 @@ footer{
 
 <section id="products" style="background:#f0f1e8">
  <h2 class="title" id="productsTitle">همه محصولات</h2>
-
  <div class="toolbar">
   <span id="count">در حال دریافت محصولات...</span>
-
   <select id="filter">
    <option value="all">همه دسته‌ها</option>
    <option value="wearables">شال، کلاه و دستکش</option>
@@ -282,16 +303,13 @@ footer{
    <option value="bags">کیف</option>
    <option value="dolls">عروسک و اکسسوری</option>
   </select>
-
   <button class="button light" id="refreshButton" type="button">
    🔄 تازه‌سازی محصولات
   </button>
  </div>
-
  <div class="products" id="productGrid">
   <div class="loading">در حال دریافت محصولات هدیه بهار... 🌿</div>
  </div>
-
  <p class="refresh-info" id="refreshInfo">
   محصولات به‌صورت خودکار به‌روزرسانی می‌شوند.
  </p>
@@ -299,9 +317,7 @@ footer{
 
 <section id="order">
  <h2 class="title">ثبت سفارش 🌷</h2>
-
  <div class="orderbox">
-
   <label for="customer">نام مشتری</label>
   <input id="customer" placeholder="نام خود را وارد کنید">
 
@@ -313,12 +329,9 @@ footer{
   <label for="quantity">تعداد</label>
   <input id="quantity" type="number" min="1" max="20" value="1">
 
-  <div class="total" id="total">
-   مبلغ محصولات: انتخاب محصول
-  </div>
+  <div class="total" id="total">مبلغ محصولات: انتخاب محصول</div>
 
   <label>📍 انتخاب موقعیت روی نقشه</label>
-
   <button class="button" type="button" id="locationButton">
    استفاده از موقعیت فعلی من
   </button>
@@ -350,7 +363,6 @@ footer{
   <p style="font-size:12px;text-align:center;margin-top:10px">
    ابتدا متن سفارش را کپی کن، سپس وارد گروه ایتا شو و آن را ارسال کن.
   </p>
-
  </div>
 </section>
 
@@ -363,10 +375,6 @@ footer{
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 <script>
-/***************************************
- * تنظیمات اصلی فروشگاه
- ***************************************/
-
 const API_URL =
  "https://script.google.com/macros/s/AKfycbxZ5ggssNXKEnlHIGCAZzI3iBMoG0I0dnRZ8Oav9kIhMYa0xMNSUf6Jt16-JFsjbr8/exec";
 
@@ -385,90 +393,65 @@ let lat = null;
 let lng = null;
 let isLoading = false;
 
-
-/***************************************
- * ابزارهای کمکی
- ***************************************/
-
 function money(number){
  return Number(number).toLocaleString("fa-IR") + " تومان";
 }
 
 function escapeHTML(value){
- return String(value ?? "").replace(/[&<>"']/g, function(c){
+ return String(value ?? "").replace(/[&<>"']/g,function(c){
   return {
-   "&":"&amp;",
-   "<":"&lt;",
-   ">":"&gt;",
-   '"':"&quot;",
-   "'":"&#39;"
+   "&":"&amp;","<":"&lt;",">":"&gt;",
+   '"':"&quot;","'":"&#39;"
   }[c];
  });
 }
 
 function priceText(product){
- if(
-  product.price === null ||
-  product.price === undefined ||
-  product.price === ""
- ){
+ if(product.price === null ||
+    product.price === undefined ||
+    product.price === ""){
   return "قیمت به‌زودی اعلام می‌شود";
  }
-
  return money(product.price);
 }
 
+/* اصلاح لینک عکس Google Drive */
+function getDriveImageUrls(rawUrl){
+ const raw = String(rawUrl || "").trim();
+ if(!raw) return [];
 
-/***************************************
- * اصلاح لینک عکس Google Drive
- ***************************************/
+ let fileId = "";
 
+ try{
+  const url = new URL(raw);
+  fileId = url.searchParams.get("id") || "";
 
-function getDriveImageUrls(rawUrl) {
-  const raw = String(rawUrl || "").trim();
-  if (!raw) return [];
-
-  let fileId = "";
-
-  try {
-    const url = new URL(raw);
-
-    fileId = url.searchParams.get("id") || "";
-
-    if (!fileId) {
-      const match = url.pathname.match(/\/d\/([^/]+)/);
-      if (match) fileId = match[1];
-    }
-  } catch (e) {
-    return [];
+  if(!fileId){
+   const match = url.pathname.match(/\/d\/([^/]+)/);
+   if(match) fileId = match[1];
   }
-
-  if (fileId) {
-    return [
-      "https://drive.google.com/thumbnail?id=" +
-        encodeURIComponent(fileId) + "&sz=w1000",
-      "https://drive.google.com/uc?export=view&id=" +
-        encodeURIComponent(fileId),
-      "https://lh3.googleusercontent.com/d/" +
-        encodeURIComponent(fileId)
-    ];
-  }
-
-  if (/^https?:\/\//i.test(raw)) return [raw];
-
+ }catch(e){
   return [];
+ }
+
+ if(fileId){
+  return [
+   "https://drive.google.com/thumbnail?id=" +
+    encodeURIComponent(fileId) + "&sz=w1000",
+   "https://drive.google.com/uc?export=view&id=" +
+    encodeURIComponent(fileId),
+   "https://lh3.googleusercontent.com/d/" +
+    encodeURIComponent(fileId)
+  ];
+ }
+
+ if(/^https?:\/\//i.test(raw)) return [raw];
+ return [];
 }
 
-
-
-/***************************************
- * دریافت محصولات از Google Apps Script
- * استفاده از JSONP برای جلوگیری از مشکل CORS
- ***************************************/
-
+/* دریافت محصولات از Apps Script */
 function loadProducts(){
  if(isLoading) return;
-
  isLoading = true;
 
  const grid = document.getElementById("productGrid");
@@ -483,18 +466,15 @@ function loadProducts(){
   "hediyeBaharCallback_" + Date.now() + "_" +
   Math.floor(Math.random() * 100000);
 
- let script = document.createElement("script");
+ const script = document.createElement("script");
  let finished = false;
 
  function finish(){
   if(finished) return;
   finished = true;
-
   isLoading = false;
 
-  if(script.parentNode){
-   script.parentNode.removeChild(script);
-  }
+  if(script.parentNode) script.parentNode.removeChild(script);
 
   try{
    delete window[callbackName];
@@ -515,11 +495,10 @@ function loadProducts(){
 
   refreshInfo.textContent =
    "دریافت اطلاعات ناموفق بود. دوباره تازه‌سازی را امتحان کن.";
- }, 20000);
+ },20000);
 
  window[callbackName] = function(data){
   if(finished) return;
-
   clearTimeout(timeout);
 
   try{
@@ -545,10 +524,9 @@ function loadProducts(){
    finish();
    refresh();
 
-   const now = new Date().toLocaleTimeString("fa-IR");
-
    refreshInfo.textContent =
-    "آخرین به‌روزرسانی: " + now +
+    "آخرین به‌روزرسانی: " +
+    new Date().toLocaleTimeString("fa-IR") +
     " | تازه‌سازی خودکار هر ۳۰ ثانیه";
 
   }catch(error){
@@ -556,9 +534,7 @@ function loadProducts(){
 
    if(products.length === 0){
     grid.innerHTML =
-     '<div class="error-message">' +
-     'اطلاعات دریافتی از سرور قابل خواندن نیست.' +
-     '</div>';
+     '<div class="error-message">اطلاعات دریافتی از سرور قابل خواندن نیست.</div>';
    }
   }
  };
@@ -575,8 +551,7 @@ function loadProducts(){
   }
  };
 
- script.src =
-  API_URL +
+ script.src = API_URL +
   "?action=products&callback=" +
   encodeURIComponent(callbackName) +
   "&_=" + Date.now();
@@ -584,11 +559,7 @@ function loadProducts(){
  document.body.appendChild(script);
 }
 
-
-/***************************************
- * نمایش دسته‌بندی‌ها
- ***************************************/
-
+/* دسته‌بندی‌ها */
 function renderCategories(){
  const grid = document.getElementById("categoryGrid");
  grid.innerHTML = "";
@@ -607,19 +578,19 @@ function renderCategories(){
    '<p>' + count.toLocaleString("fa-IR") + ' محصول</p>';
 
   el.addEventListener("click",function(){
-   showCategory(category.id);
+   document.getElementById("filter").value = category.id;
+   refresh();
+   document.getElementById("products").scrollIntoView({
+    behavior:"smooth"
+   });
   });
 
   grid.appendChild(el);
  });
 }
 
-
-/***************************************
- * نمایش تصویر محصول با آدرس جایگزین
- ***************************************/
-
-function setProductImage(img, rawUrl){
+/* بارگذاری عکس */
+function setProductImage(img,rawUrl){
  const urls = getDriveImageUrls(rawUrl);
 
  if(!urls.length){
@@ -644,11 +615,7 @@ function setProductImage(img, rawUrl){
  img.src = urls[0];
 }
 
-
-/***************************************
- * نمایش محصولات
- ***************************************/
-
+/* نمایش محصولات همراه واترمارک */
 function renderProducts(list,title){
  document.getElementById("productsTitle").textContent =
   title || "همه محصولات";
@@ -669,6 +636,9 @@ function renderProducts(list,title){
   const card = document.createElement("article");
   card.className = "product";
 
+  const photo = document.createElement("div");
+  photo.className = "product-photo";
+
   const img = document.createElement("img");
   img.alt = product.name;
   img.loading = "lazy";
@@ -688,7 +658,8 @@ function renderProducts(list,title){
   description.textContent =
    product.description || "محصول دست‌بافت هدیه بهار";
 
-  card.appendChild(img);
+  photo.appendChild(img);
+  card.appendChild(photo);
   card.appendChild(name);
   card.appendChild(price);
   card.appendChild(description);
@@ -697,21 +668,13 @@ function renderProducts(list,title){
  });
 }
 
-
-/***************************************
- * فیلتر و جست‌وجو
- ***************************************/
-
+/* جست‌وجو و فیلتر */
 function refresh(){
  renderCategories();
 
- const selected =
-  document.getElementById("filter").value;
-
- const query =
-  document.getElementById("search").value
-   .trim()
-   .toLowerCase();
+ const selected = document.getElementById("filter").value;
+ const query = document.getElementById("search").value
+  .trim().toLowerCase();
 
  let list = products.slice();
 
@@ -724,9 +687,7 @@ function refresh(){
  if(query){
   list = list.filter(function(p){
    return (
-    p.name + " " +
-    p.description + " " +
-    p.category
+    p.name + " " + p.description + " " + p.category
    ).toLowerCase().includes(query);
   });
  }
@@ -737,7 +698,6 @@ function refresh(){
   const category = categories.find(function(c){
    return c.id === selected;
   });
-
   title = category ? category.name : "محصولات";
  }
 
@@ -745,26 +705,18 @@ function refresh(){
  fillOrder();
 }
 
-document.getElementById("filter").addEventListener(
- "change",refresh
-);
+document.getElementById("filter").addEventListener("change",refresh);
 
-document.getElementById("search").addEventListener(
- "input",function(){
-  document.getElementById("filter").value = "all";
-  refresh();
- }
-);
+document.getElementById("search").addEventListener("input",function(){
+ document.getElementById("filter").value = "all";
+ refresh();
+});
 
 document.getElementById("refreshButton").addEventListener(
  "click",loadProducts
 );
 
-
-/***************************************
- * انتخاب محصول برای سفارش
- ***************************************/
-
+/* انتخاب محصول برای سفارش */
 function fillOrder(){
  const select = document.getElementById("productSelect");
  const oldValue = select.value;
@@ -777,11 +729,9 @@ function fillOrder(){
  }else{
   products.forEach(function(product){
    const option = document.createElement("option");
-
    option.value = product.id;
    option.textContent =
     product.name + " — " + priceText(product);
-
    select.appendChild(option);
   });
 
@@ -797,17 +747,12 @@ function fillOrder(){
 
 function updateTotal(){
  const id = document.getElementById("productSelect").value;
-
  const product = products.find(function(p){
   return p.id === id;
  });
 
- let quantity = Number(
-  document.getElementById("quantity").value
- ) || 1;
-
+ let quantity = Number(document.getElementById("quantity").value) || 1;
  quantity = Math.max(1,Math.min(20,quantity));
-
  document.getElementById("quantity").value = quantity;
 
  const total = document.getElementById("total");
@@ -828,16 +773,11 @@ function updateTotal(){
 document.getElementById("productSelect").addEventListener(
  "change",updateTotal
 );
-
 document.getElementById("quantity").addEventListener(
  "input",updateTotal
 );
 
-
-/***************************************
- * نقشه و انتخاب موقعیت
- ***************************************/
-
+/* نقشه */
 function initMap(){
  if(!window.L) return;
 
@@ -845,9 +785,7 @@ function initMap(){
 
  L.tileLayer(
   "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
-  {
-   attribution:"© OpenStreetMap"
-  }
+  {attribution:"© OpenStreetMap"}
  ).addTo(map);
 
  map.on("click",function(event){
@@ -866,8 +804,7 @@ function setLocation(a,b){
  }
 
  document.getElementById("locationStatus").textContent =
-  "موقعیت انتخاب شد: " +
-  a.toFixed(5) + " ، " + b.toFixed(5);
+  "موقعیت انتخاب شد: " + a.toFixed(5) + " ، " + b.toFixed(5);
 }
 
 function getLocation(){
@@ -885,17 +822,13 @@ function getLocation(){
   function(position){
    const a = position.coords.latitude;
    const b = position.coords.longitude;
-
    map.setView([a,b],16);
    setLocation(a,b);
   },
   function(){
    alert("دریافت موقعیت ممکن نشد. روی نقشه کلیک کن.");
   },
-  {
-   enableHighAccuracy:true,
-   timeout:15000
-  }
+  {enableHighAccuracy:true,timeout:15000}
  );
 }
 
@@ -903,30 +836,17 @@ document.getElementById("locationButton").addEventListener(
  "click",getLocation
 );
 
-
-/***************************************
- * کپی متن سفارش
- ***************************************/
-
+/* کپی سفارش */
 async function copyOrder(){
- const name =
-  document.getElementById("customer").value.trim();
-
- const id =
-  document.getElementById("productSelect").value;
-
+ const name = document.getElementById("customer").value.trim();
+ const id = document.getElementById("productSelect").value;
  const product = products.find(function(p){
   return p.id === id;
  });
 
- const quantity =
-  Number(document.getElementById("quantity").value) || 1;
-
- const address =
-  document.getElementById("address").value.trim();
-
- const notes =
-  document.getElementById("notes").value.trim();
+ const quantity = Number(document.getElementById("quantity").value) || 1;
+ const address = document.getElementById("address").value.trim();
+ const notes = document.getElementById("notes").value.trim();
 
  if(!name){
   alert("نام مشتری را وارد کن.");
@@ -949,15 +869,10 @@ async function copyOrder(){
   "محصول: " + product.name + "\n" +
   "تعداد: " + quantity + "\n" +
   "مبلغ: " +
-  (
-   product.price === null ?
-   "پس از هماهنگی" :
-   money(product.price * quantity)
-  ) + "\n";
+  (product.price === null ?
+   "پس از هماهنگی" : money(product.price * quantity)) + "\n";
 
- if(address){
-  message += "آدرس: " + address + "\n";
- }
+ if(address) message += "آدرس: " + address + "\n";
 
  if(lat !== null){
   message +=
@@ -965,9 +880,7 @@ async function copyOrder(){
    lat + "&mlon=" + lng + "\n";
  }
 
- if(notes){
-  message += "توضیحات: " + notes + "\n";
- }
+ if(notes) message += "توضیحات: " + notes + "\n";
 
  try{
   await navigator.clipboard.writeText(message);
@@ -981,26 +894,16 @@ document.getElementById("copyButton").addEventListener(
  "click",copyOrder
 );
 
-
-/***************************************
- * شروع فروشگاه
- ***************************************/
-
+/* شروع فروشگاه */
 initMap();
 loadProducts();
 
-// تازه‌سازی خودکار هر ۳۰ ثانیه
 setInterval(function(){
- if(!document.hidden){
-  loadProducts();
- }
+ if(!document.hidden) loadProducts();
 },30000);
 
-// تازه‌سازی هنگام برگشت به صفحه
 document.addEventListener("visibilitychange",function(){
- if(!document.hidden){
-  loadProducts();
- }
+ if(!document.hidden) loadProducts();
 });
 </script>
 
