@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -10,54 +11,101 @@
 
 <style>
 :root{
- --g:#315b43;--g2:#66865e;--p:#e9eddf;
- --bg:#f8f7ef;--ink:#304537;
+ --g:#315b43;
+ --g2:#66865e;
+ --p:#e9a9bd;
+ --p2:#f8e5eb;
+ --cream:#fff8f1;
+ --bg:#f8f7ef;
+ --ink:#304537;
+ --border:#e8dce0;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.9}
+html{scroll-behavior:smooth}
+body{
+ font-family:Tahoma,sans-serif;
+ background:var(--bg);
+ color:var(--ink);
+ line-height:1.9;
+ transition:background 3s ease,color 3s ease;
+}
 a{text-decoration:none;color:inherit}
 button,input,textarea,select{font:inherit}
+button{transition:transform .2s,background .5s}
+button:active{transform:scale(.97)}
+
 header{
- background:var(--g);color:white;padding:13px 5%;
+ background:linear-gradient(120deg,#315b43,#66865e,#b87991,#315b43);
+ background-size:300% 300%;
+ animation:softColors 28s ease infinite;
+ color:white;padding:13px 5%;
  display:flex;justify-content:space-between;align-items:center;
  gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:20;
+ box-shadow:0 3px 15px #00000012;
+}
+@keyframes softColors{
+ 0%{background-position:0% 50%}
+ 50%{background-position:100% 50%}
+ 100%{background-position:0% 50%}
 }
 .logo{font-size:22px;font-weight:bold}
 nav{display:flex;gap:13px;flex-wrap:wrap}
 nav a{font-size:12px}
+nav a:hover{color:#ffe2eb}
 .header-actions{display:flex;gap:8px;flex-wrap:wrap}
 .header-btn{
- border:1px solid #ffffff55;border-radius:20px;padding:7px 13px;
- background:#ffffff18;color:white;cursor:pointer;font-size:13px;
+ border:1px solid #ffffff66;border-radius:20px;padding:7px 13px;
+ background:#ffffff20;color:white;cursor:pointer;font-size:13px;
 }
-.hero{text-align:center;padding:48px 15px;background:linear-gradient(135deg,#e6eadc,#c4d5bf)}
+.header-btn:hover{background:#ffffff38}
+
+.hero{
+ text-align:center;padding:48px 15px;
+ background:linear-gradient(120deg,#e6eadc,#f7e0e8,#f9f0e5,#c4d5bf);
+ background-size:300% 300%;
+ animation:softColors 34s ease infinite;
+}
 .hero h1{font-size:clamp(23px,4vw,35px);color:var(--g)}
 .hero p{margin:8px 0 18px}
 .button{
  display:inline-block;background:var(--g);color:white;border:0;
  border-radius:25px;padding:10px 20px;cursor:pointer;
 }
-.button.light{background:var(--p);color:var(--g)}
+.button:hover,.add-cart:hover,.eitaa:hover{filter:brightness(1.08)}
+.button.light{background:var(--p2);color:#754456}
 .search{
  display:block;width:min(650px,95%);margin:22px auto 0;padding:13px 19px;
- border:1px solid #ccd8c8;border-radius:30px;outline:none;
+ border:1px solid #e1c4cf;border-radius:30px;outline:none;
+ background:#ffffffdc;
 }
-section{padding:38px 6%}
+.search:focus{border-color:#bd7892;box-shadow:0 0 0 3px #e9a9bd35}
+
+section{padding:38px 6%;transition:background 3s ease}
 .title{text-align:center;color:var(--g);font-size:25px;margin-bottom:22px}
-.categories,.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:17px}
+.categories,.products{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:17px
+}
 .category,.product{
- background:white;border:1px solid #e3e8dd;border-radius:16px;
+ background:white;border:1px solid var(--border);border-radius:16px;
  overflow:hidden;box-shadow:0 4px 15px #0000000b;text-align:center;
 }
-.category{cursor:pointer;padding-bottom:14px}
+.category{cursor:pointer;padding-bottom:14px;transition:transform .2s,box-shadow .2s}
+.category:hover,.product:hover{transform:translateY(-3px);box-shadow:0 8px 22px #00000012}
 .category .icon{
  height:120px;display:grid;place-items:center;
- background:linear-gradient(135deg,#e7ecdf,#cbd9c5);font-size:52px;
+ background:linear-gradient(135deg,#e7ecdf,#f7dce5,#cbd9c5);
+ background-size:200% 200%;
+ animation:softColors 34s ease infinite;
+ font-size:52px;
 }
 .category h3{color:var(--g);margin-top:8px}
 .category p{font-size:12px;color:#718075}
-.product{padding-bottom:14px}
-.product-photo{width:100%;height:220px;position:relative;overflow:hidden;background:#edf0e7}
+
+.product{padding-bottom:14px;transition:transform .2s,box-shadow .2s}
+.product-photo{
+ width:100%;height:220px;position:relative;overflow:hidden;
+ background:linear-gradient(135deg,#edf0e7,#f8e5eb);
+}
 .product-photo img{width:100%;height:100%;object-fit:cover;display:block}
 .product-photo:after{
  content:"هدیه بهار";position:absolute;top:50%;left:50%;
@@ -66,19 +114,38 @@ section{padding:38px 6%}
  white-space:nowrap;text-shadow:0 1px 5px #0005;pointer-events:none;
 }
 .product h3{color:var(--g);margin:8px}
-.price{font-weight:bold;color:var(--g);margin:5px}
+.price{font-weight:bold;color:#a34e70;margin:5px}
 .product-desc{font-size:12px;color:#718075;padding:0 10px}
 .sold{font-size:12px;color:#718075;margin:4px}
-.add-cart{margin-top:10px;border:0;border-radius:20px;padding:8px 15px;background:var(--g);color:white;cursor:pointer}
+.product-actions{
+ display:flex;justify-content:center;gap:7px;flex-wrap:wrap;
+ padding:0 8px;margin-top:10px;
+}
+.add-cart,.view-product{
+ border:0;border-radius:20px;padding:8px 13px;
+ color:white;cursor:pointer;font-size:12px;
+}
+.add-cart{background:var(--g)}
+.view-product{background:#b66e88}
 .empty,.loading,.error-message{
- grid-column:1/-1;background:white;text-align:center;padding:25px;border-radius:15px;color:#718075;
+ grid-column:1/-1;background:white;text-align:center;
+ padding:25px;border-radius:15px;color:#718075;
 }
 .error-message{background:#fff3ed;color:#8b4935}
-.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
-.toolbar select{padding:9px;border:1px solid #ccd8c8;border-radius:9px;background:white}
+
+.toolbar{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:10px;flex-wrap:wrap;margin-bottom:18px
+}
+.toolbar select{
+ padding:9px;border:1px solid #d9c6cd;border-radius:9px;background:white
+}
 .refresh-info{font-size:12px;color:#718075;margin-top:12px;text-align:center}
-#products{background:#f0f1e8}
-#bestsellers{background:#e9eddf}
+
+#products{background:linear-gradient(120deg,#f0f1e8,#f9edf1,#f0f1e8);background-size:300% 300%;animation:softColors 34s ease infinite}
+#bestsellers{background:linear-gradient(120deg,#e9eddf,#f8e5eb,#e9eddf);background-size:300% 300%;animation:softColors 34s ease infinite}
+#categories{background:linear-gradient(120deg,#fff8f1,#f8e9ee,#fff8f1);background-size:300% 300%;animation:softColors 34s ease infinite}
+
 .featured-wrap{max-width:650px;margin:auto}
 .featured-card{
  background:white;border-radius:18px;overflow:hidden;text-align:center;
@@ -87,44 +154,95 @@ section{padding:38px 6%}
 .featured-card img{width:100%;height:290px;object-fit:cover;display:block}
 .featured-card h3{color:var(--g);margin:10px}
 .featured-dots{display:flex;justify-content:center;gap:7px;margin-top:14px}
-.featured-dots button{width:9px;height:9px;border:0;border-radius:50%;background:#aab9a7;cursor:pointer}
-.featured-dots button.active{background:var(--g)}
-#cartPanel{background:white;border:1px solid #dce6dc;border-radius:14px;padding:16px;margin:12px 0;display:none}
-.cart-row{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #edf0e9;padding:10px 0;flex-wrap:wrap}
+.featured-dots button{
+ width:9px;height:9px;border:0;border-radius:50%;
+ background:#d7b6c2;cursor:pointer
+}
+.featured-dots button.active{background:#a34e70}
+
+#cartPanel{
+ background:white;border:1px solid #eadce1;border-radius:14px;
+ padding:16px;margin:12px 0;display:none
+}
+.cart-row{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:10px;border-bottom:1px solid #edf0e9;padding:10px 0;flex-wrap:wrap
+}
 .cart-row:last-child{border:0}
 .cart-controls{display:flex;align-items:center;gap:7px}
-.cart-controls button{border:0;background:var(--p);color:var(--g);border-radius:8px;padding:4px 10px;cursor:pointer}
-.remove-item{background:#fae7e7!important;color:#a32626!important}
-.cart-total{font-weight:bold;color:var(--g);text-align:center;padding:12px;background:var(--p);border-radius:10px;margin-top:12px}
-#order{background:#f0f1e8}
-.orderbox{max-width:750px;margin:auto;background:white;border-radius:18px;padding:23px}
+.cart-controls button{
+ border:0;background:var(--p2);color:#754456;
+ border-radius:8px;padding:4px 10px;cursor:pointer
+}
+.cart-controls .remove-item{background:#fae7e7;color:#a32626}
+.cart-total{
+ font-weight:bold;color:var(--g);text-align:center;
+ padding:12px;background:var(--p2);border-radius:10px;margin-top:12px
+}
+
+#order{
+ background:linear-gradient(120deg,#f0f1e8,#f8e5eb,#f0f1e8);
+ background-size:300% 300%;animation:softColors 34s ease infinite
+}
+.orderbox{
+ max-width:750px;margin:auto;background:white;
+ border-radius:18px;padding:23px;border:1px solid var(--border)
+}
 label{display:block;color:var(--g);font-weight:bold;margin:10px 0 5px}
 .orderbox input,.orderbox textarea{
- width:100%;padding:11px;border:1px solid #d5dfd0;border-radius:10px;background:#fcfcf9;
+ width:100%;padding:11px;border:1px solid #e1cbd3;
+ border-radius:10px;background:#fffcfa;
 }
 .orderbox textarea{min-height:75px}
-.total{background:var(--p);padding:12px;border-radius:10px;text-align:center;margin:15px 0;color:var(--g);font-weight:bold}
+.total{
+ background:var(--p2);padding:12px;border-radius:10px;
+ text-align:center;margin:15px 0;color:var(--g);font-weight:bold
+}
 #map{height:260px;border-radius:12px;margin:12px 0;z-index:1}
-.status{background:var(--p);padding:10px;border-radius:10px;font-size:13px}
+.status{background:var(--p2);padding:10px;border-radius:10px;font-size:13px}
 .eitaa{
  display:block;width:100%;padding:13px;border:0;border-radius:11px;
- margin-top:12px;text-align:center;cursor:pointer;background:var(--g);color:white;
+ margin-top:12px;text-align:center;cursor:pointer;
+ background:var(--g);color:white;
 }
-footer{background:var(--g);color:white;text-align:center;padding:25px}
+.eitaa:disabled{opacity:.6;cursor:not-allowed}
+footer{
+ background:linear-gradient(120deg,#315b43,#66865e,#a96c83);
+ background-size:300% 300%;animation:softColors 34s ease infinite;
+ color:white;text-align:center;padding:25px
+}
+
 .modal-backdrop{
- display:none;position:fixed;inset:0;background:#0008;z-index:100;
+ display:none;position:fixed;inset:0;background:#0009;z-index:100;
  align-items:center;justify-content:center;padding:15px;
 }
 .modal-backdrop.show{display:flex}
 .modal{
  background:white;border-radius:17px;padding:22px;width:min(500px,100%);
- max-height:85vh;overflow:auto;position:relative;
+ max-height:88vh;overflow:auto;position:relative;
+ box-shadow:0 12px 50px #0003;
 }
 .modal h2{color:var(--g);margin-bottom:12px}
-.close-modal{float:left;border:0;background:#edf1e9;color:var(--g);border-radius:8px;padding:5px 11px;cursor:pointer}
+.close-modal{
+ float:left;border:0;background:#f8e5eb;color:#754456;
+ border-radius:8px;padding:5px 11px;cursor:pointer
+}
 .seller-line{padding:8px 0;border-bottom:1px solid #edf0e9}
 .seller-line strong{color:var(--g)}
-#orderResult{display:none;margin-top:12px;padding:12px;border-radius:10px;background:#e2f4e6;color:#246b38}
+#orderResult{
+ display:none;margin-top:12px;padding:12px;border-radius:10px;
+ background:#e2f4e6;color:#246b38
+}
+.detail-image-wrap{
+ width:100%;height:min(55vh,430px);background:#f8f3f4;
+ border-radius:12px;overflow:hidden;margin:12px 0;
+ display:flex;align-items:center;justify-content:center
+}
+.detail-image{width:100%;height:100%;object-fit:contain}
+.detail-price{font-size:20px;font-weight:bold;color:#a34e70;margin:8px 0}
+.detail-description{color:#65736a;white-space:pre-wrap;margin:10px 0}
+.detail-sold{font-size:13px;color:#718075}
+.modal-add{width:100%;margin-top:12px}
 @media(max-width:650px){
  header{justify-content:center;text-align:center}
  nav{justify-content:center}
@@ -133,6 +251,10 @@ footer{background:var(--g);color:white;text-align:center;padding:25px}
  section{padding:30px 4%}
  .orderbox{padding:15px}
  .featured-card img{height:230px}
+ .product-actions button{flex:1}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
 </style>
 </head>
@@ -149,8 +271,8 @@ footer{background:var(--g);color:white;text-align:center;padding:25px}
   <a href="#order">ثبت سفارش</a>
  </nav>
  <div class="header-actions">
-  <button class="header-btn" id="cartToggle">🛒 سبد خرید (<span id="cartCount">۰</span>)</button>
-  <button class="header-btn" id="sellerToggle">👤 پروفایل فروشنده</button>
+  <button class="header-btn" id="cartToggle" type="button">🛒 سبد خرید (<span id="cartCount">۰</span>)</button>
+  <button class="header-btn" id="sellerToggle" type="button">👤 پروفایل فروشنده</button>
  </div>
 </header>
 
@@ -158,7 +280,7 @@ footer{background:var(--g);color:white;text-align:center;padding:25px}
  <h1>به دنیای زیبای هدیه بهار خوش آمدید 🌸</h1>
  <p>هنر دست، زیبایی و عشق در هر گره</p>
  <a class="button" href="#categories">مشاهده دسته‌بندی‌ها</a>
- <input class="search" id="search" placeholder="نام یا رنگ محصول را جست‌وجو کن...">
+ <input class="search" id="search" placeholder="نام یا رنگ محصول را جست‌وجو کن..." autocomplete="off">
 </div>
 
 <section id="categories">
@@ -167,7 +289,7 @@ footer{background:var(--g);color:white;text-align:center;padding:25px}
 </section>
 
 <section id="bestsellers">
- <h2 class="title">⭐ پرفروش‌ترین محصولات</h2>
+ <h2 class="title">⭐ سه محصول پرفروش</h2>
  <div class="products" id="bestGrid">
   <div class="loading">در حال دریافت آمار فروش...</div>
  </div>
@@ -184,7 +306,7 @@ footer{background:var(--g);color:white;text-align:center;padding:25px}
 </section>
 
 <section id="products">
- <h2 class="title" id="productsTitle">همه محصولات</h2>
+ <h2 class="title" id="productsTitle">سه محصول پرفروش</h2>
  <div class="toolbar">
   <span id="count">در حال دریافت محصولات...</span>
   <select id="filter">
@@ -200,7 +322,7 @@ footer{background:var(--g);color:white;text-align:center;padding:25px}
  <div class="products" id="productGrid">
   <div class="loading">در حال دریافت محصولات هدیه بهار... 🌿</div>
  </div>
- <p class="refresh-info" id="refreshInfo">محصولات به‌صورت خودکار به‌روزرسانی می‌شوند.</p>
+ <p class="refresh-info" id="refreshInfo">در صفحه نخست سه محصول پرفروش نمایش داده می‌شود. برای دیدن بقیه محصولات دسته‌بندی یا جست‌وجو کن.</p>
 </section>
 
 <section id="order">
@@ -214,10 +336,10 @@ footer{background:var(--g);color:white;text-align:center;padding:25px}
   </div>
 
   <label for="customer">نام مشتری</label>
-  <input id="customer" placeholder="نام خود را وارد کنید">
+  <input id="customer" placeholder="نام خود را وارد کنید" maxlength="100">
 
   <label for="address">آدرس کامل</label>
-  <textarea id="address" placeholder="استان، شهر، خیابان، کوچه و پلاک"></textarea>
+  <textarea id="address" placeholder="استان، شهر، خیابان، کوچه و پلاک" maxlength="1000"></textarea>
 
   <label>📍 انتخاب موقعیت روی نقشه</label>
   <button class="button" type="button" id="locationButton">استفاده از موقعیت فعلی من</button>
@@ -225,7 +347,7 @@ footer{background:var(--g);color:white;text-align:center;padding:25px}
   <div class="status" id="locationStatus">هنوز موقعیتی انتخاب نشده است.</div>
 
   <label for="notes">توضیحات سفارش</label>
-  <textarea id="notes" placeholder="رنگ، اندازه یا توضیحات دیگر"></textarea>
+  <textarea id="notes" placeholder="رنگ، اندازه یا توضیحات دیگر" maxlength="1000"></textarea>
 
   <div class="total" id="orderTotal">مبلغ سفارش: سبد خرید خالی است.</div>
 
@@ -250,7 +372,7 @@ footer{background:var(--g);color:white;text-align:center;padding:25px}
 <!-- پنجره پروفایل فروشنده -->
 <div class="modal-backdrop" id="sellerModal">
  <div class="modal">
-  <button class="close-modal" data-close="sellerModal">بستن</button>
+  <button class="close-modal" data-close="sellerModal" type="button">بستن</button>
   <h2>👤 پروفایل فروشنده</h2>
   <div id="sellerInfo">در حال دریافت اطلاعات فروشنده...</div>
  </div>
@@ -259,11 +381,19 @@ footer{background:var(--g);color:white;text-align:center;padding:25px}
 <!-- پنجره سبد خرید -->
 <div class="modal-backdrop" id="cartModal">
  <div class="modal">
-  <button class="close-modal" data-close="cartModal">بستن</button>
+  <button class="close-modal" data-close="cartModal" type="button">بستن</button>
   <h2>🛒 سبد خرید شما</h2>
   <div id="cartModalItems"></div>
   <div class="cart-total" id="cartModalTotal"></div>
-  <button class="button" style="width:100%;margin-top:12px" id="goCheckout">ادامه و ثبت سفارش</button>
+  <button class="button" style="width:100%;margin-top:12px" id="goCheckout" type="button">ادامه و ثبت سفارش</button>
+ </div>
+</div>
+
+<!-- پنجره جزئیات محصول -->
+<div class="modal-backdrop" id="productModal">
+ <div class="modal">
+  <button class="close-modal" data-close="productModal" type="button">بستن</button>
+  <div id="productDetailContent"></div>
  </div>
 </div>
 
@@ -277,6 +407,8 @@ footer{background:var(--g);color:white;text-align:center;padding:25px}
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 <script>
+"use strict";
+
 const API_URL =
  "https://script.google.com/macros/s/AKfycbxZ5ggssNXKEnlHIGCAZzI3iBMoG0I0dnRZ8Oav9kIhMYa0xMNSUf6Jt16-JFsjbr8/exec";
 
@@ -301,6 +433,7 @@ let isLoading=false;
 let featuredIndex=0;
 let featuredTimer=null;
 let submitting=false;
+let hasActiveFilter=false;
 
 function money(n){
  return (Number(n)||0).toLocaleString("fa-IR")+" تومان";
@@ -315,12 +448,14 @@ function escapeHTML(value){
 function loadCart(){
  try{
   const value=JSON.parse(localStorage.getItem(CART_KEY)||"[]");
-  return Array.isArray(value)?value:[];
+  if(!Array.isArray(value))return [];
+  return value.filter(x=>x&&x.id&&Number(x.quantity)>0)
+   .map(x=>({id:String(x.id),quantity:Math.min(20,Math.floor(Number(x.quantity)))}));
  }catch(e){return [];}
 }
 
 function saveCart(){
- localStorage.setItem(CART_KEY,JSON.stringify(cart));
+ try{localStorage.setItem(CART_KEY,JSON.stringify(cart));}catch(e){}
  updateCartUI();
 }
 
@@ -336,15 +471,15 @@ function cartTotal(){
 }
 
 function addToCart(id){
- const product=products.find(p=>p.id===id);
+ const product=products.find(p=>p.id===String(id));
  if(!product)return;
 
- const found=cart.find(x=>x.id===id);
+ const found=cart.find(x=>x.id===String(id));
  if(found){
   if(found.quantity>=20){alert("حداکثر تعداد هر محصول ۲۰ عدد است.");return;}
   found.quantity++;
  }else{
-  cart.push({id:id,quantity:1});
+  cart.push({id:String(id),quantity:1});
  }
 
  saveCart();
@@ -352,18 +487,18 @@ function addToCart(id){
 }
 
 function changeCart(id,amount){
- const item=cart.find(x=>x.id===id);
+ const item=cart.find(x=>x.id===String(id));
  if(!item)return;
 
  item.quantity+=amount;
- if(item.quantity<=0) cart=cart.filter(x=>x.id!==id);
+ if(item.quantity<=0)cart=cart.filter(x=>x.id!==String(id));
  if(item.quantity>20)item.quantity=20;
 
  saveCart();
 }
 
 function removeCartItem(id){
- cart=cart.filter(x=>x.id!==id);
+ cart=cart.filter(x=>x.id!==String(id));
  saveCart();
 }
 
@@ -374,6 +509,7 @@ function cartMarkup(){
   const p=products.find(x=>x.id===item.id);
   if(!p)return "";
 
+  const safeId=escapeHTML(p.id);
   return `
    <div class="cart-row">
     <div>
@@ -381,10 +517,10 @@ function cartMarkup(){
      <div style="font-size:12px;color:#718075">${money(p.price)} برای هر عدد</div>
     </div>
     <div class="cart-controls">
-     <button type="button" onclick="changeCart('${escapeHTML(p.id)}',-1)">−</button>
+     <button type="button" data-cart-action="minus" data-id="${safeId}">−</button>
      <strong>${Number(item.quantity).toLocaleString("fa-IR")}</strong>
-     <button type="button" onclick="changeCart('${escapeHTML(p.id)}',1)">+</button>
-     <button type="button" class="remove-item" onclick="removeCartItem('${escapeHTML(p.id)}')">حذف</button>
+     <button type="button" data-cart-action="plus" data-id="${safeId}">+</button>
+     <button type="button" class="remove-item" data-cart-action="remove" data-id="${safeId}">حذف</button>
     </div>
    </div>`;
  }).join("");
@@ -403,9 +539,18 @@ function updateCartUI(){
  document.getElementById("orderTotal").textContent=
   cart.length?"مبلغ سفارش: "+total:"مبلغ سفارش: سبد خرید خالی است.";
 
- document.getElementById("cartPanel").style.display=
-  cart.length?"block":"block";
+ document.getElementById("cartPanel").style.display=cart.length?"block":"none";
 }
+
+document.addEventListener("click",function(event){
+ const button=event.target.closest("[data-cart-action]");
+ if(!button)return;
+ const id=button.dataset.id;
+ const action=button.dataset.cartAction;
+ if(action==="plus")changeCart(id,1);
+ if(action==="minus")changeCart(id,-1);
+ if(action==="remove")removeCartItem(id);
+});
 
 function openModal(id){
  document.getElementById(id).classList.add("show");
@@ -435,6 +580,12 @@ document.querySelectorAll(".modal-backdrop").forEach(function(backdrop){
  });
 });
 
+document.addEventListener("keydown",function(e){
+ if(e.key==="Escape"){
+  document.querySelectorAll(".modal-backdrop.show").forEach(x=>x.classList.remove("show"));
+ }
+});
+
 document.getElementById("goCheckout").addEventListener("click",function(){
  closeModal("cartModal");
  document.getElementById("order").scrollIntoView({behavior:"smooth"});
@@ -457,7 +608,8 @@ function jsonp(action,onSuccess,onError){
   finished=true;
   clearTimeout(timer);
   script.remove();
-  try{delete window[callbackName];}catch(e){window[callbackName]=undefined;}
+  try{delete window[callbackName];}
+  catch(e){window[callbackName]=undefined;}
  }
 
  window[callbackName]=function(data){
@@ -478,7 +630,7 @@ function jsonp(action,onSuccess,onError){
 }
 
 
-/* عکس‌های Google Drive */
+/* عکس‌های Google Drive و لینک مستقیم */
 function getDriveImageUrls(rawUrl){
  const raw=String(rawUrl||"").trim();
  if(!raw)return [];
@@ -491,11 +643,13 @@ function getDriveImageUrls(rawUrl){
    const match=url.pathname.match(/\/d\/([^/]+)/);
    if(match)fileId=match[1];
   }
- }catch(e){return [];}
+ }catch(e){
+  return /^https?:\/\//i.test(raw)?[raw]:[];
+ }
 
  if(fileId){
   return [
-   "https://drive.google.com/thumbnail?id="+encodeURIComponent(fileId)+"&sz=w1000",
+   "https://drive.google.com/thumbnail?id="+encodeURIComponent(fileId)+"&sz=w1200",
    "https://drive.google.com/uc?export=view&id="+encodeURIComponent(fileId),
    "https://lh3.googleusercontent.com/d/"+encodeURIComponent(fileId)
   ];
@@ -506,7 +660,10 @@ function getDriveImageUrls(rawUrl){
 
 function setProductImage(img,url){
  const urls=getDriveImageUrls(url);
- if(!urls.length){img.style.display="none";return;}
+ if(!urls.length){
+  img.style.display="none";
+  return;
+ }
 
  let index=0;
  img.onerror=function(){
@@ -519,6 +676,54 @@ function setProductImage(img,url){
   }
  };
  img.src=urls[0];
+}
+
+
+/* نمایش جزئیات محصول */
+function showProductDetail(id){
+ const p=products.find(x=>x.id===String(id));
+ if(!p)return;
+
+ const box=document.getElementById("productDetailContent");
+ box.replaceChildren();
+
+ const title=document.createElement("h2");
+ title.textContent=p.name;
+
+ const imageWrap=document.createElement("div");
+ imageWrap.className="detail-image-wrap";
+
+ const img=document.createElement("img");
+ img.className="detail-image";
+ img.alt=p.name;
+ img.referrerPolicy="no-referrer";
+ setProductImage(img,p.image);
+ imageWrap.appendChild(img);
+
+ const price=document.createElement("div");
+ price.className="detail-price";
+ price.textContent=money(p.price);
+
+ const category=document.createElement("p");
+ const categoryItem=categories.find(c=>c.id===p.category);
+ category.textContent="دسته‌بندی: "+(categoryItem?categoryItem.name:p.category||"ثبت نشده");
+
+ const description=document.createElement("p");
+ description.className="detail-description";
+ description.textContent=p.description||"توضیحی برای این محصول ثبت نشده است.";
+
+ const sold=document.createElement("p");
+ sold.className="detail-sold";
+ sold.textContent="تعداد فروش ثبت‌شده: "+(Number(p.soldCount)||0).toLocaleString("fa-IR");
+
+ const add=document.createElement("button");
+ add.type="button";
+ add.className="add-cart modal-add";
+ add.textContent="افزودن به سبد خرید";
+ add.addEventListener("click",function(){addToCart(p.id);});
+
+ box.append(title,imageWrap,price,category,description,sold,add);
+ openModal("productModal");
 }
 
 
@@ -551,6 +756,15 @@ function productCard(p){
  desc.className="product-desc";
  desc.textContent=p.description||"محصول دست‌بافت هدیه بهار";
 
+ const actions=document.createElement("div");
+ actions.className="product-actions";
+
+ const view=document.createElement("button");
+ view.className="view-product";
+ view.type="button";
+ view.textContent="مشاهده محصول";
+ view.addEventListener("click",function(){showProductDetail(p.id);});
+
  const add=document.createElement("button");
  add.className="add-cart";
  add.type="button";
@@ -558,7 +772,8 @@ function productCard(p){
  add.addEventListener("click",function(){addToCart(p.id);});
 
  photo.appendChild(img);
- card.append(photo,name,price,sold,desc,add);
+ actions.append(view,add);
+ card.append(photo,name,price,sold,desc,actions);
  return card;
 }
 
@@ -588,13 +803,21 @@ function renderCategories(){
   const count=products.filter(p=>p.category===category.id).length;
   const el=document.createElement("article");
   el.className="category";
-  el.innerHTML=
-   '<div class="icon">'+category.icon+'</div>'+
-   '<h3>'+escapeHTML(category.name)+'</h3>'+
-   '<p>'+count.toLocaleString("fa-IR")+' محصول</p>';
 
+  const icon=document.createElement("div");
+  icon.className="icon";
+  icon.textContent=category.icon;
+
+  const name=document.createElement("h3");
+  name.textContent=category.name;
+
+  const amount=document.createElement("p");
+  amount.textContent=count.toLocaleString("fa-IR")+" محصول";
+
+  el.append(icon,name,amount);
   el.addEventListener("click",function(){
    document.getElementById("filter").value=category.id;
+   hasActiveFilter=true;
    refreshProducts();
    document.getElementById("products").scrollIntoView({behavior:"smooth"});
   });
@@ -604,14 +827,18 @@ function renderCategories(){
 }
 
 
-/* پرفروش‌ترین‌ها */
+/* سه محصول پرفروش */
+function getBestProducts(){
+ return products.slice().sort(function(a,b){
+  return (Number(b.soldCount)||0)-(Number(a.soldCount)||0);
+ }).slice(0,3);
+}
+
 function renderBestSellers(){
  const grid=document.getElementById("bestGrid");
  grid.replaceChildren();
 
- const best=products.slice().sort(function(a,b){
-  return (Number(b.soldCount)||0)-(Number(a.soldCount)||0);
- }).slice(0,6);
+ const best=getBestProducts();
 
  if(!best.length){
   grid.innerHTML='<div class="empty">هنوز محصولی ثبت نشده است.</div>';
@@ -619,20 +846,16 @@ function renderBestSellers(){
  }
 
  best.forEach(function(p){
-  const card=productCard(p);
-  grid.appendChild(card);
+  grid.appendChild(productCard(p));
  });
 }
 
 
-/* محصولات ویژه؛ تعویض هر ۵ ثانیه */
+/* محصولات ویژه؛ چرخش بین سه محصول برتر */
 function renderFeatured(){
  const card=document.getElementById("featuredCard");
  const dots=document.getElementById("featuredDots");
-
- const featured=products.slice().sort(function(a,b){
-  return (Number(b.soldCount)||0)-(Number(a.soldCount)||0);
- }).slice(0,5);
+ const featured=getBestProducts();
 
  dots.replaceChildren();
 
@@ -648,6 +871,7 @@ function renderFeatured(){
 
  const img=document.createElement("img");
  img.alt=p.name;
+ img.loading="lazy";
  img.referrerPolicy="no-referrer";
  setProductImage(img,p.image);
 
@@ -662,17 +886,27 @@ function renderFeatured(){
  sold.className="sold";
  sold.textContent="تعداد فروش: "+(Number(p.soldCount)||0).toLocaleString("fa-IR");
 
+ const actions=document.createElement("div");
+ actions.className="product-actions";
+
+ const view=document.createElement("button");
+ view.className="view-product";
+ view.textContent="مشاهده محصول";
+ view.onclick=function(){showProductDetail(p.id);};
+
  const add=document.createElement("button");
  add.className="add-cart";
  add.textContent="افزودن به سبد خرید";
  add.onclick=function(){addToCart(p.id);};
 
- card.append(img,title,price,sold,add);
+ actions.append(view,add);
+ card.append(img,title,price,sold,actions);
 
  featured.forEach(function(item,index){
   const dot=document.createElement("button");
   dot.className=index===featuredIndex?"active":"";
   dot.title=item.name;
+  dot.setAttribute("aria-label","نمایش "+item.name);
   dot.onclick=function(){
    featuredIndex=index;
    renderFeatured();
@@ -684,10 +918,11 @@ function renderFeatured(){
 function startFeaturedRotation(){
  if(featuredTimer)clearInterval(featuredTimer);
  featuredTimer=setInterval(function(){
-  if(document.hidden || products.length<2)return;
-  featuredIndex=(featuredIndex+1)%Math.min(products.length,5);
+  const count=getBestProducts().length;
+  if(document.hidden||count<2)return;
+  featuredIndex=(featuredIndex+1)%count;
   renderFeatured();
- },5000);
+ },6000);
 }
 
 
@@ -710,23 +945,37 @@ function refreshProducts(){
   );
  }
 
- let title="همه محصولات";
- if(selected!=="all"){
-  const c=categories.find(x=>x.id===selected);
-  title=c?c.name:"محصولات";
+ const active=selected!=="all"||query!=="";
+ let title="سه محصول پرفروش";
+
+ if(active){
+  if(selected!=="all"){
+   const c=categories.find(x=>x.id===selected);
+   title=c?c.name:"محصولات";
+  }else{
+   title="نتایج جست‌وجو";
+  }
+  renderProductList(list,title);
+ }else{
+  renderProductList(getBestProducts(),"سه محصول پرفروش");
  }
 
- renderProductList(list,title);
  renderBestSellers();
  renderFeatured();
  updateCartUI();
 }
 
-document.getElementById("filter").addEventListener("change",refreshProducts);
-document.getElementById("search").addEventListener("input",function(){
- document.getElementById("filter").value="all";
+document.getElementById("filter").addEventListener("change",function(){
+ hasActiveFilter=true;
  refreshProducts();
 });
+
+document.getElementById("search").addEventListener("input",function(){
+ document.getElementById("filter").value="all";
+ hasActiveFilter=true;
+ refreshProducts();
+});
+
 document.getElementById("refreshButton").addEventListener("click",loadProducts);
 
 
@@ -738,7 +987,13 @@ function loadProducts(){
  jsonp("products",function(data){
   isLoading=false;
 
-  if(!Array.isArray(data))throw new Error("پاسخ سرور معتبر نیست.");
+  if(!Array.isArray(data)){
+   if(!products.length){
+    document.getElementById("productGrid").innerHTML=
+     '<div class="error-message">پاسخ سرور معتبر نیست. تابع دریافت محصولات در Code.gs را بررسی کن.</div>';
+   }
+   return;
+  }
 
   products=data.map(function(item){
    return {
@@ -769,7 +1024,7 @@ function loadProducts(){
 /* اطلاعات فروشنده */
 function loadSeller(){
  jsonp("seller",function(profile){
-  seller=profile||{};
+  seller=profile&&typeof profile==="object"?profile:{};
   renderSeller();
  },function(){
   document.getElementById("sellerInfo").textContent=
@@ -779,7 +1034,6 @@ function loadSeller(){
 
 function renderSeller(){
  const box=document.getElementById("sellerInfo");
-
  const fields=[
   ["نام فروشنده",seller.name],
   ["شماره تماس",seller.phone],
@@ -811,7 +1065,7 @@ function renderSeller(){
   call.style.display="block";
   call.style.textAlign="center";
   call.style.marginTop="14px";
-  call.href="tel:"+seller.phone.replace(/[^\d+]/g,"");
+  call.href="tel:"+String(seller.phone).replace(/[^\d+]/g,"");
   call.textContent="تماس با فروشنده";
   box.appendChild(call);
  }
@@ -820,7 +1074,7 @@ function renderSeller(){
  eitaa.className="eitaa";
  eitaa.href=seller.eitaa||EITAA_DEFAULT;
  eitaa.target="_blank";
- eitaa.rel="noopener";
+ eitaa.rel="noopener noreferrer";
  eitaa.textContent="ورود به گروه ایتا";
  box.appendChild(eitaa);
 
@@ -834,7 +1088,11 @@ function renderSeller(){
 
 /* نقشه */
 function initMap(){
- if(!window.L)return;
+ if(!window.L){
+  document.getElementById("locationStatus").textContent=
+   "نقشه بارگذاری نشد. می‌توانی آدرس کامل را وارد کنی.";
+  return;
+ }
 
  map=L.map("map").setView([32.5,53.5],5);
 
@@ -851,7 +1109,7 @@ function setLocation(a,b){
  lat=a;lng=b;
 
  if(marker)marker.setLatLng([a,b]);
- else marker=L.marker([a,b]).addTo(map);
+ else if(map)marker=L.marker([a,b]).addTo(map);
 
  document.getElementById("locationStatus").textContent=
   "موقعیت انتخاب شد: "+a.toFixed(5)+" ، "+b.toFixed(5);
@@ -859,7 +1117,7 @@ function setLocation(a,b){
 
 function getLocation(){
  if(!navigator.geolocation||!map){
-  alert("امکان دریافت موقعیت وجود ندارد. روی نقشه کلیک کن.");
+  alert("امکان دریافت موقعیت وجود ندارد. آدرس را وارد کن یا روی نقشه کلیک کن.");
   return;
  }
 
@@ -869,7 +1127,7 @@ function getLocation(){
   map.setView([a,b],16);
   setLocation(a,b);
  },function(){
-  alert("دریافت موقعیت ممکن نشد. می‌توانی روی نقشه کلیک کنی.");
+  alert("دریافت موقعیت ممکن نشد. می‌توانی روی نقشه کلیک کنی یا آدرس را وارد کنی.");
  },{enableHighAccuracy:true,timeout:15000});
 }
 
@@ -923,6 +1181,10 @@ function submitOrder(){
  button.disabled=true;
  button.textContent="در حال ثبت سفارش...";
 
+ const resultBox=document.getElementById("orderResult");
+ resultBox.style.display="none";
+ resultBox.textContent="";
+
  document.getElementById("orderPayload").value=JSON.stringify(order);
  document.getElementById("orderPostForm").submit();
 }
@@ -930,24 +1192,32 @@ function submitOrder(){
 document.getElementById("submitOrderButton").addEventListener("click",submitOrder);
 
 
-/* دریافت نتیجه ثبت سفارش از پاسخ Apps Script */
+/*
+ پاسخ doPost در Code.gs باید در iframe پیامی با این ساختار بفرستد:
+ parent.postMessage({
+   type:"HEDIYE_BAHAR_ORDER",
+   result:{success:true,orderId:"..."}
+ },"*");
+*/
 window.addEventListener("message",function(event){
  const data=event.data;
-
- if(!data || data.type!=="HEDIYE_BAHAR_ORDER")return;
+ if(!data||data.type!=="HEDIYE_BAHAR_ORDER")return;
 
  const result=data.result||{};
  const button=document.getElementById("submitOrderButton");
+ const resultBox=document.getElementById("orderResult");
+
+ submitting=false;
  button.disabled=false;
  button.textContent="ورود به ایتا و ثبت سفارش";
- submitting=false;
 
- const resultBox=document.getElementById("orderResult");
  resultBox.style.display="block";
 
  if(result.success){
+  resultBox.style.background="#e2f4e6";
+  resultBox.style.color="#246b38";
   resultBox.textContent=
-   "✅ سفارش شما با موفقیت ثبت شد. کد سفارش: "+result.orderId+
+   "✅ سفارش شما با موفقیت ثبت شد. کد سفارش: "+String(result.orderId||"ثبت‌شده")+
    " | اکنون وارد گروه ایتا می‌شوی.";
 
   cart=[];
@@ -958,11 +1228,11 @@ window.addEventListener("message",function(event){
   setTimeout(function(){
    window.location.href=eitaaUrl;
   },1800);
-
  }else{
   resultBox.style.background="#ffe8e8";
   resultBox.style.color="#a32626";
-  resultBox.textContent="ثبت سفارش ناموفق بود: "+(result.message||"خطای نامشخص");
+  resultBox.textContent=
+   "ثبت سفارش ناموفق بود: "+String(result.message||"خطای نامشخص");
  }
 });
 
