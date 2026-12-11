@@ -10,167 +10,466 @@
 
 <style>
 :root{
- --g:#54745e;--g2:#78927a;--p:#f8eaf0;
- --bg:#fffaf7;--ink:#46564b;
+ --g:#54745e;
+ --g2:#78927a;
+ --p:#f8eaf0;
+ --bg:#fffaf7;
+ --ink:#46564b;
+ --red:#c94e61;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{
- font-family:Tahoma,sans-serif;color:var(--ink);line-height:1.9;
+ font-family:Tahoma,sans-serif;
+ color:var(--ink);
+ line-height:1.9;
  background:linear-gradient(130deg,#fffaf7,#f5edf0,#eef3eb);
- background-size:240% 240%;animation:pastelMove 32s ease-in-out infinite;
+ background-size:240% 240%;
+ animation:pastelMove 32s ease-in-out infinite;
 }
-@keyframes pastelMove{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+@keyframes pastelMove{
+ 0%,100%{background-position:0 50%}
+ 50%{background-position:100% 50%}
+}
 a{text-decoration:none;color:inherit}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
+
 header,footer{
  background:linear-gradient(110deg,#496c55,#78917a,#b98298,#78917a);
- background-size:300% 300%;animation:headerMove 28s ease-in-out infinite;
+ background-size:300% 300%;
+ animation:headerMove 28s ease-in-out infinite;
  color:white;
 }
-@keyframes headerMove{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+@keyframes headerMove{
+ 0%,100%{background-position:0 50%}
+ 50%{background-position:100% 50%}
+}
 header{
- padding:13px 5%;display:flex;justify-content:space-between;
- align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:20;
+ padding:13px 5%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ flex-wrap:wrap;
+ position:sticky;
+ top:0;
+ z-index:20;
 }
 .logo{font-size:22px;font-weight:bold}
 nav{display:flex;gap:13px;flex-wrap:wrap}
 nav a{font-size:12px}
 .header-actions{display:flex;gap:8px;flex-wrap:wrap}
 .header-btn{
- border:1px solid #ffffff55;border-radius:20px;padding:7px 13px;
- background:#ffffff18;color:white;font-size:13px;
+ border:1px solid #ffffff55;
+ border-radius:20px;
+ padding:7px 13px;
+ background:#ffffff18;
+ color:white;
+ font-size:13px;
 }
 .hero{
- text-align:center;padding:48px 15px;
+ text-align:center;
+ padding:48px 15px;
  background:linear-gradient(135deg,#e9efe5,#f8eaf0,#dce9dc);
 }
 .hero h1{font-size:clamp(23px,4vw,35px);color:var(--g)}
 .hero p{margin:8px 0 18px}
 .button,.add-cart,.eitaa{
- display:inline-block;border:0;border-radius:25px;padding:10px 20px;
- color:white;background:linear-gradient(110deg,#54745e,#8b9b78,#b98298);
- background-size:220% 220%;transition:.25s;
+ display:inline-block;
+ border:0;
+ border-radius:25px;
+ padding:10px 20px;
+ color:white;
+ background:linear-gradient(110deg,#54745e,#8b9b78,#b98298);
+ background-size:220% 220%;
+ transition:.25s;
 }
-.button:hover,.add-cart:hover,.eitaa:hover{background-position:100% 50%;transform:translateY(-1px)}
+.button:hover,.add-cart:hover,.eitaa:hover{
+ background-position:100% 50%;
+ transform:translateY(-1px);
+}
 .button.light{background:var(--p);color:var(--g)}
 .search{
- display:block;width:min(650px,95%);margin:22px auto 0;padding:13px 19px;
- border:1px solid #ccd8c8;border-radius:30px;outline:none;
+ display:block;
+ width:min(650px,95%);
+ margin:22px auto 0;
+ padding:13px 19px;
+ border:1px solid #ccd8c8;
+ border-radius:30px;
+ outline:none;
 }
 section{padding:38px 6%}
-.title{text-align:center;color:var(--g);font-size:25px;margin-bottom:22px}
+.title{
+ text-align:center;
+ color:var(--g);
+ font-size:25px;
+ margin-bottom:22px;
+}
 .categories,.products{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:17px;
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(185px,1fr));
+ gap:17px;
 }
 .category,.product{
- background:white;border:1px solid #eadce1;border-radius:16px;
- overflow:hidden;box-shadow:0 5px 20px #80566a0c;text-align:center;
+ background:white;
+ border:1px solid #eadce1;
+ border-radius:16px;
+ overflow:hidden;
+ box-shadow:0 5px 20px #80566a0c;
+ text-align:center;
 }
 .category{cursor:pointer;padding-bottom:14px}
 .category .icon{
- height:120px;display:grid;place-items:center;
- background:linear-gradient(135deg,#e7ecdf,#f5e5eb);font-size:52px;
+ height:120px;
+ display:grid;
+ place-items:center;
+ background:linear-gradient(135deg,#e7ecdf,#f5e5eb);
+ font-size:52px;
 }
 .category h3,.product h3{color:var(--g);margin:8px}
-.category p,.sold,.product-desc{font-size:12px;color:#718075}
-.product{padding-bottom:14px}
-.product-photo{width:100%;height:220px;position:relative;overflow:hidden;background:#edf0e7}
-.product-photo img{width:100%;height:100%;object-fit:cover;display:block}
-.product-photo:after{
- content:"هدیه بهار";position:absolute;top:50%;left:50%;
- transform:translate(-50%,-50%) rotate(-15deg);
- color:#ffffff7a;font-size:30px;font-weight:bold;white-space:nowrap;
- text-shadow:0 1px 5px #0005;pointer-events:none;
+.category p,.sold,.product-desc{
+ font-size:12px;
+ color:#718075;
 }
-.price{font-weight:bold;color:var(--g);margin:5px}
+.product{padding-bottom:14px}
+.product-photo{
+ width:100%;
+ height:220px;
+ position:relative;
+ overflow:hidden;
+ background:#edf0e7;
+}
+.product-photo img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ display:block;
+}
+.product-photo:after{
+ content:"هدیه بهار";
+ position:absolute;
+ top:50%;
+ left:50%;
+ transform:translate(-50%,-50%) rotate(-15deg);
+ color:#ffffff7a;
+ font-size:30px;
+ font-weight:bold;
+ white-space:nowrap;
+ text-shadow:0 1px 5px #0005;
+ pointer-events:none;
+}
+
+/* قیمت و تخفیف */
+.price{
+ font-weight:bold;
+ color:var(--g);
+ margin:5px;
+}
+.price-display{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ gap:8px;
+ flex-wrap:wrap;
+ margin:8px 5px;
+}
+.old-price{
+ color:#999;
+ text-decoration:line-through;
+ font-size:13px;
+ font-weight:normal;
+}
+.new-price{
+ color:var(--g);
+ font-weight:bold;
+ font-size:17px;
+}
+.discount-badge{
+ display:inline-block;
+ background:#fce5e8;
+ color:#bd4055;
+ border-radius:20px;
+ padding:2px 9px;
+ font-size:12px;
+ font-weight:bold;
+}
+.occasion-message{
+ display:block;
+ width:fit-content;
+ max-width:95%;
+ margin:5px auto 8px;
+ padding:4px 11px;
+ border-radius:15px;
+ background:#fff1e8;
+ color:#a45c3d;
+ font-size:12px;
+}
 .product-desc{padding:0 10px}
-.product-buttons{display:flex;justify-content:center;gap:5px;flex-wrap:wrap;padding:0 8px}
-.add-cart,.detail-btn{margin:10px 3px 0;border-radius:20px;padding:8px 14px;font-size:13px}
-.detail-btn{border:1px solid var(--g);background:white;color:var(--g)}
+.product-buttons{
+ display:flex;
+ justify-content:center;
+ gap:5px;
+ flex-wrap:wrap;
+ padding:0 8px;
+}
+.add-cart,.detail-btn{
+ margin:10px 3px 0;
+ border-radius:20px;
+ padding:8px 14px;
+ font-size:13px;
+}
+.detail-btn{
+ border:1px solid var(--g);
+ background:white;
+ color:var(--g);
+}
 .empty,.loading,.error-message{
- grid-column:1/-1;background:white;text-align:center;padding:25px;
- border-radius:15px;color:#718075;
+ grid-column:1/-1;
+ background:white;
+ text-align:center;
+ padding:25px;
+ border-radius:15px;
+ color:#718075;
 }
 .error-message{background:#fff3ed;color:#8b4935}
-.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
-.toolbar select{padding:9px;border:1px solid #ccd8c8;border-radius:9px;background:white}
-.refresh-info{font-size:12px;color:#718075;margin-top:12px;text-align:center}
+.toolbar{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ flex-wrap:wrap;
+ margin-bottom:18px;
+}
+.toolbar select{
+ padding:9px;
+ border:1px solid #ccd8c8;
+ border-radius:9px;
+ background:white;
+}
+.refresh-info{
+ font-size:12px;
+ color:#718075;
+ margin-top:12px;
+ text-align:center;
+}
 #products{background:#f0f1e8}
 #bestsellers{background:#e9eddf}
 .featured-wrap{max-width:720px;margin:auto}
 .featured-card{
- background:white;border-radius:18px;overflow:hidden;text-align:center;
- box-shadow:0 5px 20px #00000010;padding-bottom:18px;
+ background:white;
+ border-radius:18px;
+ overflow:hidden;
+ text-align:center;
+ box-shadow:0 5px 20px #00000010;
+ padding-bottom:18px;
 }
-.featured-image-wrap{height:290px;position:relative;background:#edf0e7}
-.featured-image-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+.featured-image-wrap{
+ height:290px;
+ position:relative;
+ background:#edf0e7;
+}
+.featured-image-wrap img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ display:block;
+}
 .featured-controls{
- position:absolute;inset:0;display:flex;justify-content:space-between;
- align-items:center;padding:0 12px;pointer-events:none;
+ position:absolute;
+ inset:0;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:0 12px;
+ pointer-events:none;
 }
 .slide-arrow{
- pointer-events:auto;border:0;border-radius:50%;width:43px;height:43px;
- background:#ffffffd9;color:var(--g);font-size:25px;box-shadow:0 2px 8px #0002;
+ pointer-events:auto;
+ border:0;
+ border-radius:50%;
+ width:43px;
+ height:43px;
+ background:#ffffffd9;
+ color:var(--g);
+ font-size:25px;
+ box-shadow:0 2px 8px #0002;
 }
 .featured-card h3{color:var(--g);margin:10px}
-.featured-dots{display:flex;justify-content:center;gap:7px;margin-top:14px;flex-wrap:wrap}
-.featured-dots button{width:10px;height:10px;border:0;border-radius:50%;background:#aab9a7}
-.featured-dots button.active{background:var(--g);transform:scale(1.25)}
-#cartPanel{background:white;border:1px solid #dce6dc;border-radius:14px;padding:16px;margin:12px 0}
+.featured-dots{
+ display:flex;
+ justify-content:center;
+ gap:7px;
+ margin-top:14px;
+ flex-wrap:wrap;
+}
+.featured-dots button{
+ width:10px;
+ height:10px;
+ border:0;
+ border-radius:50%;
+ background:#aab9a7;
+}
+.featured-dots button.active{
+ background:var(--g);
+ transform:scale(1.25);
+}
+#cartPanel{
+ background:white;
+ border:1px solid #dce6dc;
+ border-radius:14px;
+ padding:16px;
+ margin:12px 0;
+}
 .cart-row{
- display:flex;justify-content:space-between;align-items:center;gap:10px;
- border-bottom:1px solid #edf0e9;padding:10px 0;flex-wrap:wrap;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ border-bottom:1px solid #edf0e9;
+ padding:10px 0;
+ flex-wrap:wrap;
 }
 .cart-row:last-child{border:0}
 .cart-controls{display:flex;align-items:center;gap:7px}
-.cart-controls button{border:0;background:var(--p);color:var(--g);border-radius:8px;padding:4px 10px}
-.remove-item{background:#fae7e7!important;color:#a32626!important}
-.cart-total,.total,.status{background:var(--p);padding:12px;border-radius:10px;color:#80566a}
-.cart-total,.total{text-align:center;font-weight:bold;margin-top:12px}
+.cart-controls button{
+ border:0;
+ background:var(--p);
+ color:var(--g);
+ border-radius:8px;
+ padding:4px 10px;
+}
+.remove-item{
+ background:#fae7e7!important;
+ color:#a32626!important;
+}
+.cart-total,.total,.status{
+ background:var(--p);
+ padding:12px;
+ border-radius:10px;
+ color:#80566a;
+}
+.cart-total,.total{
+ text-align:center;
+ font-weight:bold;
+ margin-top:12px;
+}
 #order{background:#f0f1e8}
-.orderbox{max-width:750px;margin:auto;background:white;border-radius:18px;padding:23px;border:1px solid #eadce1}
-label{display:block;color:var(--g);font-weight:bold;margin:10px 0 5px}
+.orderbox{
+ max-width:750px;
+ margin:auto;
+ background:white;
+ border-radius:18px;
+ padding:23px;
+ border:1px solid #eadce1;
+}
+label{
+ display:block;
+ color:var(--g);
+ font-weight:bold;
+ margin:10px 0 5px;
+}
 .orderbox input,.orderbox textarea{
- width:100%;padding:11px;border:1px solid #d5dfd0;border-radius:10px;background:#fcfcf9;
+ width:100%;
+ padding:11px;
+ border:1px solid #d5dfd0;
+ border-radius:10px;
+ background:#fcfcf9;
 }
 .orderbox textarea{min-height:75px}
 #map{height:260px;border-radius:12px;margin:12px 0;z-index:1}
-.eitaa{display:block;width:100%;padding:13px;border-radius:11px;margin-top:12px;text-align:center}
+.eitaa{
+ display:block;
+ width:100%;
+ padding:13px;
+ border-radius:11px;
+ margin-top:12px;
+ text-align:center;
+}
 footer{text-align:center;padding:25px}
 .modal-backdrop{
- display:none;position:fixed;inset:0;background:#0008;z-index:100;
- align-items:center;justify-content:center;padding:15px;
+ display:none;
+ position:fixed;
+ inset:0;
+ background:#0008;
+ z-index:100;
+ align-items:center;
+ justify-content:center;
+ padding:15px;
 }
 .modal-backdrop.show{display:flex}
 .modal{
- background:white;border-radius:17px;padding:22px;width:min(500px,100%);
- max-height:90vh;overflow:auto;position:relative;
+ background:white;
+ border-radius:17px;
+ padding:22px;
+ width:min(500px,100%);
+ max-height:90vh;
+ overflow:auto;
+ position:relative;
 }
 .modal h2{color:var(--g);margin-bottom:12px}
 .close-modal{
- float:left;border:0;background:#edf1e9;color:var(--g);
- border-radius:8px;padding:5px 11px;
+ float:left;
+ border:0;
+ background:#edf1e9;
+ color:var(--g);
+ border-radius:8px;
+ padding:5px 11px;
 }
 .seller-line{padding:8px 0;border-bottom:1px solid #edf0e9}
 .seller-line strong{color:var(--g)}
 .detail-modal{width:min(760px,100%)}
-.detail-layout{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
-.detail-image-wrap{
- height:340px;position:relative;background:#f1f3ed;border-radius:14px;
- display:grid;place-items:center;overflow:hidden;
+.detail-layout{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:20px;
+ align-items:start;
 }
-.detail-image{width:100%;height:100%;object-fit:contain}
+.detail-image-wrap{
+ height:340px;
+ position:relative;
+ background:#f1f3ed;
+ border-radius:14px;
+ display:grid;
+ place-items:center;
+ overflow:hidden;
+}
+.detail-image{
+ width:100%;
+ height:100%;
+ object-fit:contain;
+}
 .detail-image-arrows{
- position:absolute;inset:0;display:flex;align-items:center;
- justify-content:space-between;padding:8px;pointer-events:none;
+ position:absolute;
+ inset:0;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:8px;
+ pointer-events:none;
 }
 .detail-image-arrows button{
- pointer-events:auto;border:0;border-radius:50%;width:38px;height:38px;
- background:#ffffffdd;color:var(--g);font-size:23px;
+ pointer-events:auto;
+ border:0;
+ border-radius:50%;
+ width:38px;
+ height:38px;
+ background:#ffffffdd;
+ color:var(--g);
+ font-size:23px;
 }
-#detailImageCounter{text-align:center;font-size:12px;color:#718075;margin-top:5px}
-#orderResult{display:none;margin-top:12px;padding:12px;border-radius:10px;line-height:1.9}
+#detailImageCounter{
+ text-align:center;
+ font-size:12px;
+ color:#718075;
+ margin-top:5px;
+}
+#orderResult{
+ display:none;
+ margin-top:12px;
+ padding:12px;
+ border-radius:10px;
+ line-height:1.9;
+}
 @media(max-width:650px){
  header{justify-content:center;text-align:center}
  nav,.header-actions{justify-content:center}
@@ -182,12 +481,16 @@ footer{text-align:center;padding:25px}
  .detail-image-wrap{height:260px}
 }
 @media(prefers-reduced-motion:reduce){
- *,*::before,*::after{animation:none!important;transition:none!important}
+ *,*::before,*::after{
+  animation:none!important;
+  transition:none!important;
+ }
 }
 </style>
 </head>
 
 <body>
+
 <header>
  <div class="logo">🌿 هدیه بهار</div>
  <nav>
@@ -260,19 +563,25 @@ footer{text-align:center;padding:25px}
    <div id="cartItems"></div>
    <div class="cart-total" id="cartTotal">مبلغ کل: ۰ تومان</div>
   </div>
+
   <label for="customer">نام مشتری</label>
   <input id="customer" placeholder="نام خود را وارد کنید">
+
   <label for="address">آدرس کامل</label>
   <textarea id="address" placeholder="استان، شهر، خیابان، کوچه و پلاک"></textarea>
+
   <label>📍 انتخاب موقعیت روی نقشه</label>
   <button class="button" type="button" id="locationButton">استفاده از موقعیت فعلی من</button>
   <div id="map"></div>
   <div class="status" id="locationStatus">هنوز موقعیتی انتخاب نشده است.</div>
+
   <label for="notes">توضیحات سفارش</label>
   <textarea id="notes" placeholder="رنگ، اندازه یا توضیحات دیگر"></textarea>
+
   <div class="total" id="orderTotal">مبلغ سفارش: سبد خرید خالی است.</div>
   <button class="eitaa" id="submitOrderButton" type="button">ثبت سفارش و ورود به ایتا</button>
   <div id="orderResult"></div>
+
   <p style="font-size:12px;text-align:center;margin-top:10px;color:#718075">
    ابتدا سفارش در فروشگاه ثبت می‌شود؛ سپس به گروه ایتا هدایت می‌شوی.
   </p>
@@ -285,7 +594,7 @@ footer{text-align:center;padding:25px}
  <p>تمامی حقوق محفوظ است ©</p>
 </footer>
 
-<!-- جزئیات محصول و گالری تصاویر -->
+<!-- جزئیات محصول -->
 <div class="modal-backdrop" id="productDetailModal">
  <div class="modal detail-modal">
   <button class="close-modal" data-close="productDetailModal">بستن</button>
@@ -302,8 +611,9 @@ footer{text-align:center;padding:25px}
    </div>
    <div>
     <h2 id="detailName">جزئیات محصول</h2>
-    <p class="price" id="detailPrice"></p>
+    <div id="detailPrice"></div>
     <p class="sold" id="detailSold"></p>
+    <p id="detailOccasion"></p>
     <p id="detailDescription"></p>
     <button class="add-cart" id="detailAddCart" type="button">افزودن به سبد خرید</button>
    </div>
@@ -330,12 +640,14 @@ footer{text-align:center;padding:25px}
 </div>
 
 <iframe name="orderFrame" id="orderFrame" style="display:none"></iframe>
+
 <form id="orderPostForm" method="POST" target="orderFrame"
  action="https://script.google.com/macros/s/AKfycbxZ5ggssNXKEnlHIGCAZzI3iBMoG0I0dnRZ8Oav9kIhMYa0xMNSUf6Jt16-JFsjbr8/exec">
  <input type="hidden" name="order" id="orderPayload">
 </form>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
 <script>
 "use strict";
 
@@ -363,21 +675,78 @@ let orderTimeout=null;
 let detailProduct=null;
 let detailImages=[];
 let detailImageIndex=0;
-let lastOrderSubmit=0;
 
-function money(n){return (Number(n)||0).toLocaleString("fa-IR")+" تومان"}
+/* ابزارهای عمومی */
+
+function money(n){
+ return (Number(n)||0).toLocaleString("fa-IR")+" تومان";
+}
 
 function escapeHTML(value){
  return String(value??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
  }[c]));
 }
+
+/* قیمت تخفیف‌خورده */
+
+function getDiscountPercent(product){
+ const percent=Number(product.discountPercent)||0;
+ return Number.isInteger(percent)&&percent>0&&percent<=99?percent:0;
+}
+
+function getFinalPrice(product){
+ const original=Number(product.price)||0;
+ const percent=getDiscountPercent(product);
+
+ if(!percent)return original;
+
+ const serverPrice=Number(product.discountPrice);
+
+ if(Number.isFinite(serverPrice)&&serverPrice>=0){
+  return serverPrice;
+ }
+
+ return Math.round(original*(100-percent)/100);
+}
+
+function priceHTML(product){
+ const original=Number(product.price)||0;
+ const percent=getDiscountPercent(product);
+ const finalPrice=getFinalPrice(product);
+
+ if(percent>0){
+  return `
+   <div class="price-display">
+    <span class="old-price">${money(original)}</span>
+    <span class="new-price">${money(finalPrice)}</span>
+    <span class="discount-badge">${percent.toLocaleString("fa-IR")}٪ تخفیف</span>
+   </div>
+   ${product.occasion?`
+    <div class="occasion-message">
+     🎁 تخفیف به مناسبت ${escapeHTML(product.occasion)}
+    </div>`:""}
+  `;
+ }
+
+ return `<div class="price-display">
+  <span class="new-price">${money(original)}</span>
+ </div>`;
+}
+
+/* سبد خرید */
 
 function loadCart(){
  try{
   const value=JSON.parse(localStorage.getItem(CART_KEY)||"[]");
   return Array.isArray(value)?value:[];
- }catch(e){return []}
+ }catch(e){
+  return [];
+ }
 }
 
 function saveCart(){
@@ -392,18 +761,26 @@ function cartQuantity(){
 function cartTotal(){
  return cart.reduce((sum,item)=>{
   const p=products.find(x=>x.id===String(item.id));
-  return sum+(p?(Number(p.price)||0)*(Number(item.quantity)||0):0);
+  return sum+(p?getFinalPrice(p)*(Number(item.quantity)||0):0);
  },0);
 }
 
 function addToCart(id){
  const p=products.find(x=>x.id===String(id));
  if(!p)return;
+
  let found=cart.find(x=>String(x.id)===String(id));
+
  if(found){
-  if(found.quantity>=20){alert("حداکثر تعداد هر محصول ۲۰ عدد است.");return}
+  if(found.quantity>=20){
+   alert("حداکثر تعداد هر محصول ۲۰ عدد است.");
+   return;
+  }
   found.quantity++;
- }else cart.push({id:String(id),quantity:1});
+ }else{
+  cart.push({id:String(id),quantity:1});
+ }
+
  saveCart();
  alert("محصول به سبد خرید اضافه شد.");
 }
@@ -411,8 +788,13 @@ function addToCart(id){
 function changeCart(id,amount){
  const item=cart.find(x=>String(x.id)===String(id));
  if(!item)return;
+
  item.quantity+=amount;
- if(item.quantity<=0)cart=cart.filter(x=>String(x.id)!==String(id));
+
+ if(item.quantity<=0){
+  cart=cart.filter(x=>String(x.id)!==String(id));
+ }
+
  if(item.quantity>20)item.quantity=20;
  saveCart();
 }
@@ -423,19 +805,30 @@ function removeCartItem(id){
 }
 
 function cartMarkup(){
- const valid=cart.filter(item=>products.some(p=>p.id===String(item.id)));
- if(!valid.length)return '<p class="empty">سبد خرید خالی است.</p>';
+ const valid=cart.filter(item=>
+  products.some(p=>p.id===String(item.id))
+ );
+
+ if(!valid.length){
+  return '<p class="empty">سبد خرید خالی است.</p>';
+ }
 
  return valid.map(item=>{
   const p=products.find(x=>x.id===String(item.id));
+  const quantity=Number(item.quantity)||0;
+
   return `
    <div class="cart-row">
-    <div><strong>${escapeHTML(p.name)}</strong>
-     <div style="font-size:12px;color:#718075">${money(p.price)} برای هر عدد</div>
+    <div>
+     <strong>${escapeHTML(p.name)}</strong>
+     ${priceHTML(p)}
+     <div style="font-size:12px;color:#718075">
+      جمع این محصول: ${money(getFinalPrice(p)*quantity)}
+     </div>
     </div>
     <div class="cart-controls">
      <button type="button" onclick="changeCart('${escapeHTML(p.id)}',-1)">−</button>
-     <strong>${Number(item.quantity).toLocaleString("fa-IR")}</strong>
+     <strong>${quantity.toLocaleString("fa-IR")}</strong>
      <button type="button" onclick="changeCart('${escapeHTML(p.id)}',1)">+</button>
      <button type="button" class="remove-item" onclick="removeCartItem('${escapeHTML(p.id)}')">حذف</button>
     </div>
@@ -444,39 +837,61 @@ function cartMarkup(){
 }
 
 function updateCartUI(){
- document.getElementById("cartCount").textContent=cartQuantity().toLocaleString("fa-IR");
+ document.getElementById("cartCount").textContent=
+  cartQuantity().toLocaleString("fa-IR");
+
  document.getElementById("cartItems").innerHTML=cartMarkup();
  document.getElementById("cartModalItems").innerHTML=cartMarkup();
 
  const total=money(cartTotal());
+
  document.getElementById("cartTotal").textContent="مبلغ کل: "+total;
  document.getElementById("cartModalTotal").textContent="مبلغ کل: "+total;
+
  document.getElementById("orderTotal").textContent=
   cart.length?"مبلغ سفارش: "+total:"مبلغ سفارش: سبد خرید خالی است.";
 }
 
-function openModal(id){document.getElementById(id).classList.add("show")}
-function closeModal(id){document.getElementById(id).classList.remove("show")}
+/* پنجره‌ها */
+
+function openModal(id){
+ document.getElementById(id).classList.add("show");
+}
+
+function closeModal(id){
+ document.getElementById(id).classList.remove("show");
+}
 
 document.getElementById("cartToggle").onclick=()=>{
- updateCartUI();openModal("cartModal");
+ updateCartUI();
+ openModal("cartModal");
 };
-document.getElementById("sellerToggle").onclick=()=>openModal("sellerModal");
+
+document.getElementById("sellerToggle").onclick=()=>{
+ openModal("sellerModal");
+};
 
 document.querySelectorAll("[data-close]").forEach(button=>{
- button.addEventListener("click",()=>closeModal(button.dataset.close));
-});
-document.querySelectorAll(".modal-backdrop").forEach(backdrop=>{
- backdrop.addEventListener("click",e=>{
-  if(e.target===backdrop)backdrop.classList.remove("show");
+ button.addEventListener("click",()=>{
+  closeModal(button.dataset.close);
  });
 });
+
+document.querySelectorAll(".modal-backdrop").forEach(backdrop=>{
+ backdrop.addEventListener("click",e=>{
+  if(e.target===backdrop){
+   backdrop.classList.remove("show");
+  }
+ });
+});
+
 document.getElementById("goCheckout").onclick=()=>{
  closeModal("cartModal");
  document.getElementById("order").scrollIntoView({behavior:"smooth"});
 };
 
 /* دریافت اطلاعات از Apps Script */
+
 function jsonp(action,onSuccess,onError){
  const callbackName="hb_"+Date.now()+"_"+Math.floor(Math.random()*100000);
  const script=document.createElement("script");
@@ -492,13 +907,21 @@ function jsonp(action,onSuccess,onError){
   finished=true;
   clearTimeout(timer);
   script.remove();
-  try{delete window[callbackName]}catch(e){window[callbackName]=undefined}
+
+  try{
+   delete window[callbackName];
+  }catch(e){
+   window[callbackName]=undefined;
+  }
  }
 
  window[callbackName]=data=>{
   if(finished)return;
   finish();
-  try{onSuccess(data)}catch(error){
+
+  try{
+   onSuccess(data);
+  }catch(error){
    if(onError)onError(error);
   }
  };
@@ -508,181 +931,257 @@ function jsonp(action,onSuccess,onError){
   if(onError)onError(new Error("ارتباط با سرور برقرار نشد."));
  };
 
- script.src=API_URL+"?action="+encodeURIComponent(action)+
-  "&callback="+encodeURIComponent(callbackName)+"&_="+Date.now();
+ script.src=API_URL+
+  "?action="+encodeURIComponent(action)+
+  "&callback="+encodeURIComponent(callbackName)+
+  "&_="+Date.now();
+
  document.body.appendChild(script);
 }
 
-/* پشتیبانی از لینک عکس‌های گوگل درایو و لینک مستقیم */
+/* تصاویر گوگل درایو */
+
 function getDriveImageUrls(rawUrl){
  const raw=String(rawUrl||"").trim();
  if(!raw)return [];
+
  let fileId="";
+
  try{
   const url=new URL(raw);
   fileId=url.searchParams.get("id")||"";
+
   if(!fileId){
    const match=url.pathname.match(/\/d\/([^/]+)/);
    if(match)fileId=match[1];
   }
- }catch(e){return []}
+ }catch(e){
+  return [];
+ }
 
- if(fileId)return [
-  "https://drive.google.com/thumbnail?id="+encodeURIComponent(fileId)+"&sz=w1000",
-  "https://drive.google.com/uc?export=view&id="+encodeURIComponent(fileId),
-  "https://lh3.googleusercontent.com/d/"+encodeURIComponent(fileId)
- ];
+ if(fileId){
+  return [
+   "https://drive.google.com/thumbnail?id="+encodeURIComponent(fileId)+"&sz=w1000",
+   "https://drive.google.com/uc?export=view&id="+encodeURIComponent(fileId),
+   "https://lh3.googleusercontent.com/d/"+encodeURIComponent(fileId)
+  ];
+ }
+
  return /^https?:\/\//i.test(raw)?[raw]:[];
 }
 
 function setProductImage(img,url){
  const urls=getDriveImageUrls(url);
+
  if(!urls.length){
   img.style.display="none";
   return;
  }
+
  let index=0;
  img.style.display="block";
+
  img.onerror=()=>{
   index++;
-  if(index<urls.length)img.src=urls[index];
-  else{
+
+  if(index<urls.length){
+   img.src=urls[index];
+  }else{
    img.onerror=null;
    img.alt="تصویر محصول در دسترس نیست";
    img.style.display="none";
   }
  };
+
  img.src=urls[0];
 }
 
-/* دو تصویر محصول: image و image2 */
+/* گالری دو تصویر */
+
 function getProductImages(p){
  return [p.image,p.image2].filter((url,index,array)=>
-  String(url||"").trim() && array.indexOf(url)===index
+  String(url||"").trim()&&array.indexOf(url)===index
  );
 }
 
 function showDetailImage(){
  const img=document.getElementById("detailImage");
  const url=detailImages[detailImageIndex]||"";
+
  img.style.display="block";
  img.removeAttribute("src");
  setProductImage(img,url);
 
  const hasTwo=detailImages.length>1;
- document.getElementById("detailPrev").style.display=hasTwo?"block":"none";
- document.getElementById("detailNext").style.display=hasTwo?"block":"none";
+
+ document.getElementById("detailPrev").style.display=
+  hasTwo?"block":"none";
+
+ document.getElementById("detailNext").style.display=
+  hasTwo?"block":"none";
+
  document.getElementById("detailImageCounter").textContent=
-  hasTwo?(detailImageIndex+1).toLocaleString("fa-IR")+" از "+detailImages.length.toLocaleString("fa-IR"):"";
+  hasTwo?
+  (detailImageIndex+1).toLocaleString("fa-IR")+
+  " از "+detailImages.length.toLocaleString("fa-IR"):"";
 }
 
 function moveDetailImage(direction){
  if(detailImages.length<2)return;
- detailImageIndex=(detailImageIndex+direction+detailImages.length)%detailImages.length;
+
+ detailImageIndex=
+  (detailImageIndex+direction+detailImages.length)%detailImages.length;
+
  showDetailImage();
 }
 
-document.getElementById("detailPrev").onclick=()=>moveDetailImage(-1);
-document.getElementById("detailNext").onclick=()=>moveDetailImage(1);
+document.getElementById("detailPrev").onclick=()=>{
+ moveDetailImage(-1);
+};
+
+document.getElementById("detailNext").onclick=()=>{
+ moveDetailImage(1);
+};
+
+/* جزئیات محصول */
 
 function openProductDetail(id){
  const p=products.find(item=>String(item.id)===String(id));
  if(!p)return;
+
  detailProduct=p;
  detailImages=getProductImages(p);
  detailImageIndex=0;
+
  showDetailImage();
 
  document.getElementById("detailName").textContent=p.name||"محصول";
- document.getElementById("detailPrice").textContent=money(p.price);
+
+ document.getElementById("detailPrice").innerHTML=priceHTML(p);
+
  document.getElementById("detailSold").textContent=
   "تعداد فروش: "+(Number(p.soldCount)||0).toLocaleString("fa-IR");
+
+ document.getElementById("detailOccasion").textContent=
+  p.discountPercent>0&&p.occasion?
+  "🎁 این تخفیف به مناسبت "+p.occasion+" ارائه شده است.":"";
+
  document.getElementById("detailDescription").textContent=
   p.description||"توضیحی برای این محصول ثبت نشده است.";
- document.getElementById("detailAddCart").onclick=()=>addToCart(p.id);
+
+ document.getElementById("detailAddCart").onclick=()=>{
+  addToCart(p.id);
+ };
+
  openModal("productDetailModal");
 }
 
-/* ساخت کارت محصول */
+/* کارت محصولات */
+
 function productCard(p){
  const card=document.createElement("article");
  card.className="product";
 
  const photo=document.createElement("div");
  photo.className="product-photo";
+
  const img=document.createElement("img");
  img.alt=p.name;
  img.loading="lazy";
  img.referrerPolicy="no-referrer";
+
  setProductImage(img,p.image);
  photo.appendChild(img);
 
  const name=document.createElement("h3");
  name.textContent=p.name;
+
  const price=document.createElement("div");
- price.className="price";
- price.textContent=money(p.price);
+ price.innerHTML=priceHTML(p);
+
  const sold=document.createElement("div");
  sold.className="sold";
- sold.textContent="تعداد فروش: "+(Number(p.soldCount)||0).toLocaleString("fa-IR");
+ sold.textContent=
+  "تعداد فروش: "+(Number(p.soldCount)||0).toLocaleString("fa-IR");
+
  const desc=document.createElement("p");
  desc.className="product-desc";
  desc.textContent=p.description||"محصول دست‌بافت هدیه بهار";
 
  const buttons=document.createElement("div");
  buttons.className="product-buttons";
+
  const detail=document.createElement("button");
  detail.className="detail-btn";
  detail.type="button";
  detail.textContent="مشاهده محصول";
  detail.onclick=()=>openProductDetail(p.id);
+
  const add=document.createElement("button");
  add.className="add-cart";
  add.type="button";
  add.textContent="افزودن به سبد خرید";
  add.onclick=()=>addToCart(p.id);
- buttons.append(detail,add);
 
+ buttons.append(detail,add);
  card.append(photo,name,price,sold,desc,buttons);
+
  return card;
 }
 
 function renderProductList(list,title){
  document.getElementById("productsTitle").textContent=title;
- document.getElementById("count").textContent=list.length.toLocaleString("fa-IR")+" محصول";
+
+ document.getElementById("count").textContent=
+  list.length.toLocaleString("fa-IR")+" محصول";
+
  const grid=document.getElementById("productGrid");
  grid.replaceChildren();
+
  if(!list.length){
   grid.innerHTML='<div class="empty">محصولی در این بخش پیدا نشد.</div>';
   return;
  }
+
  list.forEach(p=>grid.appendChild(productCard(p)));
 }
 
 /* دسته‌بندی‌ها */
+
 function renderCategories(){
  const grid=document.getElementById("categoryGrid");
  grid.replaceChildren();
+
  categories.forEach(category=>{
   const count=products.filter(p=>p.category===category.id).length;
+
   const el=document.createElement("article");
   el.className="category";
-  el.innerHTML='<div class="icon">'+category.icon+'</div>'+
+
+  el.innerHTML=
+   '<div class="icon">'+category.icon+'</div>'+
    '<h3>'+escapeHTML(category.name)+'</h3>'+
    '<p>'+count.toLocaleString("fa-IR")+' محصول</p>';
+
   el.onclick=()=>{
    document.getElementById("filter").value=category.id;
    refreshProducts();
-   document.getElementById("products").scrollIntoView({behavior:"smooth"});
+
+   document.getElementById("products").scrollIntoView({
+    behavior:"smooth"
+   });
   };
+
   grid.appendChild(el);
  });
 }
 
-/* فقط سه محصول پرفروش */
+/* پرفروش‌ترین‌ها */
+
 function renderBestSellers(){
  const grid=document.getElementById("bestGrid");
  grid.replaceChildren();
+
  const best=products.slice().sort((a,b)=>
   (Number(b.soldCount)||0)-(Number(a.soldCount)||0)
  ).slice(0,3);
@@ -691,13 +1190,16 @@ function renderBestSellers(){
   grid.innerHTML='<div class="empty">هنوز محصولی ثبت نشده است.</div>';
   return;
  }
+
  best.forEach(p=>grid.appendChild(productCard(p)));
 }
 
-/* اسلایدر ویژه: تمام محصولات، چرخش هر پنج ثانیه */
+/* محصولات ویژه */
+
 function renderFeatured(){
  const card=document.getElementById("featuredCard");
  const dots=document.getElementById("featuredDots");
+
  dots.replaceChildren();
 
  if(!products.length){
@@ -706,19 +1208,23 @@ function renderFeatured(){
  }
 
  if(featuredIndex>=products.length)featuredIndex=0;
+
  const p=products[featuredIndex];
  card.replaceChildren();
 
  const imageWrap=document.createElement("div");
  imageWrap.className="featured-image-wrap";
+
  const img=document.createElement("img");
  img.alt=p.name;
  img.loading="lazy";
  img.referrerPolicy="no-referrer";
+
  setProductImage(img,p.image);
 
  const controls=document.createElement("div");
  controls.className="featured-controls";
+
  const prev=document.createElement("button");
  prev.className="slide-arrow";
  prev.type="button";
@@ -732,79 +1238,103 @@ function renderFeatured(){
  next.textContent="›";
  next.setAttribute("aria-label","محصول بعدی");
  next.onclick=()=>changeFeatured(1);
+
  controls.append(prev,next);
  imageWrap.append(img,controls);
 
  const title=document.createElement("h3");
  title.textContent=p.name;
- const price=document.createElement("p");
- price.className="price";
- price.textContent=money(p.price);
+
+ const price=document.createElement("div");
+ price.innerHTML=priceHTML(p);
+
  const sold=document.createElement("p");
  sold.className="sold";
- sold.textContent="تعداد فروش: "+(Number(p.soldCount)||0).toLocaleString("fa-IR");
+ sold.textContent=
+  "تعداد فروش: "+(Number(p.soldCount)||0).toLocaleString("fa-IR");
 
  const actions=document.createElement("div");
  actions.className="product-buttons";
+
  const detail=document.createElement("button");
  detail.className="detail-btn";
  detail.textContent="مشاهده محصول";
  detail.onclick=()=>openProductDetail(p.id);
+
  const add=document.createElement("button");
  add.className="add-cart";
  add.textContent="افزودن به سبد خرید";
  add.onclick=()=>addToCart(p.id);
- actions.append(detail,add);
 
+ actions.append(detail,add);
  card.append(imageWrap,title,price,sold,actions);
 
  products.forEach((item,index)=>{
   const dot=document.createElement("button");
+
   dot.className=index===featuredIndex?"active":"";
   dot.title=item.name;
   dot.setAttribute("aria-label","نمایش "+item.name);
+
   dot.onclick=()=>{
    featuredIndex=index;
    renderFeatured();
   };
+
   dots.appendChild(dot);
  });
 }
 
 function changeFeatured(direction){
  if(products.length<2)return;
- featuredIndex=(featuredIndex+direction+products.length)%products.length;
+
+ featuredIndex=
+  (featuredIndex+direction+products.length)%products.length;
+
  renderFeatured();
 }
 
 function startFeaturedRotation(){
  if(featuredTimer)clearInterval(featuredTimer);
+
  featuredTimer=setInterval(()=>{
   if(document.hidden||products.length<2)return;
+
   featuredIndex=(featuredIndex+1)%products.length;
   renderFeatured();
  },5000);
 }
 
-/* جست‌وجو و فیلتر محصولات */
+/* جست‌وجو و فیلتر */
+
 function refreshProducts(){
  renderCategories();
+
  const selected=document.getElementById("filter").value;
  const query=document.getElementById("search").value.trim().toLowerCase();
+
  let list=products.slice();
 
- if(selected!=="all")list=list.filter(p=>p.category===selected);
+ if(selected!=="all"){
+  list=list.filter(p=>p.category===selected);
+ }
+
  if(query){
   list=list.filter(p=>
-   (p.name+" "+p.description+" "+p.category).toLowerCase().includes(query)
+   (p.name+" "+p.description+" "+p.category+" "+p.occasion)
+    .toLowerCase()
+    .includes(query)
   );
  }
 
  let title="همه محصولات";
+
  if(selected!=="all"){
   const c=categories.find(x=>x.id===selected);
   title=c?c.name:"محصولات";
- }else if(query)title="نتایج جست‌وجو";
+ }else if(query){
+  title="نتایج جست‌وجو";
+ }
 
  renderProductList(list,title);
  renderBestSellers();
@@ -813,21 +1343,27 @@ function refreshProducts(){
 }
 
 document.getElementById("filter").addEventListener("change",refreshProducts);
+
 document.getElementById("search").addEventListener("input",()=>{
  document.getElementById("filter").value="all";
  refreshProducts();
 });
+
 document.getElementById("refreshButton").onclick=loadProducts;
 
-/* بارگذاری محصولات */
+/* دریافت محصولات از بک‌اند */
+
 function loadProducts(){
  if(isLoading)return;
+
  isLoading=true;
 
  jsonp("products",data=>{
   isLoading=false;
+
   if(!Array.isArray(data)){
-   document.getElementById("refreshInfo").textContent="پاسخ سرور معتبر نیست.";
+   document.getElementById("refreshInfo").textContent=
+    "پاسخ سرور معتبر نیست.";
    return;
   }
 
@@ -835,6 +1371,9 @@ function loadProducts(){
    id:String(item.id||""),
    name:String(item.name||""),
    price:Number(item.price)||0,
+   discountPercent:Number(item.discountPercent)||0,
+   discountPrice:Number(item.discountPrice)||Number(item.price)||0,
+   occasion:String(item.occasion||""),
    category:String(item.category||""),
    image:String(item.image||""),
    image2:String(item.image2||item.image_2||""),
@@ -842,32 +1381,42 @@ function loadProducts(){
    soldCount:Number(item.soldCount)||0
   })).filter(p=>p.id&&p.name);
 
-  // حذف اقلامی که دیگر در فروشگاه موجود نیستند
-  cart=cart.filter(item=>products.some(p=>p.id===String(item.id)));
+  // حذف محصولات ناموجود از سبد خرید
+  cart=cart.filter(item=>
+   products.some(p=>p.id===String(item.id))
+  );
+
   localStorage.setItem(CART_KEY,JSON.stringify(cart));
 
   refreshProducts();
+
   document.getElementById("refreshInfo").textContent=
    "آخرین به‌روزرسانی: "+new Date().toLocaleTimeString("fa-IR");
+
  },error=>{
   isLoading=false;
+
   if(!products.length){
    document.getElementById("productGrid").innerHTML=
     '<div class="error-message">دریافت محصولات ناموفق بود. اتصال اینترنت و انتشار Apps Script را بررسی کن.</div>';
+
    document.getElementById("bestGrid").innerHTML=
     '<div class="error-message">محصولات دریافت نشدند.</div>';
   }
+
   document.getElementById("refreshInfo").textContent=error.message;
  });
 }
 
 /* پروفایل فروشنده */
+
 function loadSeller(){
  jsonp("seller",profile=>{
   seller=profile||{};
   renderSeller();
  },()=>{
-  document.getElementById("sellerInfo").textContent="دریافت اطلاعات فروشنده ممکن نشد.";
+  document.getElementById("sellerInfo").textContent=
+   "دریافت اطلاعات فروشنده ممکن نشد.";
  });
 }
 
@@ -885,12 +1434,16 @@ function renderSeller(){
 
  fields.forEach(field=>{
   if(!field[1])return;
+
   const row=document.createElement("div");
   row.className="seller-line";
+
   const strong=document.createElement("strong");
   strong.textContent=field[0]+": ";
+
   const span=document.createElement("span");
   span.textContent=field[1];
+
   row.append(strong,span);
   box.appendChild(row);
  });
@@ -922,23 +1475,35 @@ function renderSeller(){
 }
 
 /* نقشه */
+
 function initMap(){
  if(!window.L){
   document.getElementById("locationStatus").textContent=
    "نقشه بارگذاری نشد؛ می‌توانی آدرس را دستی وارد کنی.";
   return;
  }
+
  map=L.map("map").setView([32.5,53.5],5);
+
  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
   attribution:"© OpenStreetMap"
  }).addTo(map);
- map.on("click",event=>setLocation(event.latlng.lat,event.latlng.lng));
+
+ map.on("click",event=>{
+  setLocation(event.latlng.lat,event.latlng.lng);
+ });
 }
 
 function setLocation(a,b){
- lat=a;lng=b;
- if(marker)marker.setLatLng([a,b]);
- else marker=L.marker([a,b]).addTo(map);
+ lat=a;
+ lng=b;
+
+ if(marker){
+  marker.setLatLng([a,b]);
+ }else{
+  marker=L.marker([a,b]).addTo(map);
+ }
+
  document.getElementById("locationStatus").textContent=
   "موقعیت انتخاب شد: "+a.toFixed(5)+" ، "+b.toFixed(5);
 }
@@ -948,23 +1513,33 @@ function getLocation(){
   alert("امکان دریافت موقعیت وجود ندارد. روی نقشه کلیک کن یا آدرس را وارد کن.");
   return;
  }
+
  navigator.geolocation.getCurrentPosition(position=>{
-  const a=position.coords.latitude,b=position.coords.longitude;
+  const a=position.coords.latitude;
+  const b=position.coords.longitude;
+
   map.setView([a,b],16);
   setLocation(a,b);
+
  },()=>{
   alert("دریافت موقعیت ممکن نشد. می‌توانی روی نقشه کلیک کنی.");
- },{enableHighAccuracy:true,timeout:15000});
+ },{
+  enableHighAccuracy:true,
+  timeout:15000
+ });
 }
+
 document.getElementById("locationButton").onclick=getLocation;
 
 /* ثبت سفارش */
+
 function makeOrderId(){
  return "HB-"+Date.now()+"-"+Math.random().toString(36).slice(2,10);
 }
 
 function showOrderResult(message,success){
  const box=document.getElementById("orderResult");
+
  box.style.display="block";
  box.style.background=success?"#e2f4e6":"#ffe8e8";
  box.style.color=success?"#246b38":"#a32626";
@@ -973,9 +1548,11 @@ function showOrderResult(message,success){
 
 function resetSubmitButton(){
  submitting=false;
+
  const button=document.getElementById("submitOrderButton");
  button.disabled=false;
  button.textContent="ثبت سفارش و ورود به ایتا";
+
  if(orderTimeout){
   clearTimeout(orderTimeout);
   orderTimeout=null;
@@ -984,6 +1561,7 @@ function resetSubmitButton(){
 
 function submitOrder(){
  if(submitting)return;
+
  if(!cart.length){
   alert("سبد خرید خالی است. ابتدا محصولی اضافه کن.");
   return;
@@ -998,22 +1576,29 @@ function submitOrder(){
   document.getElementById("customer").focus();
   return;
  }
+
  if(!address&&(lat===null||lng===null)){
   alert("آدرس کامل یا موقعیت روی نقشه را مشخص کن.");
   return;
  }
 
  const items=cart.map(item=>({
-  id:String(item.id),quantity:Number(item.quantity)
+  id:String(item.id),
+  quantity:Number(item.quantity)
  }));
 
  const order={
-  orderId:makeOrderId(),customer,address,notes,
-  lat,lng,items
+  orderId:makeOrderId(),
+  customer:customer,
+  address:address,
+  notes:notes,
+  lat:lat,
+  lng:lng,
+  items:items
  };
 
  submitting=true;
- lastOrderSubmit=Date.now();
+
  const button=document.getElementById("submitOrderButton");
  button.disabled=true;
  button.textContent="در حال ثبت سفارش...";
@@ -1025,14 +1610,20 @@ function submitOrder(){
   document.getElementById("orderPostForm").submit();
  }catch(error){
   resetSubmitButton();
-  showOrderResult("ارسال سفارش انجام نشد: "+(error.message||"خطای مرورگر"),false);
+
+  showOrderResult(
+   "ارسال سفارش انجام نشد: "+(error.message||"خطای مرورگر"),
+   false
+  );
+
   return;
  }
 
- // اگر سرور پاسخی نفرستاد، دکمه برای همیشه قفل نمی‌ماند.
  orderTimeout=setTimeout(()=>{
   if(!submitting)return;
+
   resetSubmitButton();
+
   showOrderResult(
    "هنوز پاسخی از سرور دریافت نشده است. ممکن است اتصال کند باشد. قبل از تلاش دوباره، وضعیت سفارش را بررسی کن تا سفارش تکراری ثبت نشود.",
    false
@@ -1042,18 +1633,22 @@ function submitOrder(){
 
 document.getElementById("submitOrderButton").onclick=submitOrder;
 
-/* پاسخ ثبت سفارش از Apps Script */
+/* پاسخ ثبت سفارش */
+
 window.addEventListener("message",event=>{
  const data=event.data;
+
  if(!data||data.type!=="HEDIYE_BAHAR_ORDER")return;
  if(!submitting)return;
 
  const result=data.result||{};
+
  resetSubmitButton();
 
  if(result.success){
   showOrderResult(
-   "✅ سفارش شما با موفقیت ثبت شد. کد سفارش: "+(result.orderId||"ثبت‌شده")+
+   "✅ سفارش شما با موفقیت ثبت شد. کد سفارش: "+
+   (result.orderId||"ثبت‌شده")+
    " | اکنون وارد گروه ایتا می‌شوی.",
    true
   );
@@ -1063,13 +1658,21 @@ window.addEventListener("message",event=>{
   loadProducts();
 
   const eitaaUrl=seller.eitaa||EITAA_DEFAULT;
-  setTimeout(()=>{window.location.href=eitaaUrl},1800);
+
+  setTimeout(()=>{
+   window.location.href=eitaaUrl;
+  },1800);
+
  }else{
-  showOrderResult("ثبت سفارش ناموفق بود: "+(result.message||"خطای نامشخص"),false);
+  showOrderResult(
+   "ثبت سفارش ناموفق بود: "+(result.message||"خطای نامشخص"),
+   false
+  );
  }
 });
 
 /* شروع سایت */
+
 initMap();
 loadProducts();
 loadSeller();
@@ -1090,5 +1693,6 @@ document.addEventListener("visibilitychange",()=>{
  }
 });
 </script>
+
 </body>
 </html>
