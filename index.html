@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -158,8 +157,6 @@ section{padding:38px 6%}
  text-shadow:0 1px 5px #0005;
  pointer-events:none;
 }
-
-/* قیمت و تخفیف */
 .price{
  font-weight:bold;
  color:var(--g);
@@ -466,9 +463,32 @@ footer{text-align:center;padding:25px}
 #orderResult{
  display:none;
  margin-top:12px;
- padding:12px;
+ padding:14px;
  border-radius:10px;
  line-height:1.9;
+}
+#orderResult .result-action{
+ display:block;
+ width:100%;
+ border:0;
+ border-radius:10px;
+ padding:12px;
+ margin-top:10px;
+ text-align:center;
+ font-weight:bold;
+}
+#copyOrderButton{
+ color:#fff;
+ background:#54745e;
+}
+#openEitaaButton{
+ color:#fff;
+ background:linear-gradient(110deg,#54745e,#8b9b78,#b98298);
+}
+#orderResult .result-note{
+ font-size:12px;
+ margin-top:8px;
+ color:#5f7064;
 }
 @media(max-width:650px){
  header{justify-content:center;text-align:center}
@@ -565,10 +585,16 @@ footer{text-align:center;padding:25px}
   </div>
 
   <label for="customer">نام مشتری</label>
-  <input id="customer" placeholder="نام خود را وارد کنید">
+  <input id="customer" autocomplete="name" placeholder="نام و نام خانوادگی خود را وارد کنید">
+
+  <label for="phone">شماره تماس</label>
+  <input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="مثلاً 09123456789">
+
+  <label for="city">شهر</label>
+  <input id="city" autocomplete="address-level2" placeholder="شهر محل سکونت">
 
   <label for="address">آدرس کامل</label>
-  <textarea id="address" placeholder="استان، شهر، خیابان، کوچه و پلاک"></textarea>
+  <textarea id="address" autocomplete="street-address" placeholder="استان، شهر، خیابان، کوچه و پلاک"></textarea>
 
   <label>📍 انتخاب موقعیت روی نقشه</label>
   <button class="button" type="button" id="locationButton">استفاده از موقعیت فعلی من</button>
@@ -579,11 +605,11 @@ footer{text-align:center;padding:25px}
   <textarea id="notes" placeholder="رنگ، اندازه یا توضیحات دیگر"></textarea>
 
   <div class="total" id="orderTotal">مبلغ سفارش: سبد خرید خالی است.</div>
-  <button class="eitaa" id="submitOrderButton" type="button">ثبت سفارش و ورود به ایتا</button>
-  <div id="orderResult"></div>
+  <button class="eitaa" id="submitOrderButton" type="button">ثبت سفارش</button>
+  <div id="orderResult" aria-live="polite"></div>
 
   <p style="font-size:12px;text-align:center;margin-top:10px;color:#718075">
-   ابتدا سفارش در فروشگاه ثبت می‌شود؛ سپس به گروه ایتا هدایت می‌شوی.
+   ابتدا سفارش در فروشگاه ثبت می‌شود. سپس اطلاعات سفارش را کپی کن و برای هماهنگی وارد گروه ایتا شو.
   </p>
  </div>
 </section>
@@ -642,7 +668,7 @@ footer{text-align:center;padding:25px}
 <iframe name="orderFrame" id="orderFrame" style="display:none"></iframe>
 
 <form id="orderPostForm" method="POST" target="orderFrame"
- action="https://script.google.com/macros/s/AKfycbxZ5ggssNXKEnlHIGCAZzI3iBMoG0I0dnRZ8Oav9kIhMYa0xMNSUf6Jt16-JFsjbr8/exec">
+ action="https://script.google.com/macros/s/AKfycbxZ5ggssNXKEnlIGCAZzI3iBMoG0I0dnRZ8Oav9kIhMYa0xMNSUf6Jt16-JFsjbr8/exec">
  <input type="hidden" name="order" id="orderPayload">
 </form>
 
@@ -651,7 +677,7 @@ footer{text-align:center;padding:25px}
 <script>
 "use strict";
 
-const API_URL="https://script.google.com/macros/s/AKfycbxZ5ggssNXKEnlHIGCAZzI3iBMoG0I0dnRZ8Oav9kIhMYa0xMNSUf6Jt16-JFsjbr8/exec";
+const API_URL="https://script.google.com/macros/s/AKfycbxZ5ggssNXKEnlIGCAZzI3iBMoG0I0dnRZ8Oav9kIhMYa0xMNSUf6Jt16-JFsjbr8/exec";
 const EITAA_DEFAULT="https://eitaa.com/joinchat/117311194C514da7fd15";
 const CART_KEY="hediye_bahar_cart_v2";
 
@@ -675,6 +701,8 @@ let orderTimeout=null;
 let detailProduct=null;
 let detailImages=[];
 let detailImageIndex=0;
+let pendingOrderText="";
+let pendingEitaaUrl=EITAA_DEFAULT;
 
 /* ابزارهای عمومی */
 
@@ -1056,7 +1084,6 @@ function openProductDetail(id){
  showDetailImage();
 
  document.getElementById("detailName").textContent=p.name||"محصول";
-
  document.getElementById("detailPrice").innerHTML=priceHTML(p);
 
  document.getElementById("detailSold").textContent=
@@ -1372,7 +1399,7 @@ function loadProducts(){
    name:String(item.name||""),
    price:Number(item.price)||0,
    discountPercent:Number(item.discountPercent)||0,
-   discountPrice:Number(item.discountPrice)||Number(item.price)||0,
+   discountPrice:Number(item.discountPrice??item.price)||0,
    occasion:String(item.occasion||""),
    category:String(item.category||""),
    image:String(item.image||""),
@@ -1381,7 +1408,6 @@ function loadProducts(){
    soldCount:Number(item.soldCount)||0
   })).filter(p=>p.id&&p.name);
 
-  // حذف محصولات ناموجود از سبد خرید
   cart=cart.filter(item=>
    products.some(p=>p.id===String(item.id))
   );
@@ -1531,10 +1557,80 @@ function getLocation(){
 
 document.getElementById("locationButton").onclick=getLocation;
 
-/* ثبت سفارش */
+/* =====================================
+   ساخت متن کامل سفارش برای کپی
+===================================== */
 
-function makeOrderId(){
- return "HB-"+Date.now()+"-"+Math.random().toString(36).slice(2,10);
+function buildOrderText(result){
+ const lines=[];
+
+ lines.push("🌿 سفارش جدید از فروشگاه هدیه بهار");
+ lines.push("━━━━━━━━━━━━━━━━━━");
+ lines.push("کد سفارش: "+(result.orderId||""));
+ lines.push("تاریخ: "+(
+  result.date
+   ?new Date(result.date).toLocaleString("fa-IR")
+   :"ثبت‌شده"
+ ));
+ lines.push("");
+ lines.push("👤 اطلاعات مشتری");
+ lines.push("نام: "+(result.customer||""));
+ lines.push("شماره تماس: "+(result.phone||""));
+ lines.push("شهر: "+(result.city||""));
+ lines.push("آدرس: "+(result.address||"ثبت نشده"));
+
+ if(result.mapUrl){
+  lines.push("موقعیت روی نقشه: "+result.mapUrl);
+ }
+
+ lines.push("");
+ lines.push("🛍️ محصولات سفارش:");
+
+ (Array.isArray(result.items)?result.items:[]).forEach((item,index)=>{
+  lines.push("");
+  lines.push((index+1)+") "+(item.name||"محصول"));
+  lines.push("تعداد: "+Number(item.quantity||0).toLocaleString("fa-IR"));
+  lines.push("قیمت واحد: "+money(item.price));
+
+  if(Number(item.discountPercent)>0){
+   lines.push("قیمت قبل از تخفیف: "+money(item.originalPrice));
+   lines.push("تخفیف: "+Number(item.discountPercent).toLocaleString("fa-IR")+"٪");
+
+   if(item.occasion){
+    lines.push("مناسبت: "+item.occasion);
+   }
+  }
+
+  lines.push("جمع این محصول: "+money(
+   Number(item.price||0)*Number(item.quantity||0)
+  ));
+ });
+
+ lines.push("");
+ lines.push("━━━━━━━━━━━━━━━━━━");
+ lines.push("💰 مبلغ نهایی سفارش: "+money(result.total));
+ lines.push("━━━━━━━━━━━━━━━━━━");
+
+ if(result.notes){
+  lines.push("");
+  lines.push("📝 توضیحات مشتری:");
+  lines.push(result.notes);
+ }
+
+ lines.push("");
+ lines.push("فروشگاه هدیه بهار 🌸");
+
+ return lines.join("\n");
+}
+
+/* =====================================
+   نمایش نتیجه و دکمه‌های کپی و ایتا
+===================================== */
+
+function clearOrderResult(){
+ const box=document.getElementById("orderResult");
+ box.replaceChildren();
+ box.style.display="block";
 }
 
 function showOrderResult(message,success){
@@ -1546,12 +1642,126 @@ function showOrderResult(message,success){
  box.textContent=message;
 }
 
+function showCopySuccess(orderId){
+ const box=document.getElementById("orderResult");
+ clearOrderResult();
+
+ box.style.background="#e2f4e6";
+ box.style.color="#246b38";
+
+ const title=document.createElement("strong");
+ title.textContent="✅ سفارش شما با موفقیت ثبت شد.";
+
+ const code=document.createElement("p");
+ code.textContent="کد سفارش: "+(orderId||"ثبت‌شده");
+
+ const message=document.createElement("p");
+ message.textContent=
+  "اطلاعات شما در کلیپ‌بورد کپی شده است. شما بعد از وارد شدن به گروه، به فروشنده پیام دهید. شما می‌توانید با پیست کردن اطلاعات، خود را راحت‌تر معرفی کنید. 💚";
+
+ const eitaaButton=document.createElement("button");
+ eitaaButton.type="button";
+ eitaaButton.id="openEitaaButton";
+ eitaaButton.className="result-action";
+ eitaaButton.textContent="ورود به گروه ایتا";
+
+ eitaaButton.onclick=()=>{
+  window.open(pendingEitaaUrl,"_blank","noopener");
+ };
+
+ const note=document.createElement("p");
+ note.className="result-note";
+ note.textContent="در گروه ایتا، وارد گفت‌وگوی فروشنده شو و متن کپی‌شده را ارسال کن.";
+
+ box.append(title,code,message,eitaaButton,note);
+}
+
+function showCopyFallback(orderId){
+ const box=document.getElementById("orderResult");
+ clearOrderResult();
+
+ box.style.background="#fff4df";
+ box.style.color="#805b25";
+
+ const title=document.createElement("strong");
+ title.textContent="✅ سفارش شما در فروشگاه ثبت شد.";
+
+ const code=document.createElement("p");
+ code.textContent="کد سفارش: "+(orderId||"ثبت‌شده");
+
+ const message=document.createElement("p");
+ message.textContent=
+  "برای ادامه، لطفاً روی دکمهٔ کپی اطلاعات سفارش بزنید. سپس بعد از وارد شدن به گروه، به فروشنده پیام دهید و متن را پیست کنید. 💚";
+
+ const copyButton=document.createElement("button");
+ copyButton.type="button";
+ copyButton.id="copyOrderButton";
+ copyButton.className="result-action";
+ copyButton.textContent="📋 کپی اطلاعات سفارش";
+
+ copyButton.onclick=async()=>{
+  copyButton.disabled=true;
+  copyButton.textContent="در حال کپی...";
+
+  const copied=await copyOrderText();
+
+  if(copied){
+   showCopySuccess(orderId);
+  }else{
+   copyButton.disabled=false;
+   copyButton.textContent="تلاش دوباره برای کپی";
+   const error=document.createElement("p");
+   error.className="result-note";
+   error.textContent=
+    "مرورگر اجازه کپی نداد. متن سفارش را می‌توانی انتخاب و دستی کپی کنی.";
+   box.appendChild(error);
+  }
+ };
+
+ box.append(title,code,message,copyButton);
+}
+
+async function copyOrderText(){
+ if(!pendingOrderText)return false;
+
+ try{
+  if(navigator.clipboard&&window.isSecureContext){
+   await navigator.clipboard.writeText(pendingOrderText);
+   return true;
+  }
+ }catch(error){}
+
+ return false;
+}
+
+async function handleSuccessfulOrder(result){
+ pendingOrderText=buildOrderText(result);
+ pendingEitaaUrl=seller.eitaa||EITAA_DEFAULT;
+
+ // تلاش برای کپی خودکار؛ مرورگر ممکن است آن را مسدود کند.
+ const copied=await copyOrderText();
+
+ if(copied){
+  showCopySuccess(result.orderId);
+ }else{
+  showCopyFallback(result.orderId);
+ }
+}
+
+/* =====================================
+   ثبت سفارش
+===================================== */
+
+function makeOrderId(){
+ return "HB-"+Date.now()+"-"+Math.random().toString(36).slice(2,10);
+}
+
 function resetSubmitButton(){
  submitting=false;
 
  const button=document.getElementById("submitOrderButton");
  button.disabled=false;
- button.textContent="ثبت سفارش و ورود به ایتا";
+ button.textContent="ثبت سفارش";
 
  if(orderTimeout){
   clearTimeout(orderTimeout);
@@ -1568,12 +1778,32 @@ function submitOrder(){
  }
 
  const customer=document.getElementById("customer").value.trim();
+ const phone=document.getElementById("phone").value.trim();
+ const city=document.getElementById("city").value.trim();
  const address=document.getElementById("address").value.trim();
  const notes=document.getElementById("notes").value.trim();
 
  if(!customer){
   alert("نام مشتری را وارد کن.");
   document.getElementById("customer").focus();
+  return;
+ }
+
+ if(!phone){
+  alert("شماره تماس را وارد کن.");
+  document.getElementById("phone").focus();
+  return;
+ }
+
+ if(!/^[0-9۰-۹٠-٩+\-\s()]{8,20}$/.test(phone)){
+  alert("شماره تماس معتبر نیست.");
+  document.getElementById("phone").focus();
+  return;
+ }
+
+ if(!city){
+  alert("شهر محل سکونت را وارد کن.");
+  document.getElementById("city").focus();
   return;
  }
 
@@ -1590,6 +1820,8 @@ function submitOrder(){
  const order={
   orderId:makeOrderId(),
   customer:customer,
+  phone:phone,
+  city:city,
   address:address,
   notes:notes,
   lat:lat,
@@ -1633,7 +1865,9 @@ function submitOrder(){
 
 document.getElementById("submitOrderButton").onclick=submitOrder;
 
-/* پاسخ ثبت سفارش */
+/* =====================================
+   پاسخ ثبت سفارش از سرور
+===================================== */
 
 window.addEventListener("message",event=>{
  const data=event.data;
@@ -1646,22 +1880,19 @@ window.addEventListener("message",event=>{
  resetSubmitButton();
 
  if(result.success){
-  showOrderResult(
-   "✅ سفارش شما با موفقیت ثبت شد. کد سفارش: "+
-   (result.orderId||"ثبت‌شده")+
-   " | اکنون وارد گروه ایتا می‌شوی.",
-   true
-  );
-
+  // سفارش در سرور ذخیره شده است؛ حالا سبد خرید پاک می‌شود.
   cart=[];
   saveCart();
   loadProducts();
 
-  const eitaaUrl=seller.eitaa||EITAA_DEFAULT;
+  // فرم‌ها پس از ثبت موفق خالی می‌شوند.
+  document.getElementById("customer").value="";
+  document.getElementById("phone").value="";
+  document.getElementById("city").value="";
+  document.getElementById("address").value="";
+  document.getElementById("notes").value="";
 
-  setTimeout(()=>{
-   window.location.href=eitaaUrl;
-  },1800);
+  handleSuccessfulOrder(result);
 
  }else{
   showOrderResult(
