@@ -118,7 +118,9 @@ label{display:block;color:var(--g);font-weight:bold;margin:10px 0 5px} .orderbox
 <div class="modal-backdrop" id="cartModal"><div class="modal"><button class="close-modal" data-close="cartModal">بستن</button><h2>🛒 سبد خرید شما</h2><div id="cartModalItems"></div><div class="cart-total" id="cartModalTotal"></div><button class="button" style="width:100%;margin-top:12px" id="goCheckout">ادامه و ثبت سفارش</button></div></div>
 
 <iframe name="orderFrame" id="orderFrame" style="display:none"></iframe>
-<form id="orderPostForm" method="POST" target="orderFrame" action="https://script.google.com/macros/s/AKfycbxZ5ggssNXKEnlIGCAZzI3iBMoG0I0dnRZ8Oav9kIhMYa0xMNSUf6Jt16-JFsjbr8/exec"></form>
+<form id="orderPostForm" method="POST" target="orderFrame" action="https://script.google.com/macros/s/AKfycbxZ5ggssNXKEnlIGCAZzI3iBMoG0I0dnRZ8Oav9kIhMYa0xMNSUf6Jt16-JFsjbr8/exec">
+  <input type="hidden" name="order" id="orderPayload">
+</form>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
