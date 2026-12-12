@@ -6,7 +6,6 @@
 <meta name="theme-color" content="#54745e">
 <title>هدیه بهار | فروشگاه محصولات دست‌بافت</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-
 <style>
 :root{
  --g:#54745e;
@@ -32,7 +31,6 @@ body{
 a{text-decoration:none;color:inherit}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
-
 header,footer{
  background:linear-gradient(110deg,#496c55,#78917a,#b98298,#78917a);
  background-size:300% 300%;
@@ -508,7 +506,6 @@ footer{text-align:center;padding:25px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
@@ -704,8 +701,6 @@ let detailImageIndex=0;
 let pendingOrderText="";
 let pendingEitaaUrl=EITAA_DEFAULT;
 
-/* ابزارهای عمومی */
-
 function money(n){
  return (Number(n)||0).toLocaleString("fa-IR")+" تومان";
 }
@@ -720,8 +715,6 @@ function escapeHTML(value){
  }[c]));
 }
 
-/* قیمت تخفیف‌خورده */
-
 function getDiscountPercent(product){
  const percent=Number(product.discountPercent)||0;
  return Number.isInteger(percent)&&percent>0&&percent<=99?percent:0;
@@ -730,15 +723,11 @@ function getDiscountPercent(product){
 function getFinalPrice(product){
  const original=Number(product.price)||0;
  const percent=getDiscountPercent(product);
-
  if(!percent)return original;
-
  const serverPrice=Number(product.discountPrice);
-
  if(Number.isFinite(serverPrice)&&serverPrice>=0){
   return serverPrice;
  }
-
  return Math.round(original*(100-percent)/100);
 }
 
@@ -765,8 +754,6 @@ function priceHTML(product){
   <span class="new-price">${money(original)}</span>
  </div>`;
 }
-
-/* سبد خرید */
 
 function loadCart(){
  try{
@@ -880,8 +867,6 @@ function updateCartUI(){
   cart.length?"مبلغ سفارش: "+total:"مبلغ سفارش: سبد خرید خالی است.";
 }
 
-/* پنجره‌ها */
-
 function openModal(id){
  document.getElementById(id).classList.add("show");
 }
@@ -918,8 +903,6 @@ document.getElementById("goCheckout").onclick=()=>{
  document.getElementById("order").scrollIntoView({behavior:"smooth"});
 };
 
-/* دریافت اطلاعات از Apps Script */
-
 function jsonp(action,onSuccess,onError){
  const callbackName="hb_"+Date.now()+"_"+Math.floor(Math.random()*100000);
  const script=document.createElement("script");
@@ -928,14 +911,13 @@ function jsonp(action,onSuccess,onError){
  const timer=setTimeout(()=>{
   finish();
   if(onError)onError(new Error("زمان دریافت اطلاعات تمام شد."));
- },20000);
+ },30000);
 
  function finish(){
   if(finished)return;
   finished=true;
   clearTimeout(timer);
   script.remove();
-
   try{
    delete window[callbackName];
   }catch(e){
@@ -946,7 +928,6 @@ function jsonp(action,onSuccess,onError){
  window[callbackName]=data=>{
   if(finished)return;
   finish();
-
   try{
    onSuccess(data);
   }catch(error){
@@ -967,8 +948,6 @@ function jsonp(action,onSuccess,onError){
  document.body.appendChild(script);
 }
 
-/* تصاویر گوگل درایو */
-
 function getDriveImageUrls(rawUrl){
  const raw=String(rawUrl||"").trim();
  if(!raw)return [];
@@ -978,7 +957,6 @@ function getDriveImageUrls(rawUrl){
  try{
   const url=new URL(raw);
   fileId=url.searchParams.get("id")||"";
-
   if(!fileId){
    const match=url.pathname.match(/\/d\/([^/]+)/);
    if(match)fileId=match[1];
@@ -1011,7 +989,6 @@ function setProductImage(img,url){
 
  img.onerror=()=>{
   index++;
-
   if(index<urls.length){
    img.src=urls[index];
   }else{
@@ -1023,8 +1000,6 @@ function setProductImage(img,url){
 
  img.src=urls[0];
 }
-
-/* گالری دو تصویر */
 
 function getProductImages(p){
  return [p.image,p.image2].filter((url,index,array)=>
@@ -1044,7 +1019,6 @@ function showDetailImage(){
 
  document.getElementById("detailPrev").style.display=
   hasTwo?"block":"none";
-
  document.getElementById("detailNext").style.display=
   hasTwo?"block":"none";
 
@@ -1056,10 +1030,8 @@ function showDetailImage(){
 
 function moveDetailImage(direction){
  if(detailImages.length<2)return;
-
  detailImageIndex=
   (detailImageIndex+direction+detailImages.length)%detailImages.length;
-
  showDetailImage();
 }
 
@@ -1070,8 +1042,6 @@ document.getElementById("detailPrev").onclick=()=>{
 document.getElementById("detailNext").onclick=()=>{
  moveDetailImage(1);
 };
-
-/* جزئیات محصول */
 
 function openProductDetail(id){
  const p=products.find(item=>String(item.id)===String(id));
@@ -1102,8 +1072,6 @@ function openProductDetail(id){
 
  openModal("productDetailModal");
 }
-
-/* کارت محصولات */
 
 function productCard(p){
  const card=document.createElement("article");
@@ -1158,7 +1126,6 @@ function productCard(p){
 
 function renderProductList(list,title){
  document.getElementById("productsTitle").textContent=title;
-
  document.getElementById("count").textContent=
   list.length.toLocaleString("fa-IR")+" محصول";
 
@@ -1172,8 +1139,6 @@ function renderProductList(list,title){
 
  list.forEach(p=>grid.appendChild(productCard(p)));
 }
-
-/* دسته‌بندی‌ها */
 
 function renderCategories(){
  const grid=document.getElementById("categoryGrid");
@@ -1193,7 +1158,6 @@ function renderCategories(){
   el.onclick=()=>{
    document.getElementById("filter").value=category.id;
    refreshProducts();
-
    document.getElementById("products").scrollIntoView({
     behavior:"smooth"
    });
@@ -1202,8 +1166,6 @@ function renderCategories(){
   grid.appendChild(el);
  });
 }
-
-/* پرفروش‌ترین‌ها */
 
 function renderBestSellers(){
  const grid=document.getElementById("bestGrid");
@@ -1220,8 +1182,6 @@ function renderBestSellers(){
 
  best.forEach(p=>grid.appendChild(productCard(p)));
 }
-
-/* محصولات ویژه */
 
 function renderFeatured(){
  const card=document.getElementById("featuredCard");
@@ -1298,41 +1258,32 @@ function renderFeatured(){
 
  products.forEach((item,index)=>{
   const dot=document.createElement("button");
-
   dot.className=index===featuredIndex?"active":"";
   dot.title=item.name;
   dot.setAttribute("aria-label","نمایش "+item.name);
-
   dot.onclick=()=>{
    featuredIndex=index;
    renderFeatured();
   };
-
   dots.appendChild(dot);
  });
 }
 
 function changeFeatured(direction){
  if(products.length<2)return;
-
  featuredIndex=
   (featuredIndex+direction+products.length)%products.length;
-
  renderFeatured();
 }
 
 function startFeaturedRotation(){
  if(featuredTimer)clearInterval(featuredTimer);
-
  featuredTimer=setInterval(()=>{
   if(document.hidden||products.length<2)return;
-
   featuredIndex=(featuredIndex+1)%products.length;
   renderFeatured();
  },5000);
 }
-
-/* جست‌وجو و فیلتر */
 
 function refreshProducts(){
  renderCategories();
@@ -1378,11 +1329,8 @@ document.getElementById("search").addEventListener("input",()=>{
 
 document.getElementById("refreshButton").onclick=loadProducts;
 
-/* دریافت محصولات از بک‌اند */
-
 function loadProducts(){
  if(isLoading)return;
-
  isLoading=true;
 
  jsonp("products",data=>{
@@ -1425,7 +1373,6 @@ function loadProducts(){
   if(!products.length){
    document.getElementById("productGrid").innerHTML=
     '<div class="error-message">دریافت محصولات ناموفق بود. اتصال اینترنت و انتشار Apps Script را بررسی کن.</div>';
-
    document.getElementById("bestGrid").innerHTML=
     '<div class="error-message">محصولات دریافت نشدند.</div>';
   }
@@ -1433,8 +1380,6 @@ function loadProducts(){
   document.getElementById("refreshInfo").textContent=error.message;
  });
 }
-
-/* پروفایل فروشنده */
 
 function loadSeller(){
  jsonp("seller",profile=>{
@@ -1460,16 +1405,12 @@ function renderSeller(){
 
  fields.forEach(field=>{
   if(!field[1])return;
-
   const row=document.createElement("div");
   row.className="seller-line";
-
   const strong=document.createElement("strong");
   strong.textContent=field[0]+": ";
-
   const span=document.createElement("span");
   span.textContent=field[1];
-
   row.append(strong,span);
   box.appendChild(row);
  });
@@ -1500,8 +1441,6 @@ function renderSeller(){
  }
 }
 
-/* نقشه */
-
 function initMap(){
  if(!window.L){
   document.getElementById("locationStatus").textContent=
@@ -1521,8 +1460,7 @@ function initMap(){
 }
 
 function setLocation(a,b){
- lat=a;
- lng=b;
+ lat=a; lng=b;
 
  if(marker){
   marker.setLatLng([a,b]);
@@ -1543,10 +1481,8 @@ function getLocation(){
  navigator.geolocation.getCurrentPosition(position=>{
   const a=position.coords.latitude;
   const b=position.coords.longitude;
-
   map.setView([a,b],16);
   setLocation(a,b);
-
  },()=>{
   alert("دریافت موقعیت ممکن نشد. می‌توانی روی نقشه کلیک کنی.");
  },{
@@ -1557,13 +1493,8 @@ function getLocation(){
 
 document.getElementById("locationButton").onclick=getLocation;
 
-/* =====================================
-   ساخت متن کامل سفارش برای کپی
-===================================== */
-
 function buildOrderText(result){
  const lines=[];
-
  lines.push("🌿 سفارش جدید از فروشگاه هدیه بهار");
  lines.push("━━━━━━━━━━━━━━━━━━");
  lines.push("کد سفارش: "+(result.orderId||""));
@@ -1591,16 +1522,13 @@ function buildOrderText(result){
   lines.push((index+1)+") "+(item.name||"محصول"));
   lines.push("تعداد: "+Number(item.quantity||0).toLocaleString("fa-IR"));
   lines.push("قیمت واحد: "+money(item.price));
-
   if(Number(item.discountPercent)>0){
    lines.push("قیمت قبل از تخفیف: "+money(item.originalPrice));
    lines.push("تخفیف: "+Number(item.discountPercent).toLocaleString("fa-IR")+"٪");
-
    if(item.occasion){
     lines.push("مناسبت: "+item.occasion);
    }
   }
-
   lines.push("جمع این محصول: "+money(
    Number(item.price||0)*Number(item.quantity||0)
   ));
@@ -1619,13 +1547,8 @@ function buildOrderText(result){
 
  lines.push("");
  lines.push("فروشگاه هدیه بهار 🌸");
-
  return lines.join("\n");
 }
-
-/* =====================================
-   نمایش نتیجه و دکمه‌های کپی و ایتا
-===================================== */
 
 function clearOrderResult(){
  const box=document.getElementById("orderResult");
@@ -1635,7 +1558,6 @@ function clearOrderResult(){
 
 function showOrderResult(message,success){
  const box=document.getElementById("orderResult");
-
  box.style.display="block";
  box.style.background=success?"#e2f4e6":"#ffe8e8";
  box.style.color=success?"#246b38":"#a32626";
@@ -1645,7 +1567,6 @@ function showOrderResult(message,success){
 function showCopySuccess(orderId){
  const box=document.getElementById("orderResult");
  clearOrderResult();
-
  box.style.background="#e2f4e6";
  box.style.color="#246b38";
 
@@ -1657,7 +1578,18 @@ function showCopySuccess(orderId){
 
  const message=document.createElement("p");
  message.textContent=
-  "اطلاعات شما در کلیپ‌بورد کپی شده است. شما بعد از وارد شدن به گروه، به فروشنده پیام دهید. شما می‌توانید با پیست کردن اطلاعات، خود را راحت‌تر معرفی کنید. 💚";
+  "اطلاعات شما در کلیپ‌بورد کپی شده است. بعد از ورود به گروه، اطلاعات را پیست کنید و به فروشنده پیام دهید. 💚";
+
+ const copyButton=document.createElement("button");
+ copyButton.type="button";
+ copyButton.id="copyOrderButton";
+ copyButton.className="result-action";
+ copyButton.textContent="📋 کپی اطلاعات سفارش";
+
+ copyButton.onclick=()=>{
+  copyToClipboard(pendingOrderText);
+  copyButton.textContent="✅ کپی شد";
+ };
 
  const eitaaButton=document.createElement("button");
  eitaaButton.type="button";
@@ -1671,109 +1603,39 @@ function showCopySuccess(orderId){
 
  const note=document.createElement("p");
  note.className="result-note";
- note.textContent="در گروه ایتا، وارد گفت‌وگوی فروشنده شو و متن کپی‌شده را ارسال کن.";
+ note.textContent=
+  "در گروه ایتا، اطلاعات کپی‌شده را پیست کنید تا فروشنده سفارش شما را ببیند.";
 
- box.append(title,code,message,eitaaButton,note);
+ box.append(title,code,message,copyButton,eitaaButton,note);
+
+ copyToClipboard(pendingOrderText);
 }
 
-function showCopyFallback(orderId){
- const box=document.getElementById("orderResult");
- clearOrderResult();
+function copyToClipboard(text){
+ if(navigator.clipboard&&window.isSecureContext){
+  navigator.clipboard.writeText(text).catch(()=>{});
+  return;
+ }
 
- box.style.background="#fff4df";
- box.style.color="#805b25";
-
- const title=document.createElement("strong");
- title.textContent="✅ سفارش شما در فروشگاه ثبت شد.";
-
- const code=document.createElement("p");
- code.textContent="کد سفارش: "+(orderId||"ثبت‌شده");
-
- const message=document.createElement("p");
- message.textContent=
-  "برای ادامه، لطفاً روی دکمهٔ کپی اطلاعات سفارش بزنید. سپس بعد از وارد شدن به گروه، به فروشنده پیام دهید و متن را پیست کنید. 💚";
-
- const copyButton=document.createElement("button");
- copyButton.type="button";
- copyButton.id="copyOrderButton";
- copyButton.className="result-action";
- copyButton.textContent="📋 کپی اطلاعات سفارش";
-
- copyButton.onclick=async()=>{
-  copyButton.disabled=true;
-  copyButton.textContent="در حال کپی...";
-
-  const copied=await copyOrderText();
-
-  if(copied){
-   showCopySuccess(orderId);
-  }else{
-   copyButton.disabled=false;
-   copyButton.textContent="تلاش دوباره برای کپی";
-   const error=document.createElement("p");
-   error.className="result-note";
-   error.textContent=
-    "مرورگر اجازه کپی نداد. متن سفارش را می‌توانی انتخاب و دستی کپی کنی.";
-   box.appendChild(error);
-  }
- };
-
- box.append(title,code,message,copyButton);
-}
-
-async function copyOrderText(){
- if(!pendingOrderText)return false;
+ const textarea=document.createElement("textarea");
+ textarea.value=text;
+ textarea.style.position="fixed";
+ textarea.style.opacity="0";
+ document.body.appendChild(textarea);
+ textarea.select();
 
  try{
-  if(navigator.clipboard&&window.isSecureContext){
-   await navigator.clipboard.writeText(pendingOrderText);
-   return true;
-  }
- }catch(error){}
+  document.execCommand("copy");
+ }catch(e){}
 
- return false;
-}
-
-async function handleSuccessfulOrder(result){
- pendingOrderText=buildOrderText(result);
- pendingEitaaUrl=seller.eitaa||EITAA_DEFAULT;
-
- // تلاش برای کپی خودکار؛ مرورگر ممکن است آن را مسدود کند.
- const copied=await copyOrderText();
-
- if(copied){
-  showCopySuccess(result.orderId);
- }else{
-  showCopyFallback(result.orderId);
- }
-}
-
-/* =====================================
-   ثبت سفارش
-===================================== */
-
-function makeOrderId(){
- return "HB-"+Date.now()+"-"+Math.random().toString(36).slice(2,10);
-}
-
-function resetSubmitButton(){
- submitting=false;
-
- const button=document.getElementById("submitOrderButton");
- button.disabled=false;
- button.textContent="ثبت سفارش";
-
- if(orderTimeout){
-  clearTimeout(orderTimeout);
-  orderTimeout=null;
- }
+ textarea.remove();
 }
 
 function submitOrder(){
  if(submitting)return;
 
  if(!cart.length){
-  alert("سبد خرید خالی است. ابتدا محصولی اضافه کن.");
+  showOrderResult("سبد خرید خالی است. ابتدا محصول اضافه کنید.",false);
   return;
  }
 
@@ -1784,41 +1646,30 @@ function submitOrder(){
  const notes=document.getElementById("notes").value.trim();
 
  if(!customer){
-  alert("نام مشتری را وارد کن.");
-  document.getElementById("customer").focus();
+  showOrderResult("نام مشتری را وارد کنید.",false);
   return;
  }
 
  if(!phone){
-  alert("شماره تماس را وارد کن.");
-  document.getElementById("phone").focus();
-  return;
- }
-
- if(!/^[0-9۰-۹٠-٩+\-\s()]{8,20}$/.test(phone)){
-  alert("شماره تماس معتبر نیست.");
-  document.getElementById("phone").focus();
+  showOrderResult("شماره تماس را وارد کنید.",false);
   return;
  }
 
  if(!city){
-  alert("شهر محل سکونت را وارد کن.");
-  document.getElementById("city").focus();
+  showOrderResult("شهر را وارد کنید.",false);
   return;
  }
 
  if(!address&&(lat===null||lng===null)){
-  alert("آدرس کامل یا موقعیت روی نقشه را مشخص کن.");
+  showOrderResult("آدرس یا موقعیت روی نقشه لازم است.",false);
   return;
  }
 
- const items=cart.map(item=>({
-  id:String(item.id),
-  quantity:Number(item.quantity)
- }));
+ const orderId="HB-"+Date.now()+"-"+
+  Math.floor(Math.random()*1000);
 
  const order={
-  orderId:makeOrderId(),
+  orderId:orderId,
   customer:customer,
   phone:phone,
   city:city,
@@ -1826,103 +1677,83 @@ function submitOrder(){
   notes:notes,
   lat:lat,
   lng:lng,
-  items:items
+  items:cart.map(item=>({
+   id:String(item.id),
+   quantity:Number(item.quantity)
+  }))
  };
 
  submitting=true;
 
- const button=document.getElementById("submitOrderButton");
- button.disabled=true;
- button.textContent="در حال ثبت سفارش...";
+ document.getElementById("submitOrderButton").disabled=true;
+ document.getElementById("submitOrderButton").textContent="در حال ثبت...";
 
- document.getElementById("orderResult").style.display="none";
- document.getElementById("orderPayload").value=JSON.stringify(order);
+ pendingOrderText="";
+ pendingEitaaUrl=seller.eitaa||EITAA_DEFAULT;
 
- try{
-  document.getElementById("orderPostForm").submit();
- }catch(error){
-  resetSubmitButton();
+ const handler=event=>{
+  if(!event.data||event.data.type!=="HEDIYE_BAHAR_ORDER")return;
 
-  showOrderResult(
-   "ارسال سفارش انجام نشد: "+(error.message||"خطای مرورگر"),
-   false
-  );
+  window.removeEventListener("message",handler);
+  clearTimeout(orderTimeout);
 
-  return;
- }
+  const result=event.data.result||{};
 
- orderTimeout=setTimeout(()=>{
-  if(!submitting)return;
+  submitting=false;
+  document.getElementById("submitOrderButton").disabled=false;
+  document.getElementById("submitOrderButton").textContent="ثبت سفارش";
 
-  resetSubmitButton();
+  if(!result.success){
+   showOrderResult(
+    result.message||"ثبت سفارش ناموفق بود.",false);
+   return;
+  }
 
-  showOrderResult(
-   "هنوز پاسخی از سرور دریافت نشده است. ممکن است اتصال کند باشد. قبل از تلاش دوباره، وضعیت سفارش را بررسی کن تا سفارش تکراری ثبت نشود.",
-   false
-  );
- },45000);
-}
+  pendingOrderText=buildOrderText(result);
+  pendingEitaaUrl=seller.eitaa||EITAA_DEFAULT;
 
-document.getElementById("submitOrderButton").onclick=submitOrder;
-
-/* =====================================
-   پاسخ ثبت سفارش از سرور
-===================================== */
-
-window.addEventListener("message",event=>{
- const data=event.data;
-
- if(!data||data.type!=="HEDIYE_BAHAR_ORDER")return;
- if(!submitting)return;
-
- const result=data.result||{};
-
- resetSubmitButton();
-
- if(result.success){
-  // سفارش در سرور ذخیره شده است؛ حالا سبد خرید پاک می‌شود.
   cart=[];
   saveCart();
-  loadProducts();
 
-  // فرم‌ها پس از ثبت موفق خالی می‌شوند.
   document.getElementById("customer").value="";
   document.getElementById("phone").value="";
   document.getElementById("city").value="";
   document.getElementById("address").value="";
   document.getElementById("notes").value="";
 
-  handleSuccessfulOrder(result);
+  showCopySuccess(result.orderId);
+ };
 
- }else{
+ window.addEventListener("message",handler);
+
+ document.getElementById("orderPayload").value=JSON.stringify(order);
+ document.getElementById("orderPostForm").submit();
+
+ orderTimeout=setTimeout(()=>{
+  window.removeEventListener("message",handler);
+  submitting=false;
+  document.getElementById("submitOrderButton").disabled=false;
+  document.getElementById("submitOrderButton").textContent="ثبت سفارش";
   showOrderResult(
-   "ثبت سفارش ناموفق بود: "+(result.message||"خطای نامشخص"),
-   false
-  );
- }
-});
+   "پاسخی از سرور دریافت نشد. لطفاً دوباره تلاش کنید.",false);
+ },30000);
+}
 
-/* شروع سایت */
+document.getElementById("submitOrderButton").onclick=submitOrder;
 
-initMap();
-loadProducts();
-loadSeller();
-updateCartUI();
-startFeaturedRotation();
+function init(){
+ initMap();
+ loadProducts();
+ loadSeller();
+ startFeaturedRotation();
+ updateCartUI();
+}
 
-setInterval(()=>{
- if(!document.hidden){
-  loadProducts();
-  loadSeller();
- }
-},30000);
-
-document.addEventListener("visibilitychange",()=>{
- if(!document.hidden){
-  loadProducts();
-  loadSeller();
- }
-});
+if(document.readyState==="loading"){
+ document.addEventListener("DOMContentLoaded",init);
+}else{
+ init();
+}
 </script>
 
 </body>
