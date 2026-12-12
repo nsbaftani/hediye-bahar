@@ -168,7 +168,6 @@ document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",
 document.querySelectorAll(".modal-backdrop").forEach(b=>b.addEventListener("click",e=>{ if(e.target===b)b.classList.remove("show"); }));
 document.getElementById("goCheckout").onclick=()=>{ closeModal("cartModal"); document.getElementById("order").scrollIntoView({behavior:"smooth"}); };
 
-// تابع jsonp جدید که هم پارامتر قبول میکنه هم از کش جلوگیری میکنه
 function jsonp(action, onSuccess, onError, extraParams = {}) {
   const cb = "hb_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
   const s = document.createElement("script"); let fin = false;
@@ -176,7 +175,6 @@ function jsonp(action, onSuccess, onError, extraParams = {}) {
   function finish(){ if(fin)return; fin=true; clearTimeout(timer); s.remove(); try{delete window[cb];}catch(e){window[cb]=undefined;} }
   window[cb] = data => { if(fin)return; finish(); try{onSuccess(data);}catch(e){if(onError)onError(e);} };
   s.onerror = () => { finish(); if(onError) onError(new Error("ارتباط برقرار نشد")); };
-  
   let url = API_URL + "?action=" + encodeURIComponent(action) + "&callback=" + encodeURIComponent(cb) + "&_=" + Date.now();
   for(let k in extraParams) url += "&" + encodeURIComponent(k) + "=" + encodeURIComponent(extraParams[k]);
   s.src = url; document.body.appendChild(s);
