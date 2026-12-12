@@ -1665,8 +1665,7 @@ function submitOrder(){
   return;
  }
 
- const orderId="HB-"+Date.now()+"-"+
-  Math.floor(Math.random()*1000);
+ const orderId="HB-"+Date.now()+"-"+Math.floor(Math.random()*1000);
 
  const order={
   orderId:orderId,
@@ -1684,7 +1683,6 @@ function submitOrder(){
  };
 
  submitting=true;
-
  document.getElementById("submitOrderButton").disabled=true;
  document.getElementById("submitOrderButton").textContent="در حال ثبت...";
 
@@ -1693,7 +1691,6 @@ function submitOrder(){
 
  const handler=event=>{
   if(!event.data||event.data.type!=="HEDIYE_BAHAR_ORDER")return;
-
   window.removeEventListener("message",handler);
   clearTimeout(orderTimeout);
 
@@ -1704,8 +1701,7 @@ function submitOrder(){
   document.getElementById("submitOrderButton").textContent="ثبت سفارش";
 
   if(!result.success){
-   showOrderResult(
-    result.message||"ثبت سفارش ناموفق بود.",false);
+   showOrderResult(result.message||"ثبت سفارش ناموفق بود.",false);
    return;
   }
 
@@ -1734,8 +1730,7 @@ function submitOrder(){
   submitting=false;
   document.getElementById("submitOrderButton").disabled=false;
   document.getElementById("submitOrderButton").textContent="ثبت سفارش";
-  showOrderResult(
-   "پاسخی از سرور دریافت نشد. لطفاً دوباره تلاش کنید.",false);
+  showOrderResult("پاسخی از سرور دریافت نشد. لطفاً دوباره تلاش کنید.",false);
  },30000);
 }
 
