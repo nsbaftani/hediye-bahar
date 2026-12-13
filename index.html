@@ -75,6 +75,16 @@
         #orderResult .result-note { font-size: 12px; margin-top: 8px; color: #5f7064; }
         .countdown-timer { display: inline-block; background: #fff1e8; color: #a45c3d; border-radius: 10px; padding: 5px 10px; font-size: 13px; margin: 5px 0; }
         .star-rating { display: flex; gap: 2px; direction: ltr; font-size: 18px; color: #ffc107; }
+        
+        /* استایل زیبای فرم نظر */
+        .review-section { margin-top: 20px; border-top: 1px solid #eee; padding-top: 15px; background: #fbfdf9; border-radius: 10px; padding: 15px; }
+        .review-section h3 { color: var(--g); margin-bottom: 10px; font-size: 15px; }
+        .review-section .field { margin-bottom: 10px; }
+        .review-section input, .review-section select, .review-section textarea { width: 100%; padding: 8px; border: 1px solid #ccd8c8; border-radius: 8px; background: #fff; outline: none; }
+        .review-section button { width: 100%; padding: 10px; background: var(--g); color: white; border: 0; border-radius: 8px; margin-top: 5px; }
+        .review-list { max-height: 200px; overflow-y: auto; }
+        .review-item { border-bottom: 1px solid #eee; padding: 8px 0; font-size: 13px; }
+        
         @media(max-width: 650px) { header { justify-content: center; text-align: center; } nav, .header-actions { justify-content: center; } .product-photo { height: 190px; } section { padding: 30px 4%; } .orderbox { padding: 15px; } .featured-image-wrap { height: 230px; } .detail-layout { grid-template-columns: 1fr; } .detail-image-wrap { height: 260px; } }
         @media(prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
     </style>
@@ -127,8 +137,18 @@
 <footer><h3>هدیه بهار 🌸</h3><p>هر گره، یک ذره عشق؛ هر بافت، یک دنیا زیبایی</p><p>تمامی حقوق محفوظ است ©</p></footer>
 
 <div class="modal-backdrop" id="productDetailModal"><div class="modal detail-modal"><button class="close-modal" data-close="productDetailModal">بستن</button><div class="detail-layout"><div><div class="detail-image-wrap"><img id="detailImage" class="detail-image" alt="تصویر محصول"><div class="detail-image-arrows"><button type="button" id="detailPrev">‹</button><button type="button" id="detailNext">›</button></div></div><div id="detailImageCounter"></div></div><div><h2 id="detailName">جزئیات محصول</h2><div id="detailPrice"></div><p class="sold" id="detailSold"></p><div id="detailRating"></div><p id="detailOccasion"></p><p id="detailDescription"></p><button class="add-cart" id="detailAddCart" type="button">افزودن به سبد خرید</button>
-<div style="margin-top:20px; border-top:1px solid #eee; padding-top:15px;"><h3>ثبت نظر</h3><div class="field"><input id="reviewName" placeholder="نام شما"></div><div class="field"><select id="reviewRating"><option value="5">⭐⭐⭐⭐⭐ (5)</option><option value="4">⭐⭐⭐⭐ (4)</option><option value="3">⭐⭐⭐ (3)</option><option value="2">⭐⭐ (2)</option><option value="1">⭐ (1)</option></select></div><div class="field"><textarea id="reviewText" placeholder="نظر شما..."></textarea></div><button class="button" id="submitReviewBtn" type="button" onclick="submitReview()">ثبت نظر</button><div id="reviewStatus" style="margin-top:5px;"></div></div>
-<div style="margin-top:20px;"><h3>نظرات مشتریان</h3><div id="reviewsList" style="font-size:13px;">در حال دریافت...</div></div>
+<div class="review-section">
+    <h3>ثبت نظر</h3>
+    <div class="field"><input id="reviewName" placeholder="نام شما"></div>
+    <div class="field"><select id="reviewRating"><option value="5">⭐⭐⭐⭐⭐ (5)</option><option value="4">⭐⭐⭐⭐ (4)</option><option value="3">⭐⭐⭐ (3)</option><option value="2">⭐⭐ (2)</option><option value="1">⭐ (1)</option></select></div>
+    <div class="field"><textarea id="reviewText" placeholder="نظر شما..."></textarea></div>
+    <button id="submitReviewBtn" type="button" onclick="submitReview()">ثبت نظر</button>
+    <div id="reviewStatus" style="margin-top:5px; font-size:12px;"></div>
+</div>
+<div class="review-section" style="background:#fff; margin-top:10px;">
+    <h3>نظرات مشتریان</h3>
+    <div id="reviewsList" class="review-list">در حال دریافت...</div>
+</div>
 </div></div></div></div>
 
 <div class="modal-backdrop" id="sellerModal"><div class="modal"><button class="close-modal" data-close="sellerModal">بستن</button><h2>👤 پروفایل فروشنده</h2><div id="sellerInfo">در حال دریافت اطلاعات فروشنده...</div></div></div>
@@ -173,7 +193,7 @@
         return `<div class="price-display"><span class="new-price">${money(o)}</span></div>`;
     }
 
-    function updateCountdowns() { document.querySelectorAll('.countdown-timer').forEach(el => { const deadline = new Date(el.dataset.deadline).getTime(); const now = new Date().getTime(); const t = deadline - now; if (t <= 0) el.textContent = "پایان یافت"; else { const d = Math.floor(t / 86400000); const h = Math.floor((t % 86400000) / 3600000); const m = Math.floor((t % 3600000) / 60000); const s = Math.floor((t % 60000) / 1000); el.textContent = `⏳ ${h}:${m}:${s}`; } }); }
+    function updateCountdowns() { document.querySelectorAll('.countdown-timer').forEach(el => { const deadline = new Date(el.dataset.deadline).getTime(); const now = new Date().getTime(); const t = deadline - now; if (t <= 0) el.textContent = "پایان یافت"; else { const h = Math.floor((t % 86400000) / 3600000); const m = Math.floor((t % 3600000) / 60000); const s = Math.floor((t % 60000) / 1000); el.textContent = `⏳ ${h}:${m}:${s}`; } }); }
 
     function loadCart() { try { const v = JSON.parse(localStorage.getItem(CART_KEY) || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
     function saveCart() { localStorage.setItem(CART_KEY, JSON.stringify(cart)); updateCartUI(); }
@@ -277,12 +297,11 @@
     function loadSeller() { jsonp("seller", p => { seller = p || {}; renderSeller(); }, () => { document.getElementById("sellerInfo").textContent = "دریافت اطلاعات ممکن نشد."; }); }
     function renderSeller() { const b = document.getElementById("sellerInfo"); b.replaceChildren(); const f = [["نام فروشنده", seller.name], ["شماره تماس", seller.phone], ["سابقه فعالیت", seller.experience], ["شهر", seller.city], ["درباره فروشنده", seller.description]]; f.forEach(x => { if (!x[1]) return; const r = document.createElement("div"); r.className = "seller-line"; r.innerHTML = "<strong>" + x[0] + ": </strong><span>" + x[1] + "</span>"; b.appendChild(r); }); const e = document.createElement("a"); e.className = "eitaa"; e.href = seller.eitaa || EITAA_DEFAULT; e.target = "_blank"; e.rel = "noopener"; e.textContent = "ورود به گروه ایتا"; b.appendChild(e); if (!f.some(x => x[1])) { const n = document.createElement("p"); n.textContent = "اطلاعات فروشنده تکمیل نشده است."; b.prepend(n); } }
 
-    // Reviews Logic
     function loadReviews(productId) {
         document.getElementById("reviewsList").innerHTML = "در حال دریافت...";
         jsonp("getReviews", reviews => {
             if (!Array.isArray(reviews) || !reviews.length) { document.getElementById("reviewsList").innerHTML = "نظری ثبت نشده است."; return; }
-            document.getElementById("reviewsList").innerHTML = reviews.map(r => `<div style="border-bottom:1px solid #eee; padding:5px 0;"><strong>${escapeHTML(r.name)}</strong> <span style="color:#ffc107;">${"⭐".repeat(r.rating)}</span><p style="margin:2px 0; font-size:12px;">${escapeHTML(r.text)}</p></div>`).join("");
+            document.getElementById("reviewsList").innerHTML = reviews.map(r => `<div class="review-item"><strong>${escapeHTML(r.name)}</strong> <span style="color:#ffc107;">${"⭐".repeat(r.rating)}</span><p style="margin:2px 0; font-size:12px;">${escapeHTML(r.text)}</p></div>`).join("");
         }, () => { document.getElementById("reviewsList").innerHTML = "خطا در دریافت نظرات."; }, { productId: productId });
     }
 
@@ -299,7 +318,6 @@
         setTimeout(() => { document.getElementById("reviewStatus").textContent = ""; }, 5000);
     }
 
-    // Map & Order logic
     function initMap() { if (!window.L) { document.getElementById("locationStatus").textContent = "نقشه لود نشد."; return; } map = L.map("map").setView([32.5, 53.5], 5); L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "© OpenStreetMap" }).addTo(map); map.on("click", e => setLocation(e.latlng.lat, e.latlng.lng)); }
     function setLocation(a, b) { lat = a; lng = b; if (marker) marker.setLatLng([a, b]); else marker = L.marker([a, b]).addTo(map); document.getElementById("locationStatus").textContent = "موقعیت انتخاب شد: " + a.toFixed(5) + " , " + b.toFixed(5); }
     function getLocation() { if (!navigator.geolocation || !map) { alert("امکان ندارد."); return; } navigator.geolocation.getCurrentPosition(p => { const a = p.coords.latitude, b = p.coords.longitude; map.setView([a, b], 16); setLocation(a, b); }, () => alert("موقعیت دریافت نشد."), { enableHighAccuracy: true, timeout: 15000 }); }
