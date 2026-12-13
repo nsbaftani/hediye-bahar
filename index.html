@@ -363,15 +363,10 @@
     
     function showCopySuccess(id) { 
         const b = document.getElementById("orderResult"); 
-        clearOrderResult(); 
+        b.replaceChildren(); 
+        b.style.display = "block"; 
         b.style.background = "#e2f4e6"; 
         b.style.color = "#246b38"; 
-        const t = document.createElement("strong"); 
-        t.textContent = "✅ سفارش شما با موفقیت ثبت شد."; 
-        const c = document.createElement("p"); 
-        c.textContent = "کد سفارش: " + id; 
-        const m = document.createElement("p"); 
-        m.textContent = "اطلاعات در کلیپ‌بورد کپی شد. بعد از ورود به گروه، پیست کنید."; 
         
         const cb = document.createElement("button"); 
         cb.type = "button"; 
@@ -387,7 +382,6 @@
         eb.textContent = "ورود به گروه ایتا"; 
         eb.onclick = () => window.open(pendingEitaaUrl, "_blank", "noopener"); 
         
-        // دکمه‌ی ورود به اکانت فروشنده
         const sb = document.createElement("button"); 
         sb.type = "button"; 
         sb.id = "sellerAccountButton"; 
@@ -395,7 +389,7 @@
         sb.textContent = "👤 ورود به اکانت فروشنده در ایتا"; 
         sb.onclick = () => window.open(SELLER_EITAA, "_blank", "noopener"); 
         
-        b.append(t, c, m, cb, eb, sb); 
+        b.append(cb, eb, sb); 
         copyToClipboard(pendingOrderText); 
     }
     
