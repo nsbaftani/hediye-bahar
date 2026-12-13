@@ -77,6 +77,7 @@
         #orderResult { display: none; margin-top: 12px; padding: 14px; border-radius: 10px; line-height: 1.9; }
         #orderResult .result-action { display: block; width: 100%; border: 0; border-radius: 10px; padding: 12px; margin-top: 10px; text-align: center; font-weight: bold; }
         #copyOrderButton { color: #fff; background: #54745e; } #openEitaaButton { color: #fff; background: linear-gradient(110deg, #54745e, #8b9b78, #b98298); }
+        #sellerAccountButton { color: #fff; background: linear-gradient(110deg, #496c55, #78917a); }
         #orderResult .result-note { font-size: 12px; margin-top: 8px; color: #5f7064; }
         .countdown-timer { display: inline-block; background: #fff1e8; color: #a45c3d; border-radius: 10px; padding: 5px 10px; font-size: 13px; margin: 5px 0; }
         .star-rating { display: flex; gap: 2px; direction: ltr; font-size: 18px; color: #ffc107; }
@@ -161,6 +162,7 @@
 
 <div class="modal-backdrop" id="sellerModal"><div class="modal"><button class="close-modal" data-close="sellerModal">بستن</button><h2>👤 پروفایل فروشنده</h2><div id="sellerInfo">در حال دریافت اطلاعات فروشنده...</div>
 <a id="callSellerBtn" class="button" style="display:block; width:100%; text-align:center; margin-top:15px; background:#315b43;" href="#">📞 تماس با فروشنده</a>
+<a id="sellerEitaaBtn" class="button" style="display:block; width:100%; text-align:center; margin-top:10px; background:#315b43;" href="https://eitaa.com/hediebahar" target="_blank">👤 اکانت فروشنده در ایتا</a>
 </div></div>
 <div class="modal-backdrop" id="cartModal"><div class="modal"><button class="close-modal" data-close="cartModal">بستن</button><h2>🛒 سبد خرید شما</h2><div id="cartModalItems"></div><div class="cart-total" id="cartModalTotal"></div><button class="button" style="width:100%;margin-top:12px" id="goCheckout">ادامه و ثبت سفارش</button></div></div>
 
@@ -185,6 +187,7 @@
     "use strict";
     const API_URL = "https://script.google.com/macros/s/AKfycbxZ5ggssNXKEnlHIGCAZzI3iBMoG0I0dnRZ8Oav9kIhMYa0xMNSUf6Jt16-JFsjbr8/exec";
     const EITAA_DEFAULT = "https://eitaa.com/joinchat/117311194C514da7fd15";
+    const SELLER_EITAA = "https://eitaa.com/hediebahar";
     const CART_KEY = "hediye_bahar_cart_v2";
     const categories = [{ id: "wearables", name: "شال، کلاه و دستکش", icon: "🧣" },{ id: "adult", name: "لباس بزرگسال", icon: "🧥" },{ id: "child", name: "لباس کودک", icon: "🧸" },{ id: "bags", name: "کیف", icon: "👜" },{ id: "dolls", name: "عروسک و اکسسوری", icon: "🧶" }];
 
@@ -357,7 +360,45 @@
     function buildOrderText(r) { const l = []; l.push("🌿 سفارش جدید از فروشگاه هدیه بهار"); l.push("کد سفارش: " + r.orderId); l.push("تاریخ: " + new Date(r.date).toLocaleString("fa-IR")); l.push(""); l.push("👤 نام: " + r.customer); l.push("شماره: " + r.phone); l.push("شهر: " + r.city); l.push("آدرس: " + (r.address || "ثبت نشده")); if (r.mapUrl) l.push("نقشه: " + r.mapUrl); l.push(""); l.push("🛍️ محصولات:"); (r.items || []).forEach((i, idx) => { l.push((idx + 1) + ") " + i.name + " | تعداد: " + i.quantity + " | قیمت: " + money(i.price)); }); l.push(""); l.push("💰 مبلغ نهایی: " + money(r.total)); if (r.notes) l.push("📝 توضیحات: " + r.notes); l.push(""); l.push("فروشگاه هدیه بهار 🌸"); return l.join("\n"); }
     function clearOrderResult() { const b = document.getElementById("orderResult"); b.replaceChildren(); b.style.display = "block"; }
     function showOrderResult(m, s) { const b = document.getElementById("orderResult"); b.style.display = "block"; b.style.background = s ? "#e2f4e6" : "#ffe8e8"; b.style.color = s ? "#246b38" : "#a32626"; b.textContent = m; }
-    function showCopySuccess(id) { const b = document.getElementById("orderResult"); clearOrderResult(); b.style.background = "#e2f4e6"; b.style.color = "#246b38"; const t = document.createElement("strong"); t.textContent = "✅ سفارش شما با موفقیت ثبت شد."; const c = document.createElement("p"); c.textContent = "کد سفارش: " + id; const m = document.createElement("p"); m.textContent = "اطلاعات در کلیپ‌بورد کپی شد. بعد از ورود به گروه، پیست کنید."; const cb = document.createElement("button"); cb.type = "button"; cb.id = "copyOrderButton"; cb.className = "result-action"; cb.textContent = "📋 کپی اطلاعات"; cb.onclick = () => { copyToClipboard(pendingOrderText); cb.textContent = "✅ کپی شد"; }; const eb = document.createElement("button"); eb.type = "button"; eb.id = "openEitaaButton"; eb.className = "result-action"; eb.textContent = "ورود به گروه ایتا"; eb.onclick = () => window.open(pendingEitaaUrl, "_blank", "noopener"); b.append(t, c, m, cb, eb); copyToClipboard(pendingOrderText); }
+    
+    function showCopySuccess(id) { 
+        const b = document.getElementById("orderResult"); 
+        clearOrderResult(); 
+        b.style.background = "#e2f4e6"; 
+        b.style.color = "#246b38"; 
+        const t = document.createElement("strong"); 
+        t.textContent = "✅ سفارش شما با موفقیت ثبت شد."; 
+        const c = document.createElement("p"); 
+        c.textContent = "کد سفارش: " + id; 
+        const m = document.createElement("p"); 
+        m.textContent = "اطلاعات در کلیپ‌بورد کپی شد. بعد از ورود به گروه، پیست کنید."; 
+        
+        const cb = document.createElement("button"); 
+        cb.type = "button"; 
+        cb.id = "copyOrderButton"; 
+        cb.className = "result-action"; 
+        cb.textContent = "📋 کپی اطلاعات سفارش"; 
+        cb.onclick = () => { copyToClipboard(pendingOrderText); cb.textContent = "✅ کپی شد"; }; 
+        
+        const eb = document.createElement("button"); 
+        eb.type = "button"; 
+        eb.id = "openEitaaButton"; 
+        eb.className = "result-action"; 
+        eb.textContent = "ورود به گروه ایتا"; 
+        eb.onclick = () => window.open(pendingEitaaUrl, "_blank", "noopener"); 
+        
+        // دکمه‌ی ورود به اکانت فروشنده
+        const sb = document.createElement("button"); 
+        sb.type = "button"; 
+        sb.id = "sellerAccountButton"; 
+        sb.className = "result-action"; 
+        sb.textContent = "👤 ورود به اکانت فروشنده در ایتا"; 
+        sb.onclick = () => window.open(SELLER_EITAA, "_blank", "noopener"); 
+        
+        b.append(t, c, m, cb, eb, sb); 
+        copyToClipboard(pendingOrderText); 
+    }
+    
     function copyToClipboard(t) { if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).catch(() => {}); return; } const a = document.createElement("textarea"); a.value = t; a.style.position = "fixed"; a.style.opacity = "0"; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); } catch (e) {} a.remove(); }
 
     function submitOrder() {
@@ -374,27 +415,30 @@
             window.removeEventListener("message", handler); 
             clearTimeout(orderTimeout); 
             const r = e.data.result || {}; 
-            submitting = false; 
-            document.getElementById("submitOrderButton").disabled = false; 
-            document.getElementById("submitOrderButton").textContent = "ثبت سفارش"; 
-            if (!r.success) return showOrderResult(r.message || "خطا", false); 
-            pendingOrderText = buildOrderText(r); 
-            pendingEitaaUrl = seller.eitaa || EITAA_DEFAULT; 
-            cart = []; 
-            saveCart(); 
-            document.getElementById("customer").value = ""; 
-            document.getElementById("phone").value = ""; 
-            document.getElementById("city").value = ""; 
-            document.getElementById("address").value = ""; 
-            document.getElementById("notes").value = ""; 
-            showCopySuccess(r.orderId); 
+            
+            // تاخیر 2 ثانیه‌ای برای نمایش پیام موفقیت
+            setTimeout(() => {
+                submitting = false; 
+                document.getElementById("submitOrderButton").disabled = false; 
+                document.getElementById("submitOrderButton").textContent = "ثبت سفارش"; 
+                if (!r.success) return showOrderResult(r.message || "خطا", false); 
+                pendingOrderText = buildOrderText(r); 
+                pendingEitaaUrl = seller.eitaa || EITAA_DEFAULT; 
+                cart = []; 
+                saveCart(); 
+                document.getElementById("customer").value = ""; 
+                document.getElementById("phone").value = ""; 
+                document.getElementById("city").value = ""; 
+                document.getElementById("address").value = ""; 
+                document.getElementById("notes").value = ""; 
+                showCopySuccess(r.orderId); 
+            }, 2000);
         };
         
         window.addEventListener("message", handler); 
         document.getElementById("orderPayload").value = JSON.stringify(o); 
         document.getElementById("orderPostForm").submit();
         
-        // افزایش تایم‌اوت به 60 ثانیه برای اطمینان از پاسخ‌دهی بک‌اند
         orderTimeout = setTimeout(() => { 
             window.removeEventListener("message", handler); 
             submitting = false; 
