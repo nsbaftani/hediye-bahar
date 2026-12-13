@@ -416,7 +416,6 @@
             clearTimeout(orderTimeout); 
             const r = e.data.result || {}; 
             
-            // تاخیر 2 ثانیه‌ای برای نمایش پیام موفقیت
             setTimeout(() => {
                 submitting = false; 
                 document.getElementById("submitOrderButton").disabled = false; 
