@@ -64,7 +64,6 @@
         .modal h2 { color: var(--g); margin-bottom: 12px; } .close-modal { float: left; border: 0; background: #edf1e9; color: var(--g); border-radius: 8px; padding: 5px 11px; }
         .seller-line { padding: 8px 0; border-bottom: 1px solid #edf0e9; } .seller-line strong { color: var(--g); }
         
-        /* استایل‌های اصلاح‌شده برای عکس کامل در مدال */
         .detail-modal { width: min(800px, 100%); } .detail-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
         .detail-image-wrap { position: relative; background: #f1f3ed; border-radius: 14px; display: flex; align-items: center; justify-content: center; overflow: hidden; min-height: 200px; }
         .detail-image { width: 100%; height: auto; max-height: 80vh; object-fit: contain; display: block; cursor: zoom-in; border-radius: 10px; }
@@ -82,7 +81,6 @@
         .countdown-timer { display: inline-block; background: #fff1e8; color: #a45c3d; border-radius: 10px; padding: 5px 10px; font-size: 13px; margin: 5px 0; }
         .star-rating { display: flex; gap: 2px; direction: ltr; font-size: 18px; color: #ffc107; }
         
-        /* استایل زیبای فرم نظر */
         .review-section { margin-top: 20px; border-top: 1px solid #eee; padding-top: 15px; background: #fbfdf9; border-radius: 10px; padding: 15px; }
         .review-section h3 { color: var(--g); margin-bottom: 10px; font-size: 15px; }
         .review-section .field { margin-bottom: 10px; }
@@ -108,7 +106,6 @@
     <p>هنر دست، زیبایی و عشق در هر گره</p>
     <a class="button" href="#categories">مشاهده دسته‌بندی‌ها</a>
     
-    <!-- بخش سرچ با دکمه مشاهده نتایج -->
     <div class="search-bar">
         <input id="search" placeholder="نام یا رنگ محصول را جست‌وجو کن...">
         <button id="searchButton" type="button">مشاهده نتایج</button>
@@ -162,7 +159,9 @@
 </div>
 </div></div></div></div>
 
-<div class="modal-backdrop" id="sellerModal"><div class="modal"><button class="close-modal" data-close="sellerModal">بستن</button><h2>👤 پروفایل فروشنده</h2><div id="sellerInfo">در حال دریافت اطلاعات فروشنده...</div></div></div>
+<div class="modal-backdrop" id="sellerModal"><div class="modal"><button class="close-modal" data-close="sellerModal">بستن</button><h2>👤 پروفایل فروشنده</h2><div id="sellerInfo">در حال دریافت اطلاعات فروشنده...</div>
+<a id="callSellerBtn" class="button" style="display:block; width:100%; text-align:center; margin-top:15px; background:#315b43;" href="#">📞 تماس با فروشنده</a>
+</div></div>
 <div class="modal-backdrop" id="cartModal"><div class="modal"><button class="close-modal" data-close="cartModal">بستن</button><h2>🛒 سبد خرید شما</h2><div id="cartModalItems"></div><div class="cart-total" id="cartModalTotal"></div><button class="button" style="width:100%;margin-top:12px" id="goCheckout">ادامه و ثبت سفارش</button></div></div>
 
 <div class="lightbox" id="lightbox"><img id="lightboxImg" src=""></div>
@@ -307,7 +306,20 @@
     }
 
     function loadSeller() { jsonp("seller", p => { seller = p || {}; renderSeller(); }, () => { document.getElementById("sellerInfo").textContent = "دریافت اطلاعات ممکن نشد."; }); }
-    function renderSeller() { const b = document.getElementById("sellerInfo"); b.replaceChildren(); const f = [["نام فروشنده", seller.name], ["شماره تماس", seller.phone], ["سابقه فعالیت", seller.experience], ["شهر", seller.city], ["درباره فروشنده", seller.description]]; f.forEach(x => { if (!x[1]) return; const r = document.createElement("div"); r.className = "seller-line"; r.innerHTML = "<strong>" + x[0] + ": </strong><span>" + x[1] + "</span>"; b.appendChild(r); }); const e = document.createElement("a"); e.className = "eitaa"; e.href = seller.eitaa || EITAA_DEFAULT; e.target = "_blank"; e.rel = "noopener"; e.textContent = "ورود به گروه ایتا"; b.appendChild(e); if (!f.some(x => x[1])) { const n = document.createElement("p"); n.textContent = "اطلاعات فروشنده تکمیل نشده است."; b.prepend(n); } }
+    function renderSeller() { 
+        const b = document.getElementById("sellerInfo"); b.replaceChildren(); 
+        const f = [["نام فروشنده", seller.name], ["شماره تماس", seller.phone], ["سابقه فعالیت", seller.experience], ["شهر", seller.city], ["درباره فروشنده", seller.description]]; 
+        f.forEach(x => { if (!x[1]) return; const r = document.createElement("div"); r.className = "seller-line"; r.innerHTML = "<strong>" + x[0] + ": </strong><span>" + x[1] + "</span>"; b.appendChild(r); }); 
+        const e = document.createElement("a"); e.className = "eitaa"; e.href = seller.eitaa || EITAA_DEFAULT; e.target = "_blank"; e.rel = "noopener"; e.textContent = "ورود به گروه ایتا"; b.appendChild(e); 
+        
+        const callBtn = document.getElementById("callSellerBtn");
+        if(seller.phone && callBtn) { 
+            callBtn.href = "tel:" + seller.phone.replace(/[^\d+]/g,""); 
+            callBtn.style.display = "block"; 
+        } else if(callBtn) { callBtn.style.display = "none"; }
+
+        if (!f.some(x => x[1])) { const n = document.createElement("p"); n.textContent = "اطلاعات فروشنده تکمیل نشده است."; b.prepend(n); } 
+    }
 
     function loadReviews(productId) {
         document.getElementById("reviewsList").innerHTML = "در حال دریافت...";
@@ -356,9 +368,40 @@
         const o = { orderId: oid, customer: c, phone: p, city: ci, address: a, notes: n, lat: lat, lng: lng, items: cart.map(i => ({ id: String(i.id), quantity: Number(i.quantity) })) };
         submitting = true; document.getElementById("submitOrderButton").disabled = true; document.getElementById("submitOrderButton").textContent = "در حال ثبت...";
         pendingOrderText = ""; pendingEitaaUrl = seller.eitaa || EITAA_DEFAULT;
-        const handler = e => { if (!e.data || e.data.type !== "HEDIYE_BAHAR_ORDER") return; window.removeEventListener("message", handler); clearTimeout(orderTimeout); const r = e.data.result || {}; submitting = false; document.getElementById("submitOrderButton").disabled = false; document.getElementById("submitOrderButton").textContent = "ثبت سفارش"; if (!r.success) return showOrderResult(r.message || "خطا", false); pendingOrderText = buildOrderText(r); pendingEitaaUrl = seller.eitaa || EITAA_DEFAULT; cart = []; saveCart(); document.getElementById("customer").value = ""; document.getElementById("phone").value = ""; document.getElementById("city").value = ""; document.getElementById("address").value = ""; document.getElementById("notes").value = ""; showCopySuccess(r.orderId); };
-        window.addEventListener("message", handler); document.getElementById("orderPayload").value = JSON.stringify(o); document.getElementById("orderPostForm").submit();
-        orderTimeout = setTimeout(() => { window.removeEventListener("message", handler); submitting = false; document.getElementById("submitOrderButton").disabled = false; document.getElementById("submitOrderButton").textContent = "ثبت سفارش"; showOrderResult("پاسخی دریافت نشد.", false); }, 30000);
+        
+        const handler = e => { 
+            if (!e.data || e.data.type !== "HEDIYE_BAHAR_ORDER") return; 
+            window.removeEventListener("message", handler); 
+            clearTimeout(orderTimeout); 
+            const r = e.data.result || {}; 
+            submitting = false; 
+            document.getElementById("submitOrderButton").disabled = false; 
+            document.getElementById("submitOrderButton").textContent = "ثبت سفارش"; 
+            if (!r.success) return showOrderResult(r.message || "خطا", false); 
+            pendingOrderText = buildOrderText(r); 
+            pendingEitaaUrl = seller.eitaa || EITAA_DEFAULT; 
+            cart = []; 
+            saveCart(); 
+            document.getElementById("customer").value = ""; 
+            document.getElementById("phone").value = ""; 
+            document.getElementById("city").value = ""; 
+            document.getElementById("address").value = ""; 
+            document.getElementById("notes").value = ""; 
+            showCopySuccess(r.orderId); 
+        };
+        
+        window.addEventListener("message", handler); 
+        document.getElementById("orderPayload").value = JSON.stringify(o); 
+        document.getElementById("orderPostForm").submit();
+        
+        // افزایش تایم‌اوت به 60 ثانیه برای اطمینان از پاسخ‌دهی بک‌اند
+        orderTimeout = setTimeout(() => { 
+            window.removeEventListener("message", handler); 
+            submitting = false; 
+            document.getElementById("submitOrderButton").disabled = false; 
+            document.getElementById("submitOrderButton").textContent = "ثبت سفارش"; 
+            showOrderResult("پاسخی دریافت نشد. لطفاً دوباره تلاش کنید.", false); 
+        }, 60000);
     }
     document.getElementById("submitOrderButton").onclick = submitOrder;
 
