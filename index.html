@@ -161,10 +161,7 @@
 
 <div class="lightbox" id="lightbox"><img id="lightboxImg" src=""></div>
 
-<iframe name="orderFrame" id="orderFrame" style="display:none"></iframe>
-<form id="orderPostForm" method="POST" target="orderFrame" action="https://script.google.com/macros/s/AKfycbxZ5ggssNXKEnlHIGCAZzI3iBMoG0I0dnRZ8Oav9kIhMYa0xMNSUf6Jt16-JFsjbr8/exec">
-    <input type="hidden" name="order" id="orderPayload">
-</form>
+<iframe name="reviewFrame" id="reviewFrame" style="display:none"></iframe>
 <form id="reviewPostForm" method="POST" target="reviewFrame" style="display:none" action="https://script.google.com/macros/s/AKfycbxZ5ggssNXKEnlHIGCAZzI3iBMoG0I0dnRZ8Oav9kIhMYa0xMNSUf6Jt16-JFsjbr8/exec">
     <input type="hidden" name="action" value="submitReview">
     <input type="hidden" name="productId" id="reviewProductId">
@@ -172,7 +169,6 @@
     <input type="hidden" name="rating" id="reviewHiddenRating">
     <input type="hidden" name="text" id="reviewHiddenText">
 </form>
-<iframe name="reviewFrame" id="reviewFrame" style="display:none"></iframe>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
@@ -184,8 +180,8 @@
     const categories = [{ id: "wearables", name: "شال، کلاه و دستکش", icon: "🧣" },{ id: "adult", name: "لباس بزرگسال", icon: "🧥" },{ id: "child", name: "لباس کودک", icon: "🧸" },{ id: "bags", name: "کیف", icon: "👜" },{ id: "dolls", name: "عروسک و اکسسوری", icon: "🧶" }];
 
     let products = [], seller = {}, cart = loadCart(), map = null, marker = null, lat = null, lng = null;
-    let isLoading = false, featuredIndex = 0, featuredTimer = null, submitting = false, orderTimeout = null;
-    let detailProduct = null, detailImages = [], detailImageIndex = 0, pendingOrderText = "", pendingEitaaUrl = EITAA_DEFAULT;
+    let isLoading = false, featuredIndex = 0, featuredTimer = null;
+    let detailProduct = null, detailImages = [], detailImageIndex = 0;
 
     function money(n) { return (Number(n) || 0).toLocaleString("fa-IR") + " تومان"; }
     function escapeHTML(v) { return String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
@@ -356,61 +352,71 @@
     function getLocation() { if (!navigator.geolocation || !map) { alert("امکان ندارد."); return; } navigator.geolocation.getCurrentPosition(p => { const a = p.coords.latitude, b = p.coords.longitude; map.setView([a, b], 16); setLocation(a, b); }, () => alert("موقعیت دریافت نشد."), { enableHighAccuracy: true, timeout: 15000 }); }
     document.getElementById("locationButton").onclick = getLocation;
 
-    function buildOrderText(r) { const l = []; l.push("🌿 سفارش جدید از فروشگاه هدیه بهار"); l.push("کد سفارش: " + r.orderId); l.push("تاریخ: " + new Date(r.date).toLocaleString("fa-IR")); l.push(""); l.push("👤 نام: " + r.customer); l.push("شماره: " + r.phone); l.push("شهر: " + r.city); l.push("آدرس: " + (r.address || "ثبت نشده")); if (r.mapUrl) l.push("نقشه: " + r.mapUrl); l.push(""); l.push("🛍️ محصولات:"); (r.items || []).forEach((i, idx) => { l.push((idx + 1) + ") " + i.name + " | تعداد: " + i.quantity + " | قیمت: " + money(i.price)); }); l.push(""); l.push("💰 مبلغ نهایی: " + money(r.total)); if (r.notes) l.push("📝 توضیحات: " + r.notes); l.push(""); l.push("فروشگاه هدیه بهار 🌸"); return l.join("\n"); }
-    function showOrderResult(m, s) { const b = document.getElementById("orderResult"); b.style.display = "block"; b.style.background = s ? "#e2f4e6" : "#ffe8e8"; b.style.color = s ? "#246b38" : "#a32626"; b.textContent = m; }
-
-    function showCopySuccess(id) {
-        const b = document.getElementById("orderResult");
-        b.replaceChildren(); b.style.display = "block"; b.style.background = "#e2f4e6"; b.style.color = "#246b38";
-        const cb = document.createElement("button"); cb.type = "button"; cb.id = "copyOrderButton"; cb.className = "result-action"; cb.textContent = "📋 کپی اطلاعات سفارش"; cb.onclick = () => { copyToClipboard(pendingOrderText); cb.textContent = "✅ کپی شد"; };
-        const eb = document.createElement("button"); eb.type = "button"; eb.id = "openEitaaButton"; eb.className = "result-action"; eb.textContent = "ورود به گروه ایتا"; eb.onclick = () => window.open(pendingEitaaUrl, "_blank", "noopener");
-        const sb = document.createElement("button"); sb.type = "button"; sb.id = "sellerAccountButton"; sb.className = "result-action"; sb.textContent = "👤 ورود به اکانت فروشنده در ایتا"; sb.onclick = () => window.open(SELLER_EITAA, "_blank", "noopener");
-        b.append(cb, eb, sb);
-        copyToClipboard(pendingOrderText);
-    }
-
-    function copyToClipboard(t) { if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).catch(() => {}); return; } const a = document.createElement("textarea"); a.value = t; a.style.position = "fixed"; a.style.opacity = "0"; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); } catch (e) {} a.remove(); }
-
     function submitOrder() {
-        if (submitting) return; if (!cart.length) { showOrderResult("سبد خالی است.", false); return; }
-        const c = document.getElementById("customer").value.trim(), p = document.getElementById("phone").value.trim(), ci = document.getElementById("city").value.trim(), a = document.getElementById("address").value.trim(), n = document.getElementById("notes").value.trim();
-        if (!c) return showOrderResult("نام را وارد کنید.", false); if (!p) return showOrderResult("شماره را وارد کنید.", false); if (!ci) return showOrderResult("شهر را وارد کنید.", false); if (!a && (lat === null || lng === null)) return showOrderResult("آدرس یا موقعیت لازم است.", false);
-        const oid = "HB-" + Date.now() + "-" + Math.floor(Math.random() * 1000);
-        const o = { orderId: oid, customer: c, phone: p, city: ci, address: a, notes: n, lat: lat, lng: lng, items: cart.map(i => ({ id: String(i.id), quantity: Number(i.quantity) })) };
-        submitting = true; document.getElementById("submitOrderButton").disabled = true; document.getElementById("submitOrderButton").textContent = "در حال ثبت...";
-        pendingOrderText = ""; pendingEitaaUrl = seller.eitaa || EITAA_DEFAULT;
-        const handler = e => {
-            if (!e.data || e.data.type !== "HEDIYE_BAHAR_ORDER") return;
-            window.removeEventListener("message", handler);
-            clearTimeout(orderTimeout);
-            const r = e.data.result || {};
-            setTimeout(() => {
-                submitting = false;
-                document.getElementById("submitOrderButton").disabled = false;
-                document.getElementById("submitOrderButton").textContent = "ثبت سفارش";
-                if (!r.success) return showOrderResult(r.message || "خطا", false);
-                pendingOrderText = buildOrderText(r);
-                pendingEitaaUrl = seller.eitaa || EITAA_DEFAULT;
-                cart = []; saveCart();
-                document.getElementById("customer").value = "";
-                document.getElementById("phone").value = "";
-                document.getElementById("city").value = "";
-                document.getElementById("address").value = "";
-                document.getElementById("notes").value = "";
-                showCopySuccess(r.orderId);
-            }, 2000);
+        const b = document.getElementById("orderResult");
+        b.replaceChildren();
+        b.style.display = "block";
+        b.style.background = "#e2f4e6";
+        b.style.color = "#246b38";
+
+        const customer = document.getElementById("customer").value.trim();
+        const phone = document.getElementById("phone").value.trim();
+        const city = document.getElementById("city").value.trim();
+        const address = document.getElementById("address").value.trim();
+        const notes = document.getElementById("notes").value.trim();
+        const lines = [];
+        lines.push("🌿 سفارش از فروشگاه هدیه بهار");
+        lines.push("👤 نام: " + (customer || "—"));
+        lines.push("📞 شماره: " + (phone || "—"));
+        lines.push("🏙️ شهر: " + (city || "—"));
+        lines.push("📍 آدرس: " + (address || "—"));
+        if (notes) lines.push("📝 توضیحات: " + notes);
+        lines.push("");
+        lines.push("🛍️ محصولات:");
+        if (cart.length) {
+            cart.forEach((i, idx) => {
+                const p = products.find(x => x.id === String(i.id));
+                if (p) lines.push((idx + 1) + ") " + p.name + " | تعداد: " + i.quantity + " | قیمت: " + money(getFinalPrice(p) * i.quantity));
+            });
+        } else {
+            lines.push("— سبد خالی است —");
+        }
+        lines.push("");
+        lines.push("💰 مبلغ کل: " + money(cartTotal()));
+        lines.push("فروشگاه هدیه بهار 🌸");
+        const text = lines.join("\n");
+
+        const copyText = () => {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).catch(() => {});
+                return;
+            }
+            const a = document.createElement("textarea");
+            a.value = text; a.style.position = "fixed"; a.style.opacity = "0";
+            document.body.appendChild(a); a.select();
+            try { document.execCommand("copy"); } catch (e) {}
+            a.remove();
         };
-        window.addEventListener("message", handler);
-        document.getElementById("orderPayload").value = JSON.stringify(o);
-        document.getElementById("orderPostForm").submit();
-        orderTimeout = setTimeout(() => {
-            window.removeEventListener("message", handler);
-            submitting = false;
-            document.getElementById("submitOrderButton").disabled = false;
-            document.getElementById("submitOrderButton").textContent = "ثبت سفارش";
-            showOrderResult("پاسخی دریافت نشد. لطفاً دوباره تلاش کنید.", false);
-        }, 60000);
+
+        const cb = document.createElement("button");
+        cb.type = "button"; cb.id = "copyOrderButton"; cb.className = "result-action";
+        cb.textContent = "📋 کپی اطلاعات سفارش";
+        cb.onclick = () => { copyText(); cb.textContent = "✅ کپی شد"; };
+
+        const eb = document.createElement("button");
+        eb.type = "button"; eb.id = "openEitaaButton"; eb.className = "result-action";
+        eb.textContent = "ورود به گروه ایتا";
+        eb.onclick = () => window.open((seller && seller.eitaa) || EITAA_DEFAULT, "_blank", "noopener");
+
+        const sb = document.createElement("button");
+        sb.type = "button"; sb.id = "sellerAccountButton"; sb.className = "result-action";
+        sb.textContent = "👤 ورود به اکانت فروشنده در ایتا";
+        sb.onclick = () => window.open(SELLER_EITAA, "_blank", "noopener");
+
+        b.append(cb, eb, sb);
+        copyText();
     }
+
     document.getElementById("submitOrderButton").onclick = submitOrder;
 
     function trackVisitor() { let vid = localStorage.getItem("hb_visitor_id"); if (!vid) { vid = "v_" + Date.now() + "_" + Math.floor(Math.random() * 100000); localStorage.setItem("hb_visitor_id", vid); } jsonp("trackVisit", res => console.log("Visit tracked"), err => console.log("Track err"), { visitorId: vid }); }
