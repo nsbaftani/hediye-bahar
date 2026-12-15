@@ -8,7 +8,6 @@
     <meta name="google-site-verification" content="ETnUZuPIaGasoFDhxgGHHUwiQdUCvf9kfaiugAX1ZuU" />
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     <link rel="icon" type="image/png" href="favicon2.png">
-    
     <style>
         :root { --g: #54745e; --g2: #78927a; --p: #f8eaf0; --bg: #fffaf7; --ink: #46564b; --red: #c94e61; }
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -63,17 +62,14 @@
         .modal { background: white; border-radius: 17px; padding: 22px; width: min(500px, 100%); max-height: 90vh; overflow: auto; position: relative; }
         .modal h2 { color: var(--g); margin-bottom: 12px; } .close-modal { float: left; border: 0; background: #edf1e9; color: var(--g); border-radius: 8px; padding: 5px 11px; }
         .seller-line { padding: 8px 0; border-bottom: 1px solid #edf0e9; } .seller-line strong { color: var(--g); }
-        
         .detail-modal { width: min(800px, 100%); } .detail-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
         .detail-image-wrap { position: relative; background: #f1f3ed; border-radius: 14px; display: flex; align-items: center; justify-content: center; overflow: hidden; min-height: 200px; }
         .detail-image { width: 100%; height: auto; max-height: 80vh; object-fit: contain; display: block; cursor: zoom-in; border-radius: 10px; }
         .detail-image-arrows { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; padding: 8px; pointer-events: none; }
         .detail-image-arrows button { pointer-events: auto; border: 0; border-radius: 50%; width: 38px; height: 38px; background: #ffffffdd; color: var(--g); font-size: 23px; }
         #detailImageCounter { text-align: center; font-size: 12px; color: #718075; margin-top: 5px; }
-        
         .lightbox { position: fixed; inset: 0; background: #000e; display: none; align-items: center; justify-content: center; z-index: 999; cursor: zoom-out; padding: 20px; }
         .lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; margin: auto; }
-        
         #orderResult { display: none; margin-top: 12px; padding: 14px; border-radius: 10px; line-height: 1.9; }
         #orderResult .result-action { display: block; width: 100%; border: 0; border-radius: 10px; padding: 12px; margin-top: 10px; text-align: center; font-weight: bold; }
         #copyOrderButton { color: #fff; background: #54745e; } #openEitaaButton { color: #fff; background: linear-gradient(110deg, #54745e, #8b9b78, #b98298); }
@@ -81,7 +77,6 @@
         #orderResult .result-note { font-size: 12px; margin-top: 8px; color: #5f7064; }
         .countdown-timer { display: inline-block; background: #fff1e8; color: #a45c3d; border-radius: 10px; padding: 5px 10px; font-size: 13px; margin: 5px 0; }
         .star-rating { display: flex; gap: 2px; direction: ltr; font-size: 18px; color: #ffc107; }
-        
         .review-section { margin-top: 20px; border-top: 1px solid #eee; padding-top: 15px; background: #fbfdf9; border-radius: 10px; padding: 15px; }
         .review-section h3 { color: var(--g); margin-bottom: 10px; font-size: 15px; }
         .review-section .field { margin-bottom: 10px; }
@@ -89,7 +84,6 @@
         .review-section button { width: 100%; padding: 10px; background: var(--g); color: white; border: 0; border-radius: 8px; margin-top: 5px; }
         .review-list { max-height: 200px; overflow-y: auto; }
         .review-item { border-bottom: 1px solid #eee; padding: 8px 0; font-size: 13px; }
-        
         @media(max-width: 650px) { header { justify-content: center; text-align: center; } nav, .header-actions { justify-content: center; } .product-photo { height: 190px; } section { padding: 30px 4%; } .orderbox { padding: 15px; } .featured-image-wrap { height: 230px; } .detail-layout { grid-template-columns: 1fr; } }
         @media(prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
     </style>
@@ -106,7 +100,6 @@
     <h1>به دنیای زیبای هدیه بهار خوش آمدید 🌸</h1>
     <p>هنر دست، زیبایی و عشق در هر گره</p>
     <a class="button" href="#categories">مشاهده دسته‌بندی‌ها</a>
-    
     <div class="search-bar">
         <input id="search" placeholder="نام یا رنگ محصول را جست‌وجو کن...">
         <button id="searchButton" type="button">مشاهده نتایج</button>
@@ -174,7 +167,6 @@
 </form>
 <form id="reviewPostForm" method="POST" target="reviewFrame" style="display:none" action="https://script.google.com/macros/s/AKfycbxZ5ggssNXKEnlHIGCAZzI3iBMoG0I0dnRZ8Oav9kIhMYa0xMNSUf6Jt16-JFsjbr8/exec">
     <input type="hidden" name="action" value="submitReview">
-    <input type="hidden" name="callback" value="reviewCallback">
     <input type="hidden" name="productId" id="reviewProductId">
     <input type="hidden" name="name" id="reviewHiddenName">
     <input type="hidden" name="rating" id="reviewHiddenRating">
@@ -212,7 +204,7 @@
     function saveCart() { localStorage.setItem(CART_KEY, JSON.stringify(cart)); updateCartUI(); }
     function cartQuantity() { return cart.reduce((s, i) => s + (Number(i.quantity) || 0), 0); }
     function cartTotal() { return cart.reduce((s, i) => { const p = products.find(x => x.id === String(i.id)); return s + (p ? getFinalPrice(p) * (Number(i.quantity) || 0) : 0); }, 0); }
-    function addToCart(id) { const p = products.find(x => x.id === String(id)); if (!p) return; if(p.stock === "ناموجود") return alert("این محصول ناموجود است."); let f = cart.find(x => String(x.id) === String(id)); if (f) { if (f.quantity >= 20) { alert("حداکثر ۲۰ عدد"); return; } f.quantity++; } else cart.push({ id: String(id), quantity: 1 }); saveCart(); alert("به سبد اضافه شد."); }
+    function addToCart(id) { const p = products.find(x => x.id === String(id)); if (!p) return; if (String(p.stock || "").trim() === "ناموجود") return alert("این محصول ناموجود است."); let f = cart.find(x => String(x.id) === String(id)); if (f) { if (f.quantity >= 20) { alert("حداکثر ۲۰ عدد"); return; } f.quantity++; } else cart.push({ id: String(id), quantity: 1 }); saveCart(); alert("به سبد اضافه شد."); }
     function changeCart(id, amt) { const i = cart.find(x => String(x.id) === String(id)); if (!i) return; i.quantity += amt; if (i.quantity <= 0) cart = cart.filter(x => String(x.id) !== String(id)); if (i.quantity > 20) i.quantity = 20; saveCart(); }
     function removeCartItem(id) { cart = cart.filter(x => String(x.id) !== String(id)); saveCart(); }
 
@@ -281,7 +273,7 @@
         const ds = document.createElement("p"); ds.className = "product-desc"; ds.textContent = p.description || "محصول دست‌بافت هدیه بهار";
         const bt = document.createElement("div"); bt.className = "product-buttons";
         const d = document.createElement("button"); d.className = "detail-btn"; d.textContent = "مشاهده محصول"; d.onclick = () => openProductDetail(p.id);
-        const a = document.createElement("button"); a.className = "add-cart"; a.textContent = p.stock === "ناموجود" ? "ناموجود" : "افزودن به سبد خرید"; a.disabled = p.stock === "ناموجود"; a.onclick = () => addToCart(p.id);
+        const a = document.createElement("button"); a.className = "add-cart"; a.textContent = String(p.stock || "").trim() === "ناموجود" ? "ناموجود" : "افزودن به سبد خرید"; a.disabled = String(p.stock || "").trim() === "ناموجود"; a.onclick = () => addToCart(p.id);
         bt.append(d, a); c.append(ph, n, pr, sd, ds, bt); return c;
     }
 
@@ -309,19 +301,15 @@
     }
 
     function loadSeller() { jsonp("seller", p => { seller = p || {}; renderSeller(); }, () => { document.getElementById("sellerInfo").textContent = "دریافت اطلاعات ممکن نشد."; }); }
-    function renderSeller() { 
-        const b = document.getElementById("sellerInfo"); b.replaceChildren(); 
-        const f = [["نام فروشنده", seller.name], ["شماره تماس", seller.phone], ["سابقه فعالیت", seller.experience], ["شهر", seller.city], ["درباره فروشنده", seller.description]]; 
-        f.forEach(x => { if (!x[1]) return; const r = document.createElement("div"); r.className = "seller-line"; r.innerHTML = "<strong>" + x[0] + ": </strong><span>" + x[1] + "</span>"; b.appendChild(r); }); 
-        const e = document.createElement("a"); e.className = "eitaa"; e.href = seller.eitaa || EITAA_DEFAULT; e.target = "_blank"; e.rel = "noopener"; e.textContent = "ورود به گروه ایتا"; b.appendChild(e); 
-        
+    function renderSeller() {
+        const b = document.getElementById("sellerInfo"); b.replaceChildren();
+        const f = [["نام فروشنده", seller.name], ["شماره تماس", seller.phone], ["سابقه فعالیت", seller.experience], ["شهر", seller.city], ["درباره فروشنده", seller.description]];
+        f.forEach(x => { if (!x[1]) return; const r = document.createElement("div"); r.className = "seller-line"; r.innerHTML = "<strong>" + escapeHTML(x[0]) + ": </strong><span>" + escapeHTML(x[1]) + "</span>"; b.appendChild(r); });
+        const e = document.createElement("a"); e.className = "eitaa"; e.href = seller.eitaa || EITAA_DEFAULT; e.target = "_blank"; e.rel = "noopener"; e.textContent = "ورود به گروه ایتا"; b.appendChild(e);
         const callBtn = document.getElementById("callSellerBtn");
-        if(seller.phone && callBtn) { 
-            callBtn.href = "tel:" + seller.phone.replace(/[^\d+]/g,""); 
-            callBtn.style.display = "block"; 
-        } else if(callBtn) { callBtn.style.display = "none"; }
-
-        if (!f.some(x => x[1])) { const n = document.createElement("p"); n.textContent = "اطلاعات فروشنده تکمیل نشده است."; b.prepend(n); } 
+        if (seller.phone && callBtn) { callBtn.href = "tel:" + String(seller.phone).replace(/[^\d+]/g, ""); callBtn.style.display = "block"; }
+        else if (callBtn) { callBtn.style.display = "none"; }
+        if (!f.some(x => x[1])) { const n = document.createElement("p"); n.textContent = "اطلاعات فروشنده تکمیل نشده است."; b.prepend(n); }
     }
 
     function loadReviews(productId) {
@@ -333,23 +321,34 @@
     }
 
     function submitReview() {
-        const name = document.getElementById("reviewName").value.trim(), rating = document.getElementById("reviewRating").value, text = document.getElementById("reviewText").value.trim();
+        const name = document.getElementById("reviewName").value.trim();
+        const rating = document.getElementById("reviewRating").value;
+        const text = document.getElementById("reviewText").value.trim();
         if (!name || !text) return alert("نام و متن نظر را وارد کنید.");
         document.getElementById("reviewProductId").value = detailProduct.id;
         document.getElementById("reviewHiddenName").value = name;
         document.getElementById("reviewHiddenRating").value = rating;
         document.getElementById("reviewHiddenText").value = text;
-        document.getElementById("reviewPostForm").submit();
-        document.getElementById("reviewStatus").textContent = "در حال ثبت...";
-        window.reviewCallback = (res) => { 
-            if(res.success){ 
-                document.getElementById("reviewStatus").textContent = "نظر شما ثبت شد و در حال نمایش است..."; 
-                document.getElementById("reviewText").value = ""; 
-                setTimeout(() => { loadReviews(detailProduct.id); document.getElementById("reviewStatus").textContent = ""; }, 1000);
+        const statusEl = document.getElementById("reviewStatus");
+        statusEl.textContent = "در حال ثبت...";
+        const handler = (e) => {
+            if (!e.data || e.data.type !== "HEDIYE_BAHAR_REVIEW") return;
+            window.removeEventListener("message", handler);
+            const res = e.data.result || {};
+            if (res.success) {
+                statusEl.textContent = "نظر شما ثبت شد و در حال نمایش است...";
+                document.getElementById("reviewText").value = "";
+                setTimeout(() => { loadReviews(detailProduct.id); statusEl.textContent = ""; }, 1000);
             } else {
-                document.getElementById("reviewStatus").textContent = "خطا: " + res.message;
+                statusEl.textContent = "خطا: " + (res.message || "نامشخص");
             }
         };
+        window.addEventListener("message", handler);
+        document.getElementById("reviewPostForm").submit();
+        setTimeout(() => {
+            window.removeEventListener("message", handler);
+            if (statusEl.textContent === "در حال ثبت...") statusEl.textContent = "پاسخی دریافت نشد. دوباره تلاش کنید.";
+        }, 30000);
     }
 
     function initMap() { if (!window.L) { document.getElementById("locationStatus").textContent = "نقشه لود نشد."; return; } map = L.map("map").setView([32.5, 53.5], 5); L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "© OpenStreetMap" }).addTo(map); map.on("click", e => setLocation(e.latlng.lat, e.latlng.lng)); }
@@ -358,41 +357,18 @@
     document.getElementById("locationButton").onclick = getLocation;
 
     function buildOrderText(r) { const l = []; l.push("🌿 سفارش جدید از فروشگاه هدیه بهار"); l.push("کد سفارش: " + r.orderId); l.push("تاریخ: " + new Date(r.date).toLocaleString("fa-IR")); l.push(""); l.push("👤 نام: " + r.customer); l.push("شماره: " + r.phone); l.push("شهر: " + r.city); l.push("آدرس: " + (r.address || "ثبت نشده")); if (r.mapUrl) l.push("نقشه: " + r.mapUrl); l.push(""); l.push("🛍️ محصولات:"); (r.items || []).forEach((i, idx) => { l.push((idx + 1) + ") " + i.name + " | تعداد: " + i.quantity + " | قیمت: " + money(i.price)); }); l.push(""); l.push("💰 مبلغ نهایی: " + money(r.total)); if (r.notes) l.push("📝 توضیحات: " + r.notes); l.push(""); l.push("فروشگاه هدیه بهار 🌸"); return l.join("\n"); }
-    function clearOrderResult() { const b = document.getElementById("orderResult"); b.replaceChildren(); b.style.display = "block"; }
     function showOrderResult(m, s) { const b = document.getElementById("orderResult"); b.style.display = "block"; b.style.background = s ? "#e2f4e6" : "#ffe8e8"; b.style.color = s ? "#246b38" : "#a32626"; b.textContent = m; }
-    
-    function showCopySuccess(id) { 
-        const b = document.getElementById("orderResult"); 
-        b.replaceChildren(); 
-        b.style.display = "block"; 
-        b.style.background = "#e2f4e6"; 
-        b.style.color = "#246b38"; 
-        
-        const cb = document.createElement("button"); 
-        cb.type = "button"; 
-        cb.id = "copyOrderButton"; 
-        cb.className = "result-action"; 
-        cb.textContent = "📋 کپی اطلاعات سفارش"; 
-        cb.onclick = () => { copyToClipboard(pendingOrderText); cb.textContent = "✅ کپی شد"; }; 
-        
-        const eb = document.createElement("button"); 
-        eb.type = "button"; 
-        eb.id = "openEitaaButton"; 
-        eb.className = "result-action"; 
-        eb.textContent = "ورود به گروه ایتا"; 
-        eb.onclick = () => window.open(pendingEitaaUrl, "_blank", "noopener"); 
-        
-        const sb = document.createElement("button"); 
-        sb.type = "button"; 
-        sb.id = "sellerAccountButton"; 
-        sb.className = "result-action"; 
-        sb.textContent = "👤 ورود به اکانت فروشنده در ایتا"; 
-        sb.onclick = () => window.open(SELLER_EITAA, "_blank", "noopener"); 
-        
-        b.append(cb, eb, sb); 
-        copyToClipboard(pendingOrderText); 
+
+    function showCopySuccess(id) {
+        const b = document.getElementById("orderResult");
+        b.replaceChildren(); b.style.display = "block"; b.style.background = "#e2f4e6"; b.style.color = "#246b38";
+        const cb = document.createElement("button"); cb.type = "button"; cb.id = "copyOrderButton"; cb.className = "result-action"; cb.textContent = "📋 کپی اطلاعات سفارش"; cb.onclick = () => { copyToClipboard(pendingOrderText); cb.textContent = "✅ کپی شد"; };
+        const eb = document.createElement("button"); eb.type = "button"; eb.id = "openEitaaButton"; eb.className = "result-action"; eb.textContent = "ورود به گروه ایتا"; eb.onclick = () => window.open(pendingEitaaUrl, "_blank", "noopener");
+        const sb = document.createElement("button"); sb.type = "button"; sb.id = "sellerAccountButton"; sb.className = "result-action"; sb.textContent = "👤 ورود به اکانت فروشنده در ایتا"; sb.onclick = () => window.open(SELLER_EITAA, "_blank", "noopener");
+        b.append(cb, eb, sb);
+        copyToClipboard(pendingOrderText);
     }
-    
+
     function copyToClipboard(t) { if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).catch(() => {}); return; } const a = document.createElement("textarea"); a.value = t; a.style.position = "fixed"; a.style.opacity = "0"; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); } catch (e) {} a.remove(); }
 
     function submitOrder() {
@@ -403,41 +379,36 @@
         const o = { orderId: oid, customer: c, phone: p, city: ci, address: a, notes: n, lat: lat, lng: lng, items: cart.map(i => ({ id: String(i.id), quantity: Number(i.quantity) })) };
         submitting = true; document.getElementById("submitOrderButton").disabled = true; document.getElementById("submitOrderButton").textContent = "در حال ثبت...";
         pendingOrderText = ""; pendingEitaaUrl = seller.eitaa || EITAA_DEFAULT;
-        
-        const handler = e => { 
-            if (!e.data || e.data.type !== "HEDIYE_BAHAR_ORDER") return; 
-            window.removeEventListener("message", handler); 
-            clearTimeout(orderTimeout); 
-            const r = e.data.result || {}; 
-            
+        const handler = e => {
+            if (!e.data || e.data.type !== "HEDIYE_BAHAR_ORDER") return;
+            window.removeEventListener("message", handler);
+            clearTimeout(orderTimeout);
+            const r = e.data.result || {};
             setTimeout(() => {
-                submitting = false; 
-                document.getElementById("submitOrderButton").disabled = false; 
-                document.getElementById("submitOrderButton").textContent = "ثبت سفارش"; 
-                if (!r.success) return showOrderResult(r.message || "خطا", false); 
-                pendingOrderText = buildOrderText(r); 
-                pendingEitaaUrl = seller.eitaa || EITAA_DEFAULT; 
-                cart = []; 
-                saveCart(); 
-                document.getElementById("customer").value = ""; 
-                document.getElementById("phone").value = ""; 
-                document.getElementById("city").value = ""; 
-                document.getElementById("address").value = ""; 
-                document.getElementById("notes").value = ""; 
-                showCopySuccess(r.orderId); 
+                submitting = false;
+                document.getElementById("submitOrderButton").disabled = false;
+                document.getElementById("submitOrderButton").textContent = "ثبت سفارش";
+                if (!r.success) return showOrderResult(r.message || "خطا", false);
+                pendingOrderText = buildOrderText(r);
+                pendingEitaaUrl = seller.eitaa || EITAA_DEFAULT;
+                cart = []; saveCart();
+                document.getElementById("customer").value = "";
+                document.getElementById("phone").value = "";
+                document.getElementById("city").value = "";
+                document.getElementById("address").value = "";
+                document.getElementById("notes").value = "";
+                showCopySuccess(r.orderId);
             }, 2000);
         };
-        
-        window.addEventListener("message", handler); 
-        document.getElementById("orderPayload").value = JSON.stringify(o); 
+        window.addEventListener("message", handler);
+        document.getElementById("orderPayload").value = JSON.stringify(o);
         document.getElementById("orderPostForm").submit();
-        
-        orderTimeout = setTimeout(() => { 
-            window.removeEventListener("message", handler); 
-            submitting = false; 
-            document.getElementById("submitOrderButton").disabled = false; 
-            document.getElementById("submitOrderButton").textContent = "ثبت سفارش"; 
-            showOrderResult("پاسخی دریافت نشد. لطفاً دوباره تلاش کنید.", false); 
+        orderTimeout = setTimeout(() => {
+            window.removeEventListener("message", handler);
+            submitting = false;
+            document.getElementById("submitOrderButton").disabled = false;
+            document.getElementById("submitOrderButton").textContent = "ثبت سفارش";
+            showOrderResult("پاسخی دریافت نشد. لطفاً دوباره تلاش کنید.", false);
         }, 60000);
     }
     document.getElementById("submitOrderButton").onclick = submitOrder;
