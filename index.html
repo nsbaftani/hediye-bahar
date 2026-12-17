@@ -10,12 +10,12 @@
     <link rel="icon" type="image/png" href="favicon2.png">
     <style>
         :root {
-            --g: #7a9b7f;          /* سبز ملایم */
-            --g2: #9bb89e;         /* سبز روشن‌تر */
-            --p: #f9e8ee;          /* صورتی ملایم */
-            --p2: #f3d3dd;         /* صورتی کمی پررنگ‌تر */
-            --o: #f0b98a;          /* نارنجی ملایم */
-            --o2: #e8a06b;         /* نارنجی کمی پررنگ‌تر */
+            --g: #7a9b7f;
+            --g2: #9bb89e;
+            --p: #f9e8ee;
+            --p2: #f3d3dd;
+            --o: #f0b98a;
+            --o2: #e8a06b;
             --bg: #fffaf7;
             --ink: #4a5a4d;
             --red: #c96b7a;
@@ -171,15 +171,6 @@
 
 <div class="lightbox" id="lightbox"><img id="lightboxImg" src=""></div>
 
-<iframe name="reviewFrame" id="reviewFrame" style="display:none"></iframe>
-<form id="reviewPostForm" method="POST" target="reviewFrame" style="display:none" action="https://script.google.com/macros/s/AKfycbxZ5ggssNXKEnlHIGCAZzI3iBMoG0I0dnRZ8Oav9kIhMYa0xMNSUf6Jt16-JFsjbr8/exec">
-    <input type="hidden" name="action" value="submitReview">
-    <input type="hidden" name="productId" id="reviewProductId">
-    <input type="hidden" name="name" id="reviewHiddenName">
-    <input type="hidden" name="rating" id="reviewHiddenRating">
-    <input type="hidden" name="text" id="reviewHiddenText">
-</form>
-
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
     "use strict";
@@ -187,6 +178,9 @@
     const EITAA_DEFAULT = "https://eitaa.com/joinchat/117311194C514da7fd15";
     const SELLER_EITAA = "https://eitaa.com/hediebahar";
     const CART_KEY = "hediye_bahar_cart_v2";
+    const urlParams = new URLSearchParams(window.location.search);
+    const linkCategory = urlParams.get("category");
+    const linkProduct = urlParams.get("product");
     const categories = [{ id: "wearables", name: "شال، کلاه و دستکش", icon: "🧣" },{ id: "adult", name: "لباس بزرگسال", icon: "🧥" },{ id: "child", name: "لباس کودک", icon: "🧸" },{ id: "bags", name: "کیف", icon: "👜" },{ id: "dolls", name: "عروسک و اکسسوری", icon: "🧶" }];
 
     let products = [], seller = {}, cart = loadCart(), map = null, marker = null, lat = null, lng = null;
@@ -340,31 +334,38 @@
             if (!name || !text) return alert("نام و متن نظر را وارد کنید.");
             if (!detailProduct || !detailProduct.id) return alert("محصول انتخاب نشده.");
 
-            document.getElementById("reviewProductId").value = detailProduct.id;
-            document.getElementById("reviewHiddenName").value = name;
-            document.getElementById("reviewHiddenRating").value = rating;
-            document.getElementById("reviewHiddenText").value = text;
-
             statusEl.textContent = "در حال ثبت...";
 
-            const handler = (e) => {
-                if (!e.data || (e.data.type !== "HEDIYE_BAHAR_REVIEW" && e.data.type !== "HEDIYE_BAHAR_ORDER")) return;
-                window.removeEventListener("message", handler);
-                const res = e.data.result || {};
-                if (res.success) {
-                    statusEl.textContent = "نظر شما ثبت شد و در حال نمایش است...";
-                    textEl.value = "";
-                    setTimeout(() => { loadReviews(detailProduct.id); statusEl.textContent = ""; }, 1000);
-                } else {
-                    statusEl.textContent = "خطا: " + (res.message || "نامشخص");
+            const formData = new URLSearchParams();
+            formData.append("action", "submitReview");
+            formData.append("productId", detailProduct.id);
+            formData.append("name", name);
+            formData.append("rating", rating);
+            formData.append("text", text);
+
+            fetch(API_URL, {
+                method: "POST",
+                body: formData,
+                headers: { "Content-Type": "application/x-www-form-urlencoded" }
+            })
+            .then(r => r.text())
+            .then(() => {
+                statusEl.textContent = "✅ نظر شما ثبت شد.";
+                nameEl.value = "";
+                textEl.value = "";
+                const list = document.getElementById("reviewsList");
+                if (list) {
+                    const item = document.createElement("div");
+                    item.className = "review-item";
+                    item.innerHTML = `<strong>${escapeHTML(name)}</strong> <span style="color:#ffc107;">${"⭐".repeat(Number(rating))}</span><p style="margin:2px 0; font-size:12px;">${escapeHTML(text)}</p>`;
+                    if (list.textContent === "نظری ثبت نشده است." || list.textContent === "در حال دریافت...") list.replaceChildren();
+                    list.prepend(item);
                 }
-            };
-            window.addEventListener("message", handler);
-            document.getElementById("reviewPostForm").submit();
-            setTimeout(() => {
-                window.removeEventListener("message", handler);
-                if (statusEl.textContent === "در حال ثبت...") statusEl.textContent = "پاسخی دریافت نشد. دوباره تلاش کنید.";
-            }, 20000);
+                setTimeout(() => { statusEl.textContent = ""; }, 3000);
+            })
+            .catch(() => {
+                statusEl.textContent = "خطا در ثبت نظر. دوباره تلاش کنید.";
+            });
         } catch (e) {
             const statusEl = document.getElementById("reviewStatus");
             if (statusEl) statusEl.textContent = "خطا: " + e.message;
@@ -465,6 +466,25 @@
         try { updateCartUI(); } catch (e) { console.error("updateCartUI:", e); }
         try { trackVisitor(); } catch (e) { console.error("trackVisitor:", e); }
         try { setInterval(updateCountdowns, 1000); } catch (e) { console.error("updateCountdowns:", e); }
+        try {
+            if (linkCategory || linkProduct) {
+                const check = setInterval(() => {
+                    if (!products.length) return;
+                    clearInterval(check);
+                    if (linkCategory) {
+                        const sel = document.getElementById("filter");
+                        if (sel) sel.value = linkCategory;
+                        refreshProducts();
+                        document.getElementById("categories").scrollIntoView({ behavior: "smooth" });
+                    }
+                    if (linkProduct) {
+                        setTimeout(() => {
+                            openProductDetail(linkProduct);
+                        }, 700);
+                    }
+                }, 300);
+            }
+        } catch (e) { console.error("linkParams:", e); }
     }
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 </script>
