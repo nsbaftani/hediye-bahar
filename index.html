@@ -194,11 +194,23 @@
 
     function priceHTML(p) {
         const o = Number(p.price) || 0, pc = getDiscountPercent(p), f = getFinalPrice(p);
-        if (pc > 0) return `<div class="price-display"><span class="old-price">${money(o)}</span><span class="new-price">${money(f)}</span><span class="discount-badge">${pc.toLocaleString("fa-IR")}٪ تخفیف</span></div>${p.occasion?`<div class="occasion-message">🎁 تخفیف به مناسبت ${escapeHTML(p.occasion)}</div>`:""}${p.deadline && new Date(p.deadline)>new Date()?`<div class="countdown-timer" data-deadline="${p.deadline}"></div>`:""}`;
+        if (pc > 0) return `<div class="price-display"><span class="old-price">${money(o)}</span><span class="new-price">${money(f)}</span><span class="discount-badge">${pc.toLocaleString("fa-IR")}٪ تخفیف</span></div>${p.occasion?`<div class="occasion-message">🎁 تخفیف به مناسبت ${escapeHTML(p.occasion)}</div>`:""}${p.deadline && new Date(p.deadline).getTime() > Date.now() ? `<div class="countdown-timer" data-deadline="${new Date(p.deadline).getTime()}"></div>` : ""}`;
         return `<div class="price-display"><span class="new-price">${money(o)}</span></div>`;
     }
 
-    function updateCountdowns() { document.querySelectorAll('.countdown-timer').forEach(el => { const deadline = new Date(el.dataset.deadline).getTime(); const now = new Date().getTime(); const t = deadline - now; if (t <= 0) el.textContent = "پایان یافت"; else { const h = Math.floor((t % 86400000) / 3600000); const m = Math.floor((t % 3600000) / 60000); const s = Math.floor((t % 60000) / 1000); el.textContent = `⏳ ${h}:${m}:${s}`; } }); }
+    function updateCountdowns() {
+        document.querySelectorAll('.countdown-timer').forEach(el => {
+            const deadline = Number(el.dataset.deadline);
+            if (!deadline) { el.textContent = ""; return; }
+            const t = deadline - Date.now();
+            if (t <= 0) { el.textContent = "پایان یافت"; return; }
+            const days = Math.floor(t / 86400000);
+            const h = Math.floor((t % 86400000) / 3600000);
+            const m = Math.floor((t % 3600000) / 60000);
+            const s = Math.floor((t % 60000) / 1000);
+            el.textContent = (days > 0 ? `⏳ ${days} روز و ` : "⏳ ") + `${h}:${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+        });
+    }
 
     function loadCart() { try { const v = JSON.parse(localStorage.getItem(CART_KEY) || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
     function saveCart() { localStorage.setItem(CART_KEY, JSON.stringify(cart)); updateCartUI(); }
@@ -345,10 +357,9 @@
 
             fetch(API_URL, {
                 method: "POST",
-                body: formData,
-                headers: { "Content-Type": "application/x-www-form-urlencoded" }
+                mode: "no-cors",
+                body: formData
             })
-            .then(r => r.text())
             .then(() => {
                 statusEl.textContent = "✅ نظر شما ثبت شد.";
                 nameEl.value = "";
@@ -361,10 +372,11 @@
                     if (list.textContent === "نظری ثبت نشده است." || list.textContent === "در حال دریافت...") list.replaceChildren();
                     list.prepend(item);
                 }
-                setTimeout(() => { statusEl.textContent = ""; }, 3000);
+                setTimeout(() => { loadReviews(detailProduct.id); statusEl.textContent = ""; }, 2500);
             })
             .catch(() => {
-                statusEl.textContent = "خطا در ثبت نظر. دوباره تلاش کنید.";
+                statusEl.textContent = "⏳ در حال بررسی ثبت نظر...";
+                setTimeout(() => { loadReviews(detailProduct.id); statusEl.textContent = ""; }, 2500);
             });
         } catch (e) {
             const statusEl = document.getElementById("reviewStatus");
