@@ -15,32 +15,28 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Verdana,sans-serif;}
 
-/* ===== نوار تخفیف ===== */
-.discount-banner{
-  display:none;
-  background:linear-gradient(90deg,var(--g),var(--g2));
+/* ===== نوار تخفیف (هماهنگ با تم اصلی) ===== */
+.discount-bar{
+  background:var(--g);
   color:#fff;
   padding:14px 16px;
   text-align:center;
   font-weight:bold;
-  font-size:1.05rem;
-  position:sticky;
-  top:0;
-  z-index:999;
-  box-shadow:0 4px 14px rgba(84,118,91,.3);
+  font-size:1rem;
   line-height:1.9;
+  display:none;
+  box-shadow:0 2px 10px rgba(0,0,0,.08);
 }
-.discount-banner .fire{font-size:1.2rem}
-.discount-banner .count{
+.discount-bar.show{display:block}
+.discount-bar .timer-text{
   display:inline-block;
-  background:rgba(255,255,255,.2);
-  padding:2px 10px;
-  border-radius:8px;
-  direction:ltr;
-  margin:0 4px;
+  background:rgba(255,255,255,.18);
+  padding:5px 14px;
+  border-radius:10px;
+  margin-top:4px;
 }
-.discount-banner.ended{
-  background:linear-gradient(90deg,#b14e44,#8a3a32);
+.discount-bar.ended{
+  background:#b14e44;
 }
 
 /* ===== هدر ===== */
@@ -51,14 +47,10 @@ header{
   align-items:center;
   justify-content:space-between;
   box-shadow:0 2px 10px rgba(0,0,0,.04);
-  position:sticky;
-  top:0;
-  z-index:100;
 }
 header h1{font-size:19px;color:var(--g);margin:0}
-header .logo{display:flex;align-items:center;gap:8px}
 
-/* ===== تبلیغات / دسته‌بندی ===== */
+/* ===== دسته‌بندی ===== */
 .cats{
   display:flex;gap:8px;flex-wrap:wrap;
   padding:14px 16px;max-width:1100px;margin:0 auto;
@@ -80,9 +72,7 @@ header .logo{display:flex;align-items:center;gap:8px}
   background:#fff;border:1px solid var(--p2);border-radius:16px;
   padding:14px;text-align:center;
   box-shadow:0 4px 12px rgba(0,0,0,.04);
-  transition:.2s;
-  position:relative;
-  cursor:pointer;
+  transition:.2s;position:relative;cursor:pointer;
 }
 .product:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(0,0,0,.08)}
 .product img{
@@ -99,15 +89,15 @@ header .logo{display:flex;align-items:center;gap:8px}
 }
 .product .badge{
   position:absolute;top:10px;left:10px;
-  background:#e8554a;color:#fff;
+  background:var(--p2);color:var(--g2);
   font-size:11px;padding:4px 9px;border-radius:20px;
   font-weight:bold;
 }
-.product .countdown-mini{
+.product .mini-countdown{
   display:inline-block;
   background:var(--p);color:var(--g2);
   font-size:11px;padding:3px 8px;border-radius:8px;
-  margin-top:6px;direction:ltr;
+  margin-top:6px;
 }
 .product .stock-out{
   position:absolute;inset:0;background:rgba(255,255,255,.7);
@@ -119,7 +109,7 @@ header .logo{display:flex;align-items:center;gap:8px}
   color:var(--muted);
 }
 
-/* ===== مودال جزئیات ===== */
+/* ===== مودال ===== */
 .modal{
   display:none;position:fixed;inset:0;
   background:rgba(0,0,0,.55);z-index:1000;
@@ -169,20 +159,18 @@ header .logo{display:flex;align-items:center;gap:8px}
   background:#ccc;cursor:not-allowed;
 }
 
-/* ===== فوتر ===== */
 footer{
   text-align:center;padding:20px;color:var(--muted);font-size:13px;
   border-top:1px solid var(--p2);margin-top:20px;
 }
 
-/* ===== ریسپانسیو ===== */
 @media(max-width:600px){
   .products{grid-template-columns:repeat(2,1fr);gap:12px;padding:0 12px 30px}
   .product img{height:140px}
   .product{padding:10px}
   .product .name{font-size:13px}
   header h1{font-size:16px}
-  .discount-banner{font-size:.9rem;padding:10px}
+  .discount-bar{font-size:.85rem;padding:10px}
 }
 @media(max-width:380px){
   .products{grid-template-columns:1fr}
@@ -191,18 +179,15 @@ footer{
 </head>
 <body>
 
-<!-- ===== نوار تخفیف زنده ===== -->
-<div id="discountBanner" class="discount-banner">
-  <span class="fire">🔥</span>
-  <span id="discountText">تخفیف ویژه</span>
+<!-- ===== نوار تخفیف ===== -->
+<div id="discountBar" class="discount-bar">
+  <span id="discountLabel">🔥 تخفیف ویژه</span><br>
+  <span id="discountTimer" class="timer-text"></span>
 </div>
 
 <!-- ===== هدر ===== -->
 <header>
-  <div class="logo">
-    <span style="font-size:24px">🌸</span>
-    <h1>هدیه بهار</h1>
-  </div>
+  <h1>🌸 هدیه بهار</h1>
 </header>
 
 <!-- ===== دسته‌بندی ===== -->
@@ -220,7 +205,7 @@ footer{
   <div class="empty-state">در حال دریافت محصولات...</div>
 </div>
 
-<!-- ===== مودال جزئیات ===== -->
+<!-- ===== مودال ===== -->
 <div class="modal" id="productModal">
   <div class="modal-content" id="modalContent"></div>
 </div>
@@ -234,7 +219,6 @@ footer{
 
 /* ====== تنظیمات ====== */
 const API_URL = "https://script.google.com/macros/s/AKfycbxZ5ggssNXKEnlHIGCAZzI3iBMoG0I0dnRZ8Oav9kIhMYa0xMNSUf6Jt16-JFsjbr8/exec";
-// ⚠️ آدرس Web App خودتون رو اینجا جایگزین کنید (Deploy → Web app → URL)
 
 let allProducts = [];
 let activeCategory = "all";
@@ -264,22 +248,20 @@ function fa(n) {
   return Number(n).toLocaleString("fa-IR");
 }
 
-/* ====== فرمت زمان باقی‌مانده ====== */
+/* ====== فرمت زمان: X روز و Y ساعت و Z دقیقه و W ثانیه ====== */
 function formatRemaining(ms) {
   if (ms <= 0) return null;
+
   const totalSec = Math.floor(ms / 1000);
   const days = Math.floor(totalSec / 86400);
   const hours = Math.floor((totalSec % 86400) / 3600);
   const minutes = Math.floor((totalSec % 3600) / 60);
   const seconds = totalSec % 60;
 
-  if (days > 0) return `${fa(days)} روز و ${fa(hours)} ساعت`;
-  if (hours > 0) return `${fa(hours)} ساعت و ${fa(minutes)} دقیقه`;
-  if (minutes > 0) return `${fa(minutes)} دقیقه و ${fa(seconds)} ثانیه`;
-  return `${fa(seconds)} ثانیه`;
+  return `${fa(days)} روز و ${fa(hours)} ساعت و ${fa(minutes)} دقیقه و ${fa(seconds)} ثانیه`;
 }
 
-/* ====== دریافت محصولات از بک‌اند ====== */
+/* ====== دریافت محصولات ====== */
 async function loadProducts() {
   try {
     const res = await fetch(API_URL + "?action=products");
@@ -320,22 +302,21 @@ async function loadDiscountBanner() {
   }
 }
 
-/* ====== نمایش/مخفی نوار تخفیف ====== */
 function showBanner() {
-  const banner = $("discountBanner");
-  banner.style.display = "block";
-  banner.classList.remove("ended");
+  const bar = $("discountBar");
+  bar.style.display = "block";
+  bar.classList.remove("ended");
 }
 
 function hideBanner() {
-  const banner = $("discountBanner");
-  banner.style.display = "none";
+  $("discountBar").style.display = "none";
 }
 
 /* ====== آپدیت نوار تخفیف ====== */
 function updateBanner() {
-  const banner = $("discountBanner");
-  const text = $("discountText");
+  const bar = $("discountBar");
+  const label = $("discountLabel");
+  const timer = $("discountTimer");
 
   if (!bannerDeadlineMs) {
     hideBanner();
@@ -350,9 +331,9 @@ function updateBanner() {
     bannerTimer = null;
     bannerDeadlineMs = 0;
 
-    banner.classList.add("ended");
-    text.innerHTML = "⛔ تخفیف به پایان رسید";
-    banner.style.display = "block";
+    bar.classList.add("ended");
+    label.textContent = "⛔ تخفیف به پایان رسید";
+    timer.textContent = "";
 
     // مخفی کردن نوار بعد از ۵ ثانیه
     setTimeout(() => { hideBanner(); }, 5000);
@@ -362,18 +343,16 @@ function updateBanner() {
     return;
   }
 
-  let msg = "";
+  let labelText = "🔥 تخفیف ویژه";
   if (bannerData && bannerData.maxPercent) {
-    msg += `تخفیف ویژه ${fa(bannerData.maxPercent)}٪`;
-  } else {
-    msg += "تخفیف ویژه";
+    labelText += " " + fa(bannerData.maxPercent) + "٪";
   }
   if (bannerData && bannerData.occasion) {
-    msg += ` — ${escapeHTML(bannerData.occasion)}`;
+    labelText += " — " + bannerData.occasion;
   }
-  msg += ` — <span class="count">${formatRemaining(remaining)}</span> تا اتمام تخفیف`;
 
-  text.innerHTML = msg;
+  label.textContent = labelText;
+  timer.textContent = formatRemaining(remaining) + " تا اتمام تخفیف";
 }
 
 /* ====== رندر محصولات ====== */
@@ -390,16 +369,14 @@ function renderProducts() {
 
   box.innerHTML = list.map(p => {
     const active = p.discountActive;
-    const expired = p.isExpired;
     const outOfStock = String(p.stock || "").trim() === "ناموجود";
-
     const finalPrice = active ? p.discountPrice : p.price;
 
-    let countdownMini = "";
+    let miniCountdown = "";
     if (active && p.deadlineMs) {
       const remaining = p.deadlineMs - Date.now();
       if (remaining > 0) {
-        countdownMini = `<div class="countdown-mini" data-deadline="${p.deadlineMs}">⏳ ${formatRemaining(remaining)}</div>`;
+        miniCountdown = `<div class="mini-countdown" data-deadline="${p.deadlineMs}">⏳ ${formatRemaining(remaining)}</div>`;
       }
     }
 
@@ -412,24 +389,23 @@ function renderProducts() {
         <div class="name">${escapeHTML(p.name)}</div>
         ${active ? `<div class="old-price">${money(p.price)}</div>` : ""}
         <div class="price">${money(finalPrice)}</div>
-        ${countdownMini}
+        ${miniCountdown}
         ${outOfStock ? '<div class="stock-out">ناموجود</div>' : ""}
       </div>
     `;
   }).join("");
 
-  // شروع تایمرهای کوچک روی کارت‌ها
   startMiniCountdowns();
 }
 
-/* ====== تایمر کوچک روی کارت‌های محصول ====== */
+/* ====== تایمر کوچک روی کارت‌ها ====== */
 function startMiniCountdowns() {
   if (window._miniTimer) clearInterval(window._miniTimer);
 
   window._miniTimer = setInterval(() => {
     let anyExpired = false;
 
-    document.querySelectorAll(".countdown-mini[data-deadline]").forEach(el => {
+    document.querySelectorAll(".mini-countdown[data-deadline]").forEach(el => {
       const deadline = Number(el.dataset.deadline);
       const remaining = deadline - Date.now();
 
@@ -443,7 +419,6 @@ function startMiniCountdowns() {
       }
     });
 
-    // اگه تایمر منقضی شد، محصولات رو دوباره بارگذاری کن
     if (anyExpired) {
       clearInterval(window._miniTimer);
       loadProducts();
@@ -451,17 +426,14 @@ function startMiniCountdowns() {
   }, 1000);
 }
 
-/* ====== باز کردن مودال محصول ====== */
+/* ====== مودال محصول ====== */
 async function openProduct(id) {
   const p = allProducts.find(x => String(x.id) === String(id));
   if (!p) return;
 
   const active = p.discountActive;
-  const expired = p.isExpired;
   const outOfStock = String(p.stock || "").trim() === "ناموجود";
   const finalPrice = active ? p.discountPrice : p.price;
-
-  // تصاویر
   const images = [p.image, p.image2, p.image3, p.image4, p.image5].filter(Boolean);
 
   let countdownBox = "";
@@ -478,8 +450,7 @@ async function openProduct(id) {
     }
   }
 
-  const content = $("modalContent");
-  content.innerHTML = `
+  $("modalContent").innerHTML = `
     <button class="modal-close" onclick="closeModal()">✕</button>
     <img src="${escapeHTML(images[0] || 'https://placehold.co/600x400')}"
          alt="${escapeHTML(p.name)}"
@@ -488,7 +459,7 @@ async function openProduct(id) {
     <div class="price-box">
       ${active ? `<span class="old-price">${money(p.price)}</span>` : ""}
       <span class="price">${money(finalPrice)}</span>
-      ${active ? `<span style="background:#e8554a;color:#fff;padding:3px 9px;border-radius:20px;font-size:12px">${fa(p.discountPercent)}٪ تخفیف</span>` : ""}
+      ${active ? `<span style="background:var(--p2);color:var(--g2);padding:3px 9px;border-radius:20px;font-size:12px">${fa(p.discountPercent)}٪ تخفیف</span>` : ""}
     </div>
     ${countdownBox}
     <div class="desc">${escapeHTML(p.description || "توضیحات موجود نیست.")}</div>
@@ -499,8 +470,6 @@ async function openProduct(id) {
   `;
 
   $("productModal").classList.add("open");
-
-  // شروع تایمر مودال
   startModalCountdown();
 }
 
@@ -528,7 +497,6 @@ function startModalCountdown() {
       el.style.color = "#b53d34";
       clearInterval(window._modalTimer);
       window._modalTimer = null;
-      // بارگذاری مجدد محصولات برای بروزرسانی قیمت
       loadProducts();
       return;
     }
@@ -536,12 +504,10 @@ function startModalCountdown() {
   }, 1000);
 }
 
-/* ====== افزودن به سبد خرید (ساده) ====== */
+/* ====== سبد خرید ====== */
 function addToCart(id) {
   const p = allProducts.find(x => String(x.id) === String(id));
   if (!p) return;
-
-  // اینجا می‌تونید منطق سبد خرید خودتون رو اضافه کنید
   alert(`«${p.name}» به سبد خرید اضافه شد.`);
   closeModal();
 }
@@ -556,7 +522,7 @@ document.querySelectorAll(".cat").forEach(btn => {
   });
 });
 
-/* ====== بستن مودال با کلیک بیرون ====== */
+/* ====== بستن مودال ====== */
 $("productModal").addEventListener("click", e => {
   if (e.target.id === "productModal") closeModal();
 });
@@ -564,8 +530,6 @@ $("productModal").addEventListener("click", e => {
 /* ====== شروع ====== */
 loadProducts();
 loadDiscountBanner();
-
-// هر ۳۰ ثانیه یکبار بررسی مجدد تخفیف (اختیاری)
 setInterval(loadDiscountBanner, 30000);
 </script>
 </body>
