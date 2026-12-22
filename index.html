@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -38,6 +37,10 @@ input,textarea,select{width:100%;padding:12px;border:1px solid #e6dedb;border-ra
 .price{font-weight:bold;color:#55785c}
 .oldprice{text-decoration:line-through;color:#999;font-size:13px}
 .discount{display:inline-block;background:#f9e8ee;color:#a34e69;padding:5px 9px;border-radius:20px;font-size:12px}
+.discount.off{background:#fdeaea;color:#b44}
+.occasion{font-size:12px;color:#a34e69;margin:4px 0}
+.countdown{font-size:12px;color:#b0702a;margin:4px 0}
+.countdown.expired{color:#b44}
 .product button{width:100%;margin-top:7px}
 .section{margin:25px 0}
 .panel{background:white;padding:17px;border-radius:17px;margin:14px 0;border:1px solid #eee}
@@ -157,7 +160,6 @@ footer{text-align:center;background:#e8f0e7;padding:25px;margin-top:35px;line-he
 
 <div id="toast"></div>
 
-<!-- فرم مخفی برای ارسال اطلاعات به Apps Script -->
 <iframe name="hbPostFrame" id="hbPostFrame" class="hidden"></iframe>
 <form id="hbPostForm" method="POST" target="hbPostFrame" class="hidden">
 <input name="action" id="postAction">
@@ -244,10 +246,24 @@ function renderProducts(){
 function productCard(p){
  const discount=Number(p.discountPercent||0);
  const price=Number(p.discountPrice||p.price||0);
+ const expired=p.isExpired;
+ const active=p.discountActive;
+
+ let discountBlock='';
+ if(expired){
+  discountBlock='<span class="discount off">تخفیف منقضی شد</span>';
+ } else if(active && discount>0){
+  discountBlock=`
+   <span class="discount">${discount.toLocaleString('fa-IR')}٪ تخفیف</span>
+   ${p.occasion?`<div class="occasion">🎁 ${esc(p.occasion)}</div>`:''}
+   <div class="countdown" data-deadline="${p.deadlineMs}">⏳ ${esc(formatRemaining(p.deadlineMs-Date.now()))} تا پایان</div>
+   <p class="oldprice">${money(p.price)}</p>`;
+ }
+
  return `<article class="product">
  ${p.image?`<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy">`:'<div style="height:190px;display:grid;place-items:center;background:#fafafa">🌷</div>'}
  <h3>${esc(p.name)}</h3>
- ${discount>0?`<span class="discount">${discount.toLocaleString('fa-IR')}٪ تخفیف</span><p class="oldprice">${money(p.price)}</p>`:''}
+ ${discountBlock}
  <div class="price">${money(price)}</div>
  <p class="small">${esc(p.stock||'موجود')}</p>
  <button onclick="openProductDetail('${esc(p.id)}')">مشاهده محصول</button>
@@ -264,11 +280,25 @@ function openProductDetail(id){
  currentProduct=p;
  const images=[p.image,p.image2,p.image3,p.image4,p.image5].filter(Boolean);
  const discount=Number(p.discountPercent||0);
+ const active=p.discountActive;
+ const expired=p.isExpired;
+
+ let discountBlock='';
+ if(expired){
+  discountBlock='<span class="discount off">تخفیف منقضی شد</span>';
+ } else if(active && discount>0){
+  discountBlock=`
+   <span class="discount">${discount.toLocaleString('fa-IR')}٪ تخفیف</span>
+   ${p.occasion?`<div class="occasion">🎁 ${esc(p.occasion)}</div>`:''}
+   <div class="countdown" data-deadline="${p.deadlineMs}">⏳ ${esc(formatRemaining(p.deadlineMs-Date.now()))} تا پایان</div>
+   <p class="oldprice">${money(p.price)}</p>`;
+ }
+
  document.getElementById('detailContent').innerHTML=`
  <h2>${esc(p.name)}</h2>
  <div class="gallery">${images.map(src=>`<img src="${esc(src)}" alt="${esc(p.name)}">`).join('')}</div>
  <p>${esc(p.description||'')}</p>
- ${discount?`<span class="discount">${discount}٪ تخفیف</span><p class="oldprice">${money(p.price)}</p>`:''}
+ ${discountBlock}
  <h3 class="price">${money(p.discountPrice||p.price)}</h3>
  <p>وضعیت موجودی: ${esc(p.stock||'موجود')}</p>
  <button onclick="addToCart('${esc(p.id)}')">افزودن به سبد خرید</button>
@@ -448,6 +478,36 @@ function handleDirectLink(){
   }else toast('محصول موردنظر در فروشگاه پیدا نشد.');
  }
 }
+function formatRemaining(ms){
+ if(ms<=0)return 'پایان یافته';
+ const total=Math.floor(ms/1000);
+ const d=Math.floor(total/86400);
+ const h=Math.floor((total%86400)/3600);
+ const m=Math.floor((total%3600)/60);
+ const s=total%60;
+ const fa=n=>n.toLocaleString('fa-IR');
+ if(d>0)return `${fa(d)} روز و ${fa(h)} ساعت و ${fa(m)} دقیقه`;
+ if(h>0)return `${fa(h)} ساعت و ${fa(m)} دقیقه`;
+ return `${fa(m)} دقیقه و ${fa(s)} ثانیه`;
+}
+function updateSiteCountdowns(){
+ document.querySelectorAll('.countdown[data-deadline]').forEach(el=>{
+  const deadline=Number(el.dataset.deadline);
+  const remaining=deadline-Date.now();
+  if(remaining<=0){
+   el.textContent='⛔ تخفیف منقضی شد';
+   el.classList.add('expired');
+   if(el.dataset.done!=='1'){
+    el.dataset.done='1';
+    setTimeout(loadProducts,1200);
+   }
+  }else{
+   el.textContent='⏳ '+formatRemaining(remaining)+' تا پایان';
+  }
+ });
+}
+setInterval(updateSiteCountdowns,1000);
+
 document.addEventListener('DOMContentLoaded',()=>{
  updateCartCount();
  loadProducts();
