@@ -142,11 +142,13 @@ footer{text-align:center;background:#e8f0e7;padding:25px;margin-top:35px;line-he
 <label>شهر</label><input id="customerCity">
 <label>آدرس کامل</label><textarea id="customerAddress"></textarea>
 <label>توضیحات سفارش</label><textarea id="customerNotes"></textarea>
-<p class="small">در صورت تمایل، می‌توانی موقعیت خود را نیز ثبت کنی.</p>
-<button onclick="getLocation()">ثبت موقعیت مکانی</button>
-<div id="locationStatus" class="small"></div>
-<button onclick="submitOrder()">ثبت نهایی سفارش</button>
+<button onclick="prepareOrder()">ثبت نهایی سفارش</button>
 <div id="orderStatus"></div>
+
+<div id="copyOrderBox" class="hidden" style="margin-top:14px">
+  <button onclick="copyOrderText()" style="width:100%">📋 کپی اطلاعات سفارش</button>
+  <div id="copyMessage" class="small" style="margin-top:10px;color:#2e7d4f"></div>
+</div>
 </div>
 </div>
 
@@ -182,6 +184,7 @@ let currentProduct=null;
 let geo={lat:'',lng:''};
 let postPending=null;
 let postTimer=null;
+let lastOrderText="";
 
 function toast(t){
  const el=document.getElementById('toast');
@@ -424,29 +427,6 @@ function getLocation(){
   document.getElementById('locationStatus').textContent='موقعیت ثبت شد.';
  },()=>{document.getElementById('locationStatus').textContent='دسترسی به موقعیت ممکن نشد.'});
 }
-function submitOrder(){
- const customer=document.getElementById('customerName').value.trim();
- const phone=document.getElementById('customerPhone').value.trim();
- const city=document.getElementById('customerCity').value.trim();
- const address=document.getElementById('customerAddress').value.trim();
- const notes=document.getElementById('customerNotes').value.trim();
- if(!customer||!phone||!city||!address){toast('نام، شماره تماس، شهر و آدرس الزامی است.');return}
- if(!/^[-+0-9۰-۹ ]{8,20}$/.test(phone)){toast('شماره تماس را بررسی کن.');return}
- if(!cart.length){toast('سبد خرید خالی است.');return}
- const order={
-  orderId:'HB-'+Date.now()+'-'+Math.floor(Math.random()*10000),
-  customer,phone,city,address,notes,
-  lat:geo.lat,lng:geo.lng,
-  items:cart.map(i=>({id:i.id,quantity:i.quantity}))
- };
- document.getElementById('postAction').value='submitOrder';
- document.getElementById('postOrder').value=JSON.stringify(order);
- ['postProductId','postName','postRating','postText'].forEach(id=>document.getElementById(id).value='');
- document.getElementById('hbPostForm').action=API_URL;
- postPending={type:'HEDIYE_BAHAR_ORDER',created:Date.now()};
- document.getElementById('orderStatus').textContent='در حال ارسال سفارش...';
- document.getElementById('hbPostForm').submit();
-}
 async function showSeller(){
  document.getElementById('sellerModal').classList.add('show');
  const box=document.getElementById('sellerContent');
@@ -507,6 +487,89 @@ function updateSiteCountdowns(){
  });
 }
 setInterval(updateSiteCountdowns,1000);
+
+/* ===== ORDER BY COPY ===== */
+function prepareOrder(){
+ const customer=document.getElementById('customerName').value.trim();
+ const phone=document.getElementById('customerPhone').value.trim();
+ const city=document.getElementById('customerCity').value.trim();
+ const address=document.getElementById('customerAddress').value.trim();
+ const notes=document.getElementById('customerNotes').value.trim();
+
+ if(!customer||!phone||!city||!address){
+  toast('نام، شماره تماس، شهر و آدرس الزامی است.');
+  return;
+ }
+ if(!/^[-+0-9۰-۹ ]{8,20}$/.test(phone)){
+  toast('شماره تماس را بررسی کن.');
+  return;
+ }
+ if(!cart.length){
+  toast('سبد خرید خالی است.');
+  return;
+ }
+
+ let total=0;
+ const itemsLines=[];
+
+ cart.forEach(i=>{
+  const p=PRODUCTS.find(x=>String(x.id)===String(i.id));
+  if(!p)return;
+  const price=Number(p.discountPrice||p.price||0);
+  const lineTotal=price*i.quantity;
+  total+=lineTotal;
+  itemsLines.push(`${p.name} × ${i.quantity} — ${money(price)} (جمع: ${money(lineTotal)})`);
+ });
+
+ const location=[city,address].filter(Boolean).join('، ');
+
+ lastOrderText=
+  `سلام\n`+
+  `..\n`+
+  `نام مشتری:\n${customer}\n`+
+  `شماره تماس:\n${phone}\n`+
+  `مکان:\n${location}\n`+
+  `سفارش:\n${itemsLines.join('\n')}\n`+
+  `مبلغ کل:\n${money(total)}\n`+
+  `مبلغ هر محصول:\n${itemsLines.join('\n')}\n`+
+  `توضیحات:\n${notes||'ندارد'}\n`;
+
+ document.getElementById('orderStatus').textContent='اطلاعات سفارش آماده شد. روی دکمه زیر بزنید.';
+ document.getElementById('copyOrderBox').classList.remove('hidden');
+ document.getElementById('copyMessage').textContent='';
+}
+
+async function copyOrderText(){
+ if(!lastOrderText)return;
+ try{
+  await navigator.clipboard.writeText(lastOrderText);
+  showCopyMessage();
+ }catch(e){
+  const ta=document.createElement('textarea');
+  ta.value=lastOrderText;
+  ta.style.position='fixed';
+  ta.style.opacity='0';
+  document.body.appendChild(ta);
+  ta.select();
+  try{
+   document.execCommand('copy');
+   showCopyMessage();
+  }catch(err){
+   prompt('متن را کپی کنید:',lastOrderText);
+  }
+  document.body.removeChild(ta);
+ }
+}
+
+function showCopyMessage(){
+ const el=document.getElementById('copyMessage');
+ el.textContent='متن سفارش شما کپی شده است و بعد از ورود به اکانت فروشنده، اطلاعات را پیست کنید.💚🧶';
+ el.style.display='block';
+ clearTimeout(window.__copyMsgTimer);
+ window.__copyMsgTimer=setTimeout(()=>{
+  el.textContent='';
+ },15000);
+}
 
 document.addEventListener('DOMContentLoaded',()=>{
  updateCartCount();
