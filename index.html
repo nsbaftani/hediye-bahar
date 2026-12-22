@@ -59,6 +59,13 @@ footer{text-align:center;background:#e8f0e7;padding:25px;margin-top:35px;line-he
 .hidden{display:none!important}
 .small{font-size:12px;color:var(--muted)}
 #toast{position:fixed;bottom:15px;right:15px;z-index:50;background:#344238;color:white;padding:12px 17px;border-radius:12px;display:none;max-width:90%}
+.copy-big-msg{
+  font-size:18px;
+  font-weight:bold;
+  color:#2e7d4f;
+  line-height:2;
+  margin-top:10px;
+}
 @media(max-width:550px){.container{padding:10px}.product img{height:160px}.topbar{position:static}}
 </style>
 </head>
@@ -147,7 +154,7 @@ footer{text-align:center;background:#e8f0e7;padding:25px;margin-top:35px;line-he
 
 <div id="copyOrderBox" class="hidden" style="margin-top:14px">
   <button onclick="copyOrderText()" style="width:100%">📋 کپی اطلاعات سفارش</button>
-  <div id="copyMessage" class="small" style="margin-top:10px;color:#2e7d4f"></div>
+  <div id="copyMessage" class="copy-big-msg"></div>
 </div>
 </div>
 </div>
@@ -568,6 +575,7 @@ function showCopyMessage(){
  clearTimeout(window.__copyMsgTimer);
  window.__copyMsgTimer=setTimeout(()=>{
   el.textContent='';
+  window.open(EITAA_DEFAULT, '_blank');
  },15000);
 }
 
