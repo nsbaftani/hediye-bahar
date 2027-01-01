@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -26,8 +27,9 @@ a{text-decoration:none;color:inherit}
 header{background:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 12px #0000000a}
 .header-inner{max-width:1200px;margin:auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .logo{font-size:20px;font-weight:bold;color:var(--g)}
-.header-actions{display:flex;align-items:center;gap:8px}
+.header-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .header-btn{border:0;border-radius:20px;padding:9px 13px;background:#edf5ef;color:var(--g-dark)}
+.help-btn{border:1px solid #f0cbd8;border-radius:20px;padding:9px 15px;background:#fff1f5;color:#c76f91;font-weight:bold}
 .hero{max-width:1200px;margin:18px auto;padding:0 14px}
 .hero-box{background:linear-gradient(120deg,#eaf5ed,#fff1f6);border-radius:20px;padding:28px 20px;text-align:center}
 .hero-box h1{font-size:25px;color:var(--g-dark);margin:0 0 10px}
@@ -89,9 +91,81 @@ footer{margin-top:35px;background:#eef5ef;padding:25px 15px;text-align:center;co
 .field label{display:block;font-size:12px;margin-bottom:5px}
 .field input,.field textarea{width:100%;padding:10px;border:1px solid #ddd;border-radius:9px}
 #orderStatus,#reviewStatus{font-size:12px;margin-top:8px;line-height:1.8}
+
+/* پنجره خوش‌آمدگویی و راهنما */
+.guide-overlay{
+display:none;
+position:fixed;
+inset:0;
+z-index:1000;
+background:rgba(0,0,0,.55);
+align-items:center;
+justify-content:center;
+padding:16px;
+}
+.guide-overlay.show{display:flex}
+.guide-box{
+width:min(470px,100%);
+max-height:85vh;
+overflow-y:auto;
+background:#fff;
+border-radius:20px;
+padding:25px 20px;
+text-align:center;
+box-shadow:0 12px 40px #0003;
+animation:guideAppear .3s ease;
+}
+@keyframes guideAppear{
+from{opacity:0;transform:translateY(15px)}
+to{opacity:1;transform:translateY(0)}
+}
+.guide-title{
+color:#d46f92;
+font-size:25px;
+line-height:1.8;
+margin:0 0 15px;
+}
+.guide-text{
+font-size:13px;
+line-height:2.2;
+color:#555;
+text-align:right;
+}
+.guide-note{
+background:#fff3f7;
+border:1px solid #f3d3dd;
+border-radius:12px;
+padding:10px;
+color:#b96e87;
+font-size:12px;
+line-height:2;
+margin-top:14px;
+}
+.guide-close{
+border:0;
+background:var(--g);
+color:white;
+border-radius:22px;
+padding:11px 30px;
+margin-top:17px;
+font-size:13px;
+}
 @media(max-width:900px){.products-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:650px){.products-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.product-image-wrap{height:165px}.hero-box h1{font-size:20px}.detail-layout{grid-template-columns:1fr}.detail-image{height:230px}.product-content{padding:9px}.product-name{font-size:12px}.header-inner{padding:10px}}
-@media(max-width:380px){.products-grid{grid-template-columns:1fr 1fr}.product-image-wrap{height:140px}}
+@media(max-width:650px){
+.products-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.product-image-wrap{height:165px}
+.hero-box h1{font-size:20px}
+.detail-layout{grid-template-columns:1fr}
+.detail-image{height:230px}
+.product-content{padding:9px}
+.product-name{font-size:12px}
+.header-inner{padding:10px}
+.guide-title{font-size:21px}
+}
+@media(max-width:380px){
+.products-grid{grid-template-columns:1fr 1fr}
+.product-image-wrap{height:140px}
+}
 </style>
 </head>
 
@@ -101,6 +175,7 @@ footer{margin-top:35px;background:#eef5ef;padding:25px 15px;text-align:center;co
 <div class="header-inner">
 <a href="#" class="logo">🌸 هدیه بهار</a>
 <div class="header-actions">
+<button class="help-btn" type="button" onclick="openGuide()">راهنما ❔</button>
 <button class="header-btn" onclick="openCart()">🛒 سبد خرید <span id="cartCount" class="cart-count">۰</span></button>
 </div>
 </div>
@@ -138,6 +213,31 @@ footer{margin-top:35px;background:#eef5ef;padding:25px 15px;text-align:center;co
 هر گره، یک ذره عشق؛ هر بافت، یک دنیا زیبایی 💕
 <div id="sellerInfo"></div>
 </footer>
+
+<!-- پنجره راهنما -->
+<div class="guide-overlay" id="guideOverlay" onclick="guideOverlayClose(event)">
+<div class="guide-box">
+<h2 class="guide-title">🌷 به هدیه بهار خوش آمدید 🌷</h2>
+
+<div class="guide-text">
+راهنما، شما در این سایت می‌توانید محصولات را مشاهده، مقایسه و خریداری کنید.
+
+<br><br>
+
+توجه داشته باشید که با زدن روی ثبت سفارش، محصول خریداری نمی‌شود؛ بلکه وارد پروفایل فروشنده می‌شوید و آنجا با پیست کردن اطلاعات، هم خود را معرفی می‌کنید و هم می‌توانید با فروشنده صحبت کنید که این محصول چه زمانی به دست شما می‌رسد و...
+
+<br><br>
+
+با تشکر 🌷
+</div>
+
+<div class="guide-note">
+لطفاً ۲۰ ثانیه متن راهنما را مطالعه کنید.
+</div>
+
+<button class="guide-close" onclick="closeGuide()">متوجه شدم</button>
+</div>
+</div>
 
 <div class="modal-overlay" id="detailModal" onclick="overlayClose(event,'detailModal')">
 <div class="modal detail-modal">
@@ -230,6 +330,28 @@ let detailProduct = null;
 let featuredTimer = null;
 
 const $ = id => document.getElementById(id);
+
+/* مدیریت راهنما */
+function openGuide(){
+    $("guideOverlay").classList.add("show");
+}
+
+function closeGuide(){
+    $("guideOverlay").classList.remove("show");
+    localStorage.setItem("hb_guide_seen","yes");
+}
+
+function guideOverlayClose(event){
+    if(event.target === $("guideOverlay")){
+        closeGuide();
+    }
+}
+
+function showWelcomeGuide(){
+    if(localStorage.getItem("hb_guide_seen") !== "yes"){
+        openGuide();
+    }
+}
 
 function escapeHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, ch => ({
@@ -816,6 +938,9 @@ document.addEventListener("DOMContentLoaded", () => {
     loadSeller();
     trackVisit();
     updateCartCount();
+
+    // نمایش راهنما فقط در اولین بازدید
+    showWelcomeGuide();
 });
 </script>
 
