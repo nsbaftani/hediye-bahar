@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -7,7 +6,7 @@
 <meta name="theme-color" content="#7a9b7f">
 <title>هدیه بهار | فروشگاه محصولات دست‌بافت</title>
 <meta name="description" content="فروشگاه هدیه بهار؛ انواع محصولات دست‌بافت، شال، کلاه، کیف، عروسک و پوشاک بافتنی.">
-<link rel="icon" type="image/png" href="https://nsbaftani.github.io/hediye-bahar/favicon2.png">
+<link rel="icon" href="favicon2.png">
 <style>
 :root{
  --g:#7a9b7f;--g2:#54765b;--p:#f9e8ee;--p2:#f3d3dd;
@@ -68,102 +67,9 @@ footer{text-align:center;background:#e8f0e7;padding:25px;margin-top:35px;line-he
   margin-top:10px;
 }
 @media(max-width:550px){.container{padding:10px}.product img{height:160px}.topbar{position:static}}
-
-/* ===== صفحه خوش‌آمدگویی اولین بازدید ===== */
-#welcomeScreen{
- position:fixed;
- inset:0;
- z-index:10000;
- display:none;
- align-items:center;
- justify-content:center;
- padding:18px;
- background:rgba(0,0,0,.55);
-}
-#welcomeScreen.show{display:flex}
-.welcome-card{
- width:100%;
- max-width:520px;
- max-height:92vh;
- overflow-y:auto;
- background:#fff;
- border:0;
- border-radius:23px;
- padding:25px 23px;
- text-align:center;
- box-shadow:0 15px 45px #0003;
-}
-.welcome-title{
- margin:0 0 18px;
- color:#e66b98;
- font-size:clamp(27px,5vw,42px);
- line-height:1.8;
- font-weight:900;
-}
-.welcome-guide{
- color:#54765b;
- font-size:clamp(16px,2.5vw,20px);
- font-weight:bold;
- line-height:2.2;
- text-align:right;
-}
-.welcome-thanks{
- color:#e66b98;
- font-size:18px;
- font-weight:bold;
- margin:18px 0;
-}
-#welcomeTimer{
- color:#b87990;
- background:#fff4f7;
- border:1px solid #f3d3dd;
- border-radius:12px;
- padding:13px;
- font-size:14px;
- margin:16px 0 12px;
-}
-#welcomeEnterBtn{
- min-width:180px;
- font-size:17px;
- padding:13px 25px;
- background:#7a9b7f;
-}
-#welcomeEnterBtn:disabled{
- background:#aeb9af;
- color:#f8f8f8;
- cursor:not-allowed;
- opacity:.8;
-}
-@media(max-width:550px){
- .welcome-card{padding:22px 16px}
- .welcome-guide{line-height:2}
-}
 </style>
 </head>
 <body>
-
-<!-- صفحه خوش‌آمدگویی؛ فقط در اولین بازدید نمایش داده می‌شود -->
-<div id="welcomeScreen" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
- <div class="welcome-card">
-  <h1 class="welcome-title" id="welcomeTitle">🌷 به هدیه بهار خوش آمدید 🌷</h1>
-
-  <div class="welcome-guide">
-   راهنما، شما در این سایت می‌توانید محصولات را مشاهده، مقایسه و خریداری کنید.
-   <br><br>
-   توجه داشته باشید که با زدن روی ثبت سفارش، محصول خریداری نمی‌شود؛
-   بلکه وارد پروفایل فروشنده می‌شوید و آنجا با پیست کردن اطلاعات،
-   هم خود را معرفی می‌کنید و هم می‌توانید با فروشنده صحبت کنید که
-   این محصول چه زمانی به دست شما می‌رسد و...
-  </div>
-
-  <div class="welcome-thanks">با تشکر 🌷</div>
-
-  <div id="welcomeTimer">لطفاً ۲۰ ثانیه متن راهنما را مطالعه کنید...</div>
-  <button id="welcomeEnterBtn" type="button" disabled onclick="enterStore()">
-   متوجه شدم
-  </button>
- </div>
-</div>
 
 <header>
 <h1>🌷 هدیه بهار</h1>
@@ -175,6 +81,8 @@ footer{text-align:center;background:#e8f0e7;padding:25px;margin-top:35px;line-he
 <button onclick="goHome()">خانه</button>
 <button onclick="showCart()">🛒 سبد خرید <span id="cartCount">۰</span></button>
 <button onclick="showSeller()">پروفایل فروشنده</button>
+<button onclick="openSupport()">💬 پشتیبانی</button>
+<button onclick="showGuide()">❔ راهنما</button>
 <a href="https://eitaa.com/joinchat/117311194C514da7fd15" target="_blank" rel="noopener"><button>ارتباط در ایتا</button></a>
 </div>
 
@@ -245,9 +153,8 @@ footer{text-align:center;background:#e8f0e7;padding:25px;margin-top:35px;line-he
 <label>توضیحات سفارش</label><textarea id="customerNotes"></textarea>
 <button onclick="prepareOrder()">ثبت نهایی سفارش</button>
 <div id="orderStatus"></div>
-
 <div id="copyOrderBox" class="hidden" style="margin-top:14px">
-      <button onclick="copyOrderText()" style="width:100%">📋 کپی اطلاعات سفارش</button>
+  <button onclick="copyOrderText()" style="width:100%">📋 کپی اطلاعات سفارش</button>
   <div id="copyMessage" class="copy-big-msg"></div>
 </div>
 </div>
@@ -261,6 +168,29 @@ footer{text-align:center;background:#e8f0e7;padding:25px;margin-top:35px;line-he
 </div>
 </div>
 
+<div id="supportModal" class="modal">
+<div class="modalbox">
+<button class="close" onclick="closeModal('supportModal')">بستن ✕</button>
+<h2>💬 پشتیبانی هدیه بهار</h2>
+<p class="small">پیام خود را بنویسید؛ پاسخ پشتیبانی در همین بخش نمایش داده می‌شود.</p>
+<label>نام شما *</label>
+<input id="supportName" maxlength="80" required placeholder="نام و نام خانوادگی">
+<div id="supportMessages" class="panel" style="max-height:300px;overflow:auto">در حال دریافت پیام‌ها...</div>
+<label>پیام شما *</label>
+<textarea id="supportText" maxlength="1500" required></textarea>
+<button onclick="sendSupportMessage()">ارسال پیام</button>
+<div id="supportStatus" class="small"></div>
+</div>
+</div>
+
+<div id="guideModal" class="modal">
+<div class="modalbox">
+<button class="close" onclick="closeModal('guideModal')">بستن ✕</button>
+<h2>❔ راهنمای هدیه بهار</h2>
+<p>از دسته‌بندی‌ها یا جست‌وجو برای پیدا کردن محصول استفاده کنید. برای خرید، محصول را به سبد خرید اضافه کرده و سفارش را ثبت کنید. برای پرسش و پیگیری نیز از بخش پشتیبانی پیام بفرستید.</p>
+</div>
+</div>
+
 <div id="toast"></div>
 
 <iframe name="hbPostFrame" id="hbPostFrame" class="hidden"></iframe>
@@ -271,6 +201,7 @@ footer{text-align:center;background:#e8f0e7;padding:25px;margin-top:35px;line-he
 <input name="rating" id="postRating">
 <input name="text" id="postText">
 <input name="order" id="postOrder">
+<input name="customerId" id="postCustomerId">
 </form>
 
 <script>
@@ -352,7 +283,6 @@ function productCard(p){
  const price=Number(p.discountPrice||p.price||0);
  const expired=p.isExpired;
  const active=p.discountActive;
-
  let discountBlock='';
  if(expired){
   discountBlock='<span class="discount off">تخفیف منقضی شد</span>';
@@ -363,7 +293,6 @@ function productCard(p){
    <div class="countdown" data-deadline="${p.deadlineMs}">⏳ ${esc(formatRemaining(p.deadlineMs-Date.now()))} تا پایان</div>
    <p class="oldprice">${money(p.price)}</p>`;
  }
-
  return `<article class="product">
  ${p.image?`<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy">`:'<div style="height:190px;display:grid;place-items:center;background:#fafafa">🌷</div>'}
  <h3>${esc(p.name)}</h3>
@@ -386,7 +315,6 @@ function openProductDetail(id){
  const discount=Number(p.discountPercent||0);
  const active=p.discountActive;
  const expired=p.isExpired;
-
  let discountBlock='';
  if(expired){
   discountBlock='<span class="discount off">تخفیف منقضی شد</span>';
@@ -397,7 +325,6 @@ function openProductDetail(id){
    <div class="countdown" data-deadline="${p.deadlineMs}">⏳ ${esc(formatRemaining(p.deadlineMs-Date.now()))} تا پایان</div>
    <p class="oldprice">${money(p.price)}</p>`;
  }
-
  document.getElementById('detailContent').innerHTML=`
  <h2>${esc(p.name)}</h2>
  <div class="gallery">${images.map(src=>`<img src="${esc(src)}" alt="${esc(p.name)}">`).join('')}</div>
@@ -461,6 +388,14 @@ window.addEventListener('message',event=>{
    if(el)el.textContent=data.result.message||'ثبت نظر ناموفق بود.';
   }
  }
+ if(data.type==='HEDIYE_BAHAR_SUPPORT'){
+  clearTimeout(postTimer);postPending=null;
+  document.getElementById('supportStatus').textContent=data.result.success?'پیام شما ارسال شد.':'ارسال پیام ناموفق بود.';
+  if(data.result.success){
+   document.getElementById('supportText').value='';
+   loadSupportMessages();
+  }
+ }
  if(data.type==='HEDIYE_BAHAR_ORDER'){
   clearTimeout(postTimer);postPending=null;
   const box=document.getElementById('orderStatus');
@@ -488,6 +423,55 @@ function submitReview(id){
  document.getElementById('hbPostForm').submit();
  toast('درخواست ثبت نظر ارسال شد...');
 }
+
+/* پشتیبانی مشتریان */
+const SUPPORT_ID_KEY='hb_support_customer_id_v1';
+function supportCustomerId(){
+ let id=localStorage.getItem(SUPPORT_ID_KEY);
+ if(!id){
+  id='hb_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,12);
+  localStorage.setItem(SUPPORT_ID_KEY,id);
+ }
+ return id;
+}
+function showGuide(){
+ document.getElementById('guideModal').classList.add('show');
+}
+async function openSupport(){
+ document.getElementById('supportModal').classList.add('show');
+ await loadSupportMessages();
+}
+async function loadSupportMessages(){
+ const box=document.getElementById('supportMessages');
+ try{
+  const rows=await jsonp('supportMessages',{customerId:supportCustomerId()});
+  box.innerHTML=Array.isArray(rows)&&rows.length?rows.map(m=>`
+   <div style="padding:9px;margin:7px 0;border-radius:12px;background:${m.sender==='customer'?'#e8f1e7':'#f9e8ee'}">
+    <b>${esc(m.sender==='customer'?'شما':'پشتیبانی هدیه بهار')}</b>
+    <p>${esc(m.text)}</p>
+    <small>${esc(m.dateText||'')}</small>
+   </div>`).join(''):'هنوز پیامی ثبت نشده است.';
+  box.scrollTop=box.scrollHeight;
+ }catch(e){
+  box.textContent='دریافت پیام‌ها ناموفق بود.';
+ }
+}
+function sendSupportMessage(){
+ const name=document.getElementById('supportName').value.trim();
+ const message=document.getElementById('supportText').value.trim();
+ if(!name){toast('وارد کردن نام الزامی است.');return}
+ if(!message){toast('متن پیام را وارد کن.');return}
+ document.getElementById('postAction').value='supportMessage';
+ document.getElementById('postName').value=name;
+ document.getElementById('postText').value=message;
+ document.getElementById('postCustomerId').value=supportCustomerId();
+ document.getElementById('postOrder').value='';
+ postPending={type:'HEDIYE_BAHAR_SUPPORT',created:Date.now()};
+ document.getElementById('hbPostForm').action=API_URL;
+ document.getElementById('hbPostForm').submit();
+ document.getElementById('supportStatus').textContent='در حال ارسال...';
+}
+
 function addToCart(id){
  const p=PRODUCTS.find(x=>String(x.id)===String(id));if(!p)return;
  if(String(p.stock||'موجود')==='ناموجود'){toast('این محصول فعلاً ناموجود است.');return}
@@ -517,7 +501,7 @@ function changeQty(id,delta){
  item.quantity+=delta;if(item.quantity<=0)cart=cart.filter(x=>String(x.id)!==String(id));
  saveCart();renderCart();
 }
-    function showCheckout(){
+function showCheckout(){
  if(!cart.length){toast('سبد خرید خالی است.');return}
  closeModal('cartModal');document.getElementById('checkoutModal').classList.add('show');
 }
@@ -544,6 +528,7 @@ async function showSeller(){
 function closeModal(id){document.getElementById(id).classList.remove('show')}
 function goHome(){
  closeModal('cartModal');closeModal('detailModal');closeModal('checkoutModal');
+ closeModal('supportModal');closeModal('guideModal');
  window.scrollTo({top:0,behavior:'smooth'});
 }
 function handleDirectLink(){
@@ -596,7 +581,6 @@ function prepareOrder(){
  const city=document.getElementById('customerCity').value.trim();
  const address=document.getElementById('customerAddress').value.trim();
  const notes=document.getElementById('customerNotes').value.trim();
-
  if(!customer||!phone||!city||!address){
   toast('نام، شماره تماس، شهر و آدرس الزامی است.');
   return;
@@ -609,10 +593,8 @@ function prepareOrder(){
   toast('سبد خرید خالی است.');
   return;
  }
-
  let total=0;
  const itemsLines=[];
-
  cart.forEach(i=>{
   const p=PRODUCTS.find(x=>String(x.id)===String(i.id));
   if(!p)return;
@@ -621,9 +603,7 @@ function prepareOrder(){
   total+=lineTotal;
   itemsLines.push(`${p.name} × ${i.quantity} — ${money(price)} (جمع: ${money(lineTotal)})`);
  });
-
  const location=[city,address].filter(Boolean).join('، ');
-
  lastOrderText=
   `سلام\n`+
   `..\n`+
@@ -634,12 +614,10 @@ function prepareOrder(){
   `مبلغ کل:\n${money(total)}\n`+
   `مبلغ هر محصول:\n${itemsLines.join('\n')}\n`+
   `توضیحات:\n${notes||'ندارد'}\n`;
-
  document.getElementById('orderStatus').textContent='اطلاعات سفارش آماده شد. روی دکمه زیر بزنید.';
  document.getElementById('copyOrderBox').classList.remove('hidden');
  document.getElementById('copyMessage').textContent='';
 }
-
 async function copyOrderText(){
  if(!lastOrderText)return;
  try{
@@ -661,7 +639,6 @@ async function copyOrderText(){
   document.body.removeChild(ta);
  }
 }
-
 function showCopyMessage(){
  const el=document.getElementById('copyMessage');
  el.textContent='متن سفارش شما کپی شده است و بعد از ورود به اکانت فروشنده، اطلاعات را پیست کنید.💚🧶';
@@ -672,58 +649,8 @@ function showCopyMessage(){
   window.open(EITAA_DEFAULT, '_blank');
  },15000);
 }
-
-/* ===== خوش‌آمدگویی فقط برای اولین بازدید ===== */
-const WELCOME_SEEN_KEY = 'hediye_bahar_welcome_seen_v1';
-let welcomeSecondsLeft = 20;
-let welcomeInterval = null;
-
-function showFirstVisitWelcome(){
- const screen = document.getElementById('welcomeScreen');
- const button = document.getElementById('welcomeEnterBtn');
- const timerText = document.getElementById('welcomeTimer');
-
- if(localStorage.getItem(WELCOME_SEEN_KEY) === 'yes'){
-  screen.classList.remove('show');
-  return;
- }
-
- screen.classList.add('show');
- document.body.style.overflow = 'hidden';
- button.disabled = true;
- welcomeSecondsLeft = 20;
- timerText.textContent = 'لطفاً ' + welcomeSecondsLeft.toLocaleString('fa-IR') +
-                         ' ثانیه متن راهنما را مطالعه کنید...';
-
- clearInterval(welcomeInterval);
- welcomeInterval = setInterval(()=>{
-  welcomeSecondsLeft--;
-
-  if(welcomeSecondsLeft > 0){
-   timerText.textContent = 'فعال شدن دکمه در ' +
-    welcomeSecondsLeft.toLocaleString('fa-IR') + ' ثانیه دیگر...';
-  }else{
-   clearInterval(welcomeInterval);
-   welcomeInterval = null;
-   timerText.textContent = 'اکنون می‌توانید وارد فروشگاه شوید.';
-   button.disabled = false;
-  }
- },1000);
-}
-
-function enterStore(){
- const button = document.getElementById('welcomeEnterBtn');
- if(button.disabled) return;
-
- localStorage.setItem(WELCOME_SEEN_KEY,'yes');
- document.getElementById('welcomeScreen').classList.remove('show');
- document.body.style.overflow = '';
-}
-
-/* اجرای پیام خوش‌آمدگویی هنگام بارگذاری صفحه */
 document.addEventListener('DOMContentLoaded',()=>{
  updateCartCount();
- showFirstVisitWelcome();
  loadProducts();
 });
 </script>
